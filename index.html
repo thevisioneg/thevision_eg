@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Vision – Logos, AI videos and websites</title>
+<meta name="claude:search" content="A one-page services website for The Vision, a freelance studio in Egypt. Visitors see three services (logo design, short AI videos, websites), how an order works, and a form that sends a request on WhatsApp or Instagram. Clean black and white look with blue details, a green WhatsApp button and an Instagram-colored button, works on phones and in dark mode.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#000000;--muted:#555555;--teal:#000000;--sun:#2F5BFF;--line:#DDDDDD;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--surface:#111111;--ink:#FFFFFF;--muted:#AAAAAA;--teal:#FFFFFF;--sun:#5B80FF;--line:#333333;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--surface:#111111;--ink:#FFFFFF;--muted:#AAAAAA;--teal:#FFFFFF;--sun:#5B80FF;--line:#333333;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Bricolage Grotesque',Cairo,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.25rem}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.wa{background:#25D366;color:#fff}.ig{background:linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7);color:#fff}.btns{display:flex;gap:12px;flex-wrap:wrap}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:48px 0 72px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800}
+.hero p{color:var(--muted);max-width:46ch;margin:20px 0 28px}
+.tiles{position:relative;height:340px}
+.tile{position:absolute;border-radius:24px;display:grid;place-items:center}
+.t1{width:150px;height:150px;background:var(--teal);left:0;top:10px}
+.t1 i{width:70px;height:70px;border:12px solid var(--bg);border-radius:50%;display:block;border-right-color:var(--sun)}
+.t2{width:170px;height:170px;background:var(--sun);right:0;top:90px}
+.t2 i{border-left:46px solid var(--ink);border-top:28px solid transparent;border-bottom:28px solid transparent;margin-left:12px}
+.t3{width:220px;height:130px;background:var(--surface);border:2px solid var(--ink);left:40px;bottom:0;align-content:start;padding:14px;gap:8px;justify-items:start}
+.t3 b{display:block;height:10px;border-radius:5px;background:var(--line);width:100%}
+.t3 b:first-child{background:var(--teal);width:40%}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:28px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{font-size:1.4rem;margin-bottom:10px}
+.card p{margin:0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;border-left:4px solid var(--sun);padding-left:14px}
+.steps li::before{content:counter(s);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.6rem;color:var(--sun);display:block}
+.steps span{color:var(--muted)}
+.contact{display:grid;gap:14px;max-width:560px}
+label{font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.tiles{height:300px}.services,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="logo">The Vision</span><a class="btn" href="#order">Start a project</a></header>
+
+<div class="hero">
+<div>
+<h1>Logos, short videos and websites for new brands.</h1>
+<p>I design the look of your brand and build the pages and videos that show it off. Made in Egypt, delivered fast, and fixed until you’re happy.</p>
+<a class="btn" href="#order">Tell me what you need</a>
+</div>
+<div class="tiles" aria-hidden="true">
+<div class="tile t1"><i></i></div>
+<div class="tile t2"><i></i></div>
+<div class="tile t3"><b></b><b></b><b></b></div>
+</div>
+</div>
+
+<section id="services">
+<h2>What I make</h2>
+<div class="services">
+<div class="card"><h3>Logos</h3><p>A simple, memorable logo with colors and fonts, delivered in the files you need for social media, print and your website.</p></div>
+<div class="card"><h3>Short AI videos</h3><p>Ads, intros and product clips of 10 to 30 seconds, made with AI tools and edited to match your brand.</p></div>
+<div class="card"><h3>Websites</h3><p>A clear, fast website that works on phones, with your products or services, contact details and a WhatsApp button.</p></div>
+</div>
+</section>
+
+<section id="how">
+<h2>How an order works</h2>
+<ol class="steps">
+<li>You message me<br><span>Tell me about your brand and what you need.</span></li>
+<li>I send a plan<br><span>Price, timing and what you will get.</span></li>
+<li>I make a first version<br><span>You review it and ask for changes.</span></li>
+<li>You get the final files<br><span>Ready to use right away.</span></li>
+</ol>
+</section>
+
+<section id="order">
+<h2>Send your request</h2>
+<div class="contact">
+<label>Your name<input id="n" autocomplete="name"></label>
+<label>What do you need?<select id="s"><option>A logo</option><option>A short AI video</option><option>A website</option><option>More than one</option></select></label>
+<label>Tell me about your project<textarea id="m" rows="4"></textarea></label>
+<div class="btns"><button class="btn wa" id="go" type="button">Send on WhatsApp</button><button class="btn ig" id="ig" type="button">Send on Instagram</button></div>
+</div>
+</section>
+
+<footer>The Vision · Cairo, Egypt</footer>
+</div>
+<script>
+// Change this to your WhatsApp number: country code first, no + or spaces.
+var WHATSAPP="201501113511";
+// Change this to your Instagram username, without the @ sign.
+var INSTAGRAM="thevision_eg";
+document.getElementById("go").addEventListener("click",function(){
+var t="Hello, my name is "+document.getElementById("n").value+". I need: "+document.getElementById("s").value+". "+document.getElementById("m").value;
+window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t),"_blank");
+});
+document.getElementById("ig").addEventListener("click",function(){
+var t="Hello, my name is "+document.getElementById("n").value+". I need: "+document.getElementById("s").value+". "+document.getElementById("m").value;
+try{navigator.clipboard.writeText(t);}catch(e){}
+window.open("https://ig.me/m/"+INSTAGRAM,"_blank");
+});
+</script>
+</body>
+</html>
