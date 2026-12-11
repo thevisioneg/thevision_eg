@@ -25,7 +25,7 @@
   <h2>Owner Access</h2>
   <p style="color:#9a9aa2;font-size:14px;margin:0">Enter your password to view client requests.</p>
   <input type="password" id="passInput" placeholder="Password">
-  <button class="btn" id="loginBtn" style="width:100%">Unlock Dashboard</button>
+  <button class="btn" id="loginBtn" type="button" style="width:100%">Unlock Dashboard</button>
   <p id="err" style="color:#EE2A7B;font-size:14px;margin:10px 0 0"></p>
 </div>
 
@@ -35,17 +35,18 @@
       <h1>Client Requests</h1>
       <p style="color:#9a9aa2;margin:0">The Vision · Incoming Leads</p>
     </div>
-    <button class="btn" id="refreshBtn">↻ Refresh</button>
+    <button class="btn" id="refreshBtn" type="button">↻ Refresh</button>
   </div>
   <div id="list" class="grid"><p>Loading requests...</p></div>
 </div>
 
 <script>
 var ADMIN_PASS = "vision2026";
-var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAwiWDoYPOZaFFRGRTA8_pAoMuo0n9ACCzJVc9034xjj8zD4Lt0ANP2dM7WsET-5il/exec";
+var SCRIPT_URL = "https://google.com";
 
 document.getElementById("loginBtn").onclick = function(){
-  if(document.getElementById("passInput").value === ADMIN_PASS){
+  var val = document.getElementById("passInput").value.trim();
+  if(val === ADMIN_PASS){
     document.getElementById("loginView").style.display = "none";
     document.getElementById("dashView").style.display = "block";
     loadRequests();
@@ -58,29 +59,31 @@ function loadRequests(){
   var list = document.getElementById("list");
   list.innerHTML = "<p style='color:#9a9aa2'>Loading requests...</p>";
   fetch(SCRIPT_URL).then(function(r){ return r.json(); }).then(function(rows){
-    if(!rows.length){
+    if(!rows || !rows.length){
       list.innerHTML = "<p style='color:#9a9aa2'>No requests yet.</p>";
       return;
     }
     list.innerHTML = "";
     rows.reverse().forEach(function(item){
       var cleanPhone = String(item.Phone || "").replace(/\D/g, "");
-      if(cleanPhone.startsWith("0")) cleanPhone = "/2" + cleanPhone;
+      if(cleanPhone.startsWith("0")) cleanPhone = "2" + cleanPhone;
+      if(!cleanPhone.startsWith("20")) cleanPhone = "20" + cleanPhone;
       var waMsg = encodeURIComponent("Hi " + item.Name + ", thanks for reaching out to The Vision regarding your " + item.Service + "!");
       var card = document.createElement("div");
       card.className = "req";
+      var waUrl = ["https://wa.me", cleanPhone].join("/") + "?text=" + waMsg;
       card.innerHTML =
         "<div>" +
           "<span class='badge'>" + (item.Service || "Project") + "</span>" +
-          "<h3 style='margin:8px 0 4px'>" + (item.Name || "Client") + " · <span style='font-weight:400;color:#ccc'>" + (item.Phone || "") + "</span></h3>" +
+          "<h3 style='margin:8px 0 4px'>" + (item.Name || "Client") + " · <span style='font-weight:400;color:#ccc'>0" + cleanPhone.slice(2) + "</span></h3>" +
           "<p style='margin:6px 0;color:#ddd'>" + (item.Details || "") + "</p>" +
           "<div class='meta'>" + (item.Date || "") + "</div>" +
         "</div>" +
-        "<a class='btn wa' href='https://wa.me' + cleanPhone + "?text=" + waMsg + "' target='_blank'>Chat on WhatsApp</a>";
+        "<a class='btn wa' href='" + waUrl + "' target='_blank'>Chat on WhatsApp</a>";
       list.appendChild(card);
     });
-  }).catch(function(){
-    list.innerHTML = "<p style='color:#EE2A7B'>Error loading requests.</p>";
+  }).catch(function(e){
+    list.innerHTML = "<p style='color:#EE2A7B'>Error loading requests. Check Apps Script permissions.</p>";
   });
 }
 
