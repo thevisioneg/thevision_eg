@@ -3,23 +3,38 @@
 <head>
 <meta charset="utf-8">
 <title>The Vision – Logos, AI videos and websites</title>
-<meta name="claude:search" content="A one-page services website for The Vision, a freelance studio in Egypt. Visitors see three services (logo design, short AI videos, websites), how an order works, and a form that sends a request on WhatsApp or Instagram. Clean black and white look with blue details, a green WhatsApp button and an Instagram-colored button, works on phones and in dark mode.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#000000;--muted:#555555;--teal:#000000;--sun:#2F5BFF;--line:#DDDDDD;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--surface:#111111;--ink:#FFFFFF;--muted:#AAAAAA;--teal:#FFFFFF;--sun:#5B80FF;--line:#333333;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#000000;--surface:#111111;--ink:#FFFFFF;--muted:#AAAAAA;--teal:#FFFFFF;--sun:#5B80FF;--line:#333333;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.6;font-size:17px}
 h1,h2,h3{font-family:'Bricolage Grotesque',Cairo,sans-serif;line-height:1.1;margin:0}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* Header & 3-Line Menu (☰) */
 header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
 .logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.25rem}
+.nav-right{display:flex;align-items:center;gap:10px}
 .btn{display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.menu-btn{background:var(--surface);border:1px solid var(--line);width:46px;height:46px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;padding:0}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px}
+
+/* Side Drawer */
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:90;display:none}
+.drawer-bg.open{display:block}
+.drawer{position:fixed;top:0;right:-310px;width:280px;height:100vh;background:var(--bg);border-left:1px solid var(--line);z-index:100;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:right .25s ease}
+.drawer.open{right:0}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.close-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit}
+.drawer-nav{display:flex;flex-direction:column;gap:14px}
+.drawer-nav a{color:var(--ink);text-decoration:none;font-size:1.15rem;font-weight:700;padding:10px 0;border-bottom:1px solid var(--line)}
+
 .wa{background:#25D366;color:#fff}.ig{background:linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7);color:#fff}.btns{display:flex;gap:12px;flex-wrap:wrap}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:48px 0 72px}
 .hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800}
@@ -39,6 +54,28 @@ section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:28px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
 .card h3{font-size:1.4rem;margin-bottom:10px}
 .card p{margin:0;color:var(--muted)}
+
+/* Portfolio & Filter Tabs */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.filter-btn{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:8px 18px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+.filter-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.work-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.work-card.hidden{display:none}
+.work-card img{width:100%;height:210px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.work-info{padding:20px}
+.work-tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--sun)}
+.work-info h3{font-size:1.25rem;margin:6px 0 8px}
+.work-info p{margin:0;color:var(--muted);font-size:15px}
+.work-link{display:inline-block;margin-top:10px;color:var(--ink);font-weight:700;font-size:14px;text-decoration:underline}
+
+/* Policy Grid */
+.policy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.policy-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.policy-badge{display:inline-block;font-size:12px;font-weight:700;color:var(--sun);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.policy-card h3{font-size:1.3rem;margin-bottom:8px}
+.policy-card p{margin:0;color:var(--muted);font-size:15px}
+
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s;padding:0;list-style:none;margin:0}
 .steps li{counter-increment:s;border-left:4px solid var(--sun);padding-left:14px}
 .steps li::before{content:counter(s);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.6rem;color:var(--sun);display:block}
@@ -47,18 +84,48 @@ section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:28px}
 label{font-weight:600;display:grid;gap:6px}
 input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
-@media (max-width:760px){.hero{grid-template-columns:1fr}.tiles{height:300px}.services,.steps{grid-template-columns:1fr}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.tiles{height:300px}.services,.steps,.policy-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><span class="logo">The Vision</span><a class="btn" href="#order">Start a project</a></header>
+<header>
+  <span class="logo">The Vision</span>
+  <div class="nav-right">
+    <a class="btn" href="#order">Start a project</a>
+    <button class="menu-btn" id="openMenu" type="button" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Side Menu (3 شرط) -->
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer">
+  <div>
+    <div class="drawer-top">
+      <span class="logo">The Vision</span>
+      <button class="close-btn" id="closeMenu" type="button">✕ Close</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#work" class="d-link">My Works</a>
+      <a href="#policy" class="d-link">Our Policy</a>
+      <a href="#services" class="d-link">What I Make</a>
+      <a href="#how" class="d-link">How an Order Works</a>
+      <a href="#order" class="d-link">Start a Project</a>
+    </nav>
+  </div>
+  <span style="font-size:14px;color:var(--muted)">The Vision · Cairo, Egypt</span>
+</aside>
 
 <div class="hero">
 <div>
 <h1>Logos, short videos and websites for new brands.</h1>
-<p>I design the look of your brand and build the pages and videos that show it off. Made in Egypt, delivered fast, and fixed until you’re happy.</p>
-<a class="btn" href="#order">Tell me what you need</a>
+<p>I design the look of your brand and build the pages and videos that show it off. Made in Egypt, delivered in 3–5 days, and fixed until you’re happy.</p>
+<div class="btns">
+  <a class="btn" href="#work">See my works</a>
+  <a class="btn" style="background:var(--surface);color:var(--ink);border:1px solid var(--line)" href="#policy">Our policy</a>
+</div>
 </div>
 <div class="tiles" aria-hidden="true">
 <div class="tile t1"><i></i></div>
@@ -75,22 +142,89 @@ footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
 <div class="card"><h3>Websites</h3><p>A clear, fast website that works on phones, with your products or services, contact details and a WhatsApp button.</p></div>
 </div>
 </section>
-<!-- Selected Work / Portfolio -->
-<section id="work" style="padding: 64px 0; border-top: 1px solid var(--line);">
-  <h2 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 10px;">Selected work</h2>
-  <p style="color: var(--muted); margin: 0 0 32px; max-width: 560px;">
-    Recent brand identity and design work.
-  </p>
 
-  <div style="max-width: 480px;">
-    <article style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;">
-      <img src="for coffe shop.png" alt="Coffee Shop Logo" style="width: 100%; height: auto; display: block; border-bottom: 1px solid var(--line);">
-      <div style="padding: 20px;">
-        <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);">Logo Design</span>
-        <h3 style="margin: 6px 0 8px; font-size: 1.25rem;">Coffee Shop Identity</h3>
-        <p style="margin: 0; color: var(--muted); font-size: 15px;">Clean, memorable logo concept designed for a modern coffee brand.</p>
+<!-- My Works (Portfolio with Filter Tabs for 15 Logos, 10 AI Videos, 3 Websites) -->
+<section id="work">
+  <h2 style="margin-bottom:10px">My works</h2>
+  <p style="color:var(--muted);margin:0 0 24px;max-width:560px">Explore our logos, short AI videos, and websites. Filter by category below.</p>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" type="button" data-filter="all">All Works</button>
+    <button class="filter-btn" type="button" data-filter="logo">Logos</button>
+    <button class="filter-btn" type="button" data-filter="video">Short AI Videos</button>
+    <button class="filter-btn" type="button" data-filter="website">Websites</button>
+  </div>
+
+  <div class="work-grid">
+    <!-- Logo 1 (شغلك الحالي) -->
+    <article class="work-card" data-category="logo">
+      <img src="for coffe shop.png" alt="Coffee Shop Logo">
+      <div class="work-info">
+        <span class="work-tag">Logo Design</span>
+        <h3>Coffee Shop Logo</h3>
+        <p>Clean, memorable logo concept designed for a modern coffee brand.</p>
       </div>
     </article>
+
+    <!-- لما ترفع لوجوهات أو فيديوهات أو مواقع جديدة، انسخ الكارت اللي تحت ده وشيل علامات التعليق -->
+    <!--
+    <article class="work-card" data-category="logo">
+      <img src="logo2.png" alt="Brand Logo">
+      <div class="work-info">
+        <span class="work-tag">Logo Design</span>
+        <h3>Brand Name</h3>
+        <p>Logo design and visual identity.</p>
+      </div>
+    </article>
+
+    <article class="work-card" data-category="video">
+      <img src="video1.png" alt="Short AI Video">
+      <div class="work-info">
+        <span class="work-tag">Short AI Video</span>
+        <h3>15s Product Ad</h3>
+        <p>AI-generated promo video edited for Instagram Reels.</p>
+        <a href="https://instagram.com" target="_blank" class="work-link">Watch video →</a>
+      </div>
+    </article>
+
+    <article class="work-card" data-category="website">
+      <img src="site1.png" alt="Website">
+      <div class="work-info">
+        <span class="work-tag">Website</span>
+        <h3>Brand Landing Page</h3>
+        <p>Fast mobile-ready website with WhatsApp integration.</p>
+        <a href="https://vercel.app" target="_blank" class="work-link">Visit website →</a>
+      </div>
+    </article>
+    -->
+  </div>
+</section>
+
+<!-- Our Policy -->
+<section id="policy">
+  <h2 style="margin-bottom:10px">Our policy</h2>
+  <p style="color:var(--muted);margin:0 0 28px;max-width:560px">Simple, low-risk terms designed to protect your investment and guarantee fast delivery.</p>
+  <div class="policy-grid">
+    <div class="policy-card">
+      <span class="policy-badge">Low Risk Start</span>
+      <h3>20% Deposit Only</h3>
+      <p>Start your project with just a 20% deposit. You only pay the remaining 80% once you review and approve the final design.</p>
+    </div>
+    <div class="policy-card">
+      <span class="policy-badge">Fast Turnaround</span>
+      <h3>3 to 5 Days Maximum</h3>
+      <p>Every logo, short AI video, or website is delivered within 3 to 5 days maximum from project confirmation.</p>
+    </div>
+    <div class="policy-card">
+      <span class="policy-badge">100% Satisfaction</span>
+      <h3>Fixed Until You're Happy</h3>
+      <p>We adjust colors, fonts, edits, or layout based on your feedback until you are completely satisfied with the result.</p>
+    </div>
+    <div class="policy-card">
+      <span class="policy-badge">Full Ownership</span>
+      <h3>Ready-to-Use Source Files</h3>
+      <p>Upon completion, you receive full commercial rights along with high-resolution files ready for print, social media, and web.</p>
+    </div>
   </div>
 </section>
 
@@ -117,18 +251,56 @@ footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
 <footer>The Vision · Cairo, Egypt</footer>
 </div>
 <script>
+// Side Menu (3 شرط)
+var drawer = document.getElementById("drawer");
+var drawerBg = document.getElementById("drawerBg");
+document.getElementById("openMenu").addEventListener("click", function(){
+  drawer.classList.add("open");
+  drawerBg.classList.add("open");
+});
+function closeDrawer(){
+  drawer.classList.remove("open");
+  drawerBg.classList.remove("open");
+}
+document.getElementById("closeMenu").addEventListener("click", closeDrawer);
+drawerBg.addEventListener("click", closeDrawer);
+document.querySelectorAll(".d-link").forEach(function(el){
+  el.addEventListener("click", closeDrawer);
+});
+
+// Portfolio Filter Tabs
+var fBtns = document.querySelectorAll(".filter-btn");
+var wCards = document.querySelectorAll(".work-card");
+fBtns.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    fBtns.forEach(function(b){ b.classList.remove("active"); });
+    btn.classList.add("active");
+    var cat = btn.getAttribute("data-filter");
+    wCards.forEach(function(card){
+      if(cat === "all" || card.getAttribute("data-category") === cat){
+        card.classList.remove("hidden");
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+  });
+});
+
 // Change this to your WhatsApp number: country code first, no + or spaces.
 var WHATSAPP="201501113511";
 // Change this to your Instagram username, without the @ sign.
 var INSTAGRAM="thevision_eg";
-document.getElementById("go").addEventListener("click",function(){
-var t="Hello, my name is "+document.getElementById("n").value+". I need: "+document.getElementById("s").value+". "+document.getElementById("m").value;
-window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t),"_blank");
+
+document.getElementById("go").addEventListener("click", function(){
+  var name = document.getElementById("n").value || "Client";
+  var service = document.getElementById("s").value;
+  var msg = document.getElementById("m").value;
+  var text = encodeURIComponent("Hi The Vision! My name is " + name + ".\nI need: " + service + "\nDetails: " + msg);
+  window.open("https://wa.me" + WHATSAPP + "?text=" + text, "_blank");
 });
-document.getElementById("ig").addEventListener("click",function(){
-var t="Hello, my name is "+document.getElementById("n").value+". I need: "+document.getElementById("s").value+". "+document.getElementById("m").value;
-try{navigator.clipboard.writeText(t);}catch(e){}
-window.open("https://ig.me/m/"+INSTAGRAM,"_blank");
+
+document.getElementById("ig").addEventListener("click", function(){
+  window.open("https://instagram.com" + INSTAGRAM, "_blank");
 });
 </script>
 </body>
