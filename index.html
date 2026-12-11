@@ -240,66 +240,77 @@ footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
 
 <section id="order">
 <h2>Send your request</h2>
-<div class="contact">
-<label>Your name<input id="n" autocomplete="name"></label>
-<label>What do you need?<select id="s"><option>A logo</option><option>A short AI video</option><option>A website</option><option>More than one</option></select></label>
-<label>Tell me about your project<textarea id="m" rows="4"></textarea></label>
-<div class="btns"><button class="btn wa" id="go" type="button">Send on WhatsApp</button><button class="btn ig" id="ig" type="button">Send on Instagram</button></div>
-</div>
+<p style="color:var(--muted);margin:-16px 0 24px">Leave your details below and I will message you back on WhatsApp within 24 hours.</p>
+<form class="contact" id="reqForm">
+  <label>Your name<input id="n" required placeholder="e.g. Ahmed"></label>
+  <label>Your WhatsApp number<input id="p" required placeholder="e.g. 01012345678"></label>
+  <label>What do you need?
+    <select id="s">
+      <option>A logo</option>
+      <option>A short AI video</option>
+      <option>A website</option>
+      <option>More than one</option>
+    </select>
+  </label>
+  <label>Tell me about your project<textarea id="m" rows="4" required placeholder="Brand name, style, or deadline..."></textarea></label>
+  <button class="btn" id="subBtn" type="submit">Submit Request</button>
+  <p id="statusMsg" style="font-weight:600;margin:4px 0 0"></p>
+</form>
 </section>
 
 <footer>The Vision · Cairo, Egypt</footer>
 </div>
 <script>
-// Side Menu (3 شرط)
+var SCRIPT_URL = "https://google.com" + "AKfycbzAwiWDoYPOZaFFRGRTA8_pAoMuo0n9ACCzJVc9034xjj8zD4Lt0ANP2dM7WsET-5il/exec";
+
 var drawer = document.getElementById("drawer");
 var drawerBg = document.getElementById("drawerBg");
-document.getElementById("openMenu").addEventListener("click", function(){
-  drawer.classList.add("open");
-  drawerBg.classList.add("open");
-});
-function closeDrawer(){
-  drawer.classList.remove("open");
-  drawerBg.classList.remove("open");
-}
-document.getElementById("closeMenu").addEventListener("click", closeDrawer);
-drawerBg.addEventListener("click", closeDrawer);
-document.querySelectorAll(".d-link").forEach(function(el){
-  el.addEventListener("click", closeDrawer);
-});
+document.getElementById("openMenu").onclick = function(){ drawer.classList.add("open"); drawerBg.classList.add("open"); };
+function closeDrawer(){ drawer.classList.remove("open"); drawerBg.classList.remove("open"); }
+document.getElementById("closeMenu").onclick = closeDrawer;
+drawerBg.onclick = closeDrawer;
+document.querySelectorAll(".d-link").forEach(function(el){ el.onclick = closeDrawer; });
 
-// Portfolio Filter Tabs
 var fBtns = document.querySelectorAll(".filter-btn");
 var wCards = document.querySelectorAll(".work-card");
 fBtns.forEach(function(btn){
-  btn.addEventListener("click", function(){
+  btn.onclick = function(){
     fBtns.forEach(function(b){ b.classList.remove("active"); });
     btn.classList.add("active");
     var cat = btn.getAttribute("data-filter");
     wCards.forEach(function(card){
-      if(cat === "all" || card.getAttribute("data-category") === cat){
-        card.classList.remove("hidden");
-      } else {
-        card.classList.add("hidden");
-      }
+      card.classList.toggle("hidden", cat !== "all" && card.getAttribute("data-category") !== cat);
     });
+  };
+});
+
+document.getElementById("reqForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var btn = document.getElementById("subBtn");
+  var msg = document.getElementById("statusMsg");
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: JSON.stringify({
+      name: document.getElementById("n").value,
+      phone: document.getElementById("p").value,
+      service: document.getElementById("s").value,
+      details: document.getElementById("m").value
+    })
+  }).then(function(){
+    msg.style.color = "#25D366";
+    msg.textContent = "✓ Request sent! We received your details and will contact you soon.";
+    document.getElementById("reqForm").reset();
+    btn.disabled = false;
+    btn.textContent = "Submit Request";
+  }).catch(function(){
+    msg.style.color = "#EE2A7B";
+    msg.textContent = "Something went wrong. Please try again.";
+    btn.disabled = false;
+    btn.textContent = "Submit Request";
   });
-});
-
-// Change this to your WhatsApp number: country code first, no + or spaces.
-var WHATSAPP="/201501113511";
-// Change this to your Instagram username, without the @ sign.
-var INSTAGRAM="/thevision_eg";
-
-document.getElementById("go").addEventListener("click", function(){
-  var name = document.getElementById("n").value || "Client";
-  var service = document.getElementById("s").value;
-  var msg = document.getElementById("m").value;
-  var text = encodeURIComponent("Hi The Vision! My name is " + name + ".\nI need: " + service + "\nDetails: " + msg);
-  window.open("https://wa.me" + WHATSAPP + "?text=" + text, "_blank");
-});
-document.getElementById("ig").addEventListener("click", function(){
-  window.open("https://instagram.com" + INSTAGRAM, "_blank");
 });
 </script>
 </body>
