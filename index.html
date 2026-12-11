@@ -287,9 +287,9 @@ fBtns.forEach(function(btn){
 });
 
 // Change this to your WhatsApp number: country code first, no + or spaces.
-var WHATSAPP="201501113511";
+var WHATSAPP="/201501113511";
 // Change this to your Instagram username, without the @ sign.
-var INSTAGRAM="thevision_eg";
+var INSTAGRAM="/thevision_eg";
 
 document.getElementById("go").addEventListener("click", function(){
   var name = document.getElementById("n").value || "Client";
@@ -298,7 +298,6 @@ document.getElementById("go").addEventListener("click", function(){
   var text = encodeURIComponent("Hi The Vision! My name is " + name + ".\nI need: " + service + "\nDetails: " + msg);
   window.open("https://wa.me" + WHATSAPP + "?text=" + text, "_blank");
 });
-
 document.getElementById("ig").addEventListener("click", function(){
   window.open("https://instagram.com" + INSTAGRAM, "_blank");
 });
