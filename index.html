@@ -85,6 +85,13 @@ label{font-weight:600;display:grid;gap:6px}
 input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.tiles{height:300px}.services,.steps,.policy-grid{grid-template-columns:1fr}}
+  .ticker-wrap{width:100%;overflow:hidden;background:var(--sun);color:#fff;padding:9px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);user-select:none;direction:ltr;margin-bottom:10px}
+.ticker-track{display:flex;width:max-content;animation:scroll-fast 11s linear infinite}
+.ticker-wrap:hover .ticker-track{animation-play-state:paused}
+.ticker-item{display:flex;align-items:center;gap:22px;padding-right:22px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ticker-dot{color:#000;font-size:15px}
+@keyframes scroll-fast{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
 </style>
 </head>
 <body>
@@ -98,6 +105,30 @@ footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
     </button>
   </div>
 </header>
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item">
+      <span>THE VISION</span><span class="ticker-dot">✦</span>
+      <span>VIDEOS</span><span class="ticker-dot">✦</span>
+      <span>LOGOS</span><span class="ticker-dot">✦</span>
+      <span>WEBSITES</span><span class="ticker-dot">✦</span>
+      <span>THE VISION</span><span class="ticker-dot">✦</span>
+      <span>VIDEOS</span><span class="ticker-dot">✦</span>
+      <span>LOGOS</span><span class="ticker-dot">✦</span>
+      <span>WEBSITES</span><span class="ticker-dot">✦</span>
+    </div>
+    <div class="ticker-item" aria-hidden="true">
+      <span>THE VISION</span><span class="ticker-dot">✦</span>
+      <span>VIDEOS</span><span class="ticker-dot">✦</span>
+      <span>LOGOS</span><span class="ticker-dot">✦</span>
+      <span>WEBSITES</span><span class="ticker-dot">✦</span>
+      <span>THE VISION</span><span class="ticker-dot">✦</span>
+      <span>VIDEOS</span><span class="ticker-dot">✦</span>
+      <span>LOGOS</span><span class="ticker-dot">✦</span>
+      <span>WEBSITES</span><span class="ticker-dot">✦</span>
+    </div>
+  </div>
+</div>
 
 <!-- Side Menu (3 شرط) -->
 <div class="drawer-bg" id="drawerBg"></div>
@@ -134,6 +165,33 @@ footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
 <div class="tile t3"><b></b><b></b><b></b></div>
 </div>
 </div>
+<section id="packages">
+  <h2 style="margin-bottom:10px">Packages &amp; Launch Bundle</h2>
+  <p style="color:var(--muted);margin:0 0 28px;max-width:580px">Start with a single service or save 25% with our full brand launch bundle. Only 20% deposit to start.</p>
+  <div class="services">
+    <div class="card">
+      <span style="font-size:12px;font-weight:700;color:var(--sun)">SINGLE SERVICE</span>
+      <h3 style="margin-top:6px">Logo &amp; Identity</h3>
+      <div style="font-size:1.6rem;font-weight:800;margin:8px 0 12px">800 EGP</div>
+      <p>✓ 2 custom logo concepts<br>✓ Brand colors &amp; fonts<br>✓ High-res PNG, SVG &amp; social kit<br>✓ Delivery in 3 days max</p>
+      <a class="btn" style="margin-top:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line)" href="#order">Choose package</a>
+    </div>
+    <div class="card" style="border:2px solid var(--sun)">
+      <span style="font-size:12px;font-weight:700;color:var(--sun)">BEST VALUE · SAVE 25%</span>
+      <h3 style="margin-top:6px">Brand Launch Bundle</h3>
+      <div style="font-size:1.6rem;font-weight:800;margin:8px 0 12px">2,400 EGP</div>
+      <p>✓ Full Logo &amp; Visual Identity<br>✓ 15–30s Short AI Commercial Video<br>✓ Fast Mobile-Ready Website<br>✓ 20% deposit · 3–5 days delivery</p>
+      <a class="btn" style="margin-top:16px" href="#order">Order Launch Bundle</a>
+    </div>
+    <div class="card">
+      <span style="font-size:12px;font-weight:700;color:var(--sun)">SINGLE SERVICE</span>
+      <h3 style="margin-top:6px">AI Video or Website</h3>
+      <div style="font-size:1.6rem;font-weight:800;margin:8px 0 12px">From 1,000 EGP</div>
+      <p>✓ Cinematic 15–30s AI Reel/Ad<br>✓ Or custom landing page website<br>✓ Revisions until you're happy<br>✓ Delivery in 3–5 days max</p>
+      <a class="btn" style="margin-top:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line)" href="#order">Choose package</a>
+    </div>
+  </div>
+</section>
 
 <section id="services">
 <h2>What I make</h2>
