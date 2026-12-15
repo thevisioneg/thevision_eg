@@ -99,6 +99,8 @@ footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
 <header>
   <span class="logo">The Vision</span>
   <div class="nav-right">
+    <button id="langBtn" type="button" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit">عربي</button>
+
     <a class="btn" href="#order">Start a project</a>
     <button class="menu-btn" id="openMenu" type="button" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -166,32 +168,42 @@ footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
 </div>
 </div>
 <section id="packages">
+  <div style="background:var(--sun);color:#fff;padding:14px 20px;border-radius:16px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div>
+      <strong style="font-size:1.1rem;display:block">🎁 LAUNCH OFFER: First 15 Clients Get 100% FREE Work!</strong>
+      <span style="font-size:14px;opacity:.95">Be among our first 15 brands — get your logo or short AI video completely free in exchange for a review.</span>
+    </div>
+    <a class="btn" style="background:#000;color:#fff;padding:9px 18px;font-size:14px" href="#order">Claim Free Spot</a>
+  </div>
+
   <h2 style="margin-bottom:10px">Packages &amp; Launch Bundle</h2>
-  <p style="color:var(--muted);margin:0 0 28px;max-width:580px">Start with a single service or save 25% with our full brand launch bundle. Only 20% deposit to start.</p>
+  <p style="color:var(--muted);margin:0 0 28px;max-width:580px">After the first 15 free spots, start with a single service or save 25% with our full bundle. Only 20% deposit to start.</p>
+
   <div class="services">
     <div class="card">
       <span style="font-size:12px;font-weight:700;color:var(--sun)">SINGLE SERVICE</span>
       <h3 style="margin-top:6px">Logo &amp; Identity</h3>
-      <div style="font-size:1.6rem;font-weight:800;margin:8px 0 12px">800 EGP</div>
+      <div style="font-size:1.6rem;font-weight:800;margin:8px 0 12px">450 EGP</div>
       <p>✓ 2 custom logo concepts<br>✓ Brand colors &amp; fonts<br>✓ High-res PNG, SVG &amp; social kit<br>✓ Delivery in 3 days max</p>
       <a class="btn" style="margin-top:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line)" href="#order">Choose package</a>
     </div>
     <div class="card" style="border:2px solid var(--sun)">
       <span style="font-size:12px;font-weight:700;color:var(--sun)">BEST VALUE · SAVE 25%</span>
       <h3 style="margin-top:6px">Brand Launch Bundle</h3>
-      <div style="font-size:1.6rem;font-weight:800;margin:8px 0 12px">2,400 EGP</div>
+      <div style="font-size:1.6rem;font-weight:800;margin:8px 0 12px">1,350 EGP</div>
       <p>✓ Full Logo &amp; Visual Identity<br>✓ 15–30s Short AI Commercial Video<br>✓ Fast Mobile-Ready Website<br>✓ 20% deposit · 3–5 days delivery</p>
       <a class="btn" style="margin-top:16px" href="#order">Order Launch Bundle</a>
     </div>
     <div class="card">
       <span style="font-size:12px;font-weight:700;color:var(--sun)">SINGLE SERVICE</span>
       <h3 style="margin-top:6px">AI Video or Website</h3>
-      <div style="font-size:1.6rem;font-weight:800;margin:8px 0 12px">From 1,000 EGP</div>
+      <div style="font-size:1.6rem;font-weight:800;margin:8px 0 12px">From 550 EGP</div>
       <p>✓ Cinematic 15–30s AI Reel/Ad<br>✓ Or custom landing page website<br>✓ Revisions until you're happy<br>✓ Delivery in 3–5 days max</p>
       <a class="btn" style="margin-top:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line)" href="#order">Choose package</a>
     </div>
   </div>
 </section>
+
 
 <section id="services">
 <h2>What I make</h2>
@@ -380,6 +392,60 @@ document.getElementById("reqForm").addEventListener("submit", function(e){
     btn.textContent = "Submit Request";
   });
 });
+  var isAr = false;
+var arMap = {
+  "Start a project": "ابدأ مشروعك",
+  "Logos, short videos and websites for new brands.": "لوجوهات، فيديوهات AI ومواقع إلكترونية للبراندات الجديدة.",
+  "I design the look of your brand and build the pages and videos that show it off. Made in Egypt, delivered in 3–5 days, and fixed until you’re happy.": "بصمملك هوية براندك وببنيلك الموقع والفيديوهات الإعلانية اللي تبيّنه بأقوى شكل. شغل مصري، تسليم في 3–5 أيام، وتعديلات لحد ما تكون راضي 100%.",
+  "See my works": "شوف أعمالي",
+  "Our policy": "سياسة العمل",
+  "🎁 LAUNCH OFFER: First 15 Clients Get 100% FREE Work!": "🎁 عرض الافتتاح: أول 15 عميل شغلهم مجاني 100%!",
+  "Be among our first 15 brands — get your logo or short AI video completely free in exchange for a review.": "خليك من أول 15 براند معانا — احصل على لوجو أو فيديو AI إعلاني مجاناً بالكامل مقابل تقييمك لشغلنا.",
+  "Claim Free Spot": "احجز مكانك المجاني",
+  "Packages & Launch Bundle": "الباقات وباقة الانطلاقة",
+  "After the first 15 free spots, start with a single service or save 25% with our full bundle. Only 20% deposit to start.": "بعد اكتمال أول 15 عميل مجاني، اختار خدمة واحدة أو وفر 25% مع باقة الانطلاقة الكاملة. عربون 20% فقط للبدء.",
+  "Logo & Identity": "لوجو وهوية بصرية",
+  "450 EGP": "450 جنيه",
+  "Brand Launch Bundle": "باقة انطلاقة البراند",
+  "1,350 EGP": "1,350 جنيه",
+  "AI Video or Website": "فيديو AI أو موقع",
+  "From 550 EGP": "تبدأ من 550 جنيه",
+  "Choose package": "اختار الباقة",
+  "Order Launch Bundle": "اطلب باقة الانطلاقة",
+  "What I make": "خدماتنا",
+  "My works": "أعمالي السابقة",
+  "All Works": "كل الأعمال",
+  "Logos": "لوجوهات",
+  "Short AI Videos": "فيديوهات AI",
+  "Websites": "مواقع",
+  "20% Deposit Only": "عربون 20% فقط للبدء",
+  "3 to 5 Days Maximum": "تسليم من 3 إلى 5 أيام كحد أقصى",
+  "Fixed Until You're Happy": "تعديلات لحد ما تكون راضي",
+  "Ready-to-Use Source Files": "استلام كافة الملفات الأصلية",
+  "Send your request": "ابعت طلبك الآن",
+  "Submit Request": "إرسال الطلب",
+  "Contact us": "تواصل معنا مباشرة"
+};
+var origTexts = [];
+document.getElementById("langBtn").onclick = function(){
+  isAr = !isAr;
+  this.textContent = isAr ? "EN" : "عربي";
+  document.documentElement.dir = isAr ? "rtl" : "ltr";
+  var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  var node, idx = 0;
+  while(node = walk.nextNode()){
+    var t = node.nodeValue.trim();
+    if(!t) continue;
+    if(isAr){
+      origTexts[idx] = node.nodeValue;
+      if(arMap[t]) node.nodeValue = node.nodeValue.replace(t, arMap[t]);
+    } else if(origTexts[idx] !== undefined){
+      node.nodeValue = origTexts[idx];
+    }
+    idx++;
+  }
+};
+
 </script>
 </body>
 </html>
