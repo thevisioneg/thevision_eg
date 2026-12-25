@@ -80,26 +80,18 @@ header{display:flex;justify-content:space-between;align-items:center;padding:20p
 .hero .btn--secondary .play-icon{position:absolute;top:50%;left:17px;color:#f5f8ff;font-size:12px;line-height:1;transform:translateY(-50%)}
 .hero .btn:hover{border-color:#60c5ff;background:rgba(0,34,76,.56);box-shadow:0 0 26px rgba(0,126,255,.22)}
 .hero-visual{position:relative;z-index:2;display:grid;place-items:center;isolation:isolate;width:100%;height:min(68vh,530px);min-height:440px}
-.hero-scene{position:relative;left:-1%;display:grid;place-items:center;width:100%;height:100%;transform:translate3d(var(--hero-pointer-x,0px),var(--hero-pointer-y,0px),0);transition:transform .22s ease-out;will-change:transform}
-.hero-sphere{position:relative;z-index:2;width:clamp(370px,30.5vw,430px);aspect-ratio:1;overflow:visible}
-.orb-art{position:absolute;inset:-18.3%;display:block;width:136.6%;height:136.6%;overflow:visible;transform-origin:50% 50%;transform-box:fill-box}
-.orb-render{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;pointer-events:none}
-.hero-sphere.orb-3d-ready .orb-art{display:none}
-.orb-shell{fill:url(#orb-base);stroke:url(#orb-rim);stroke-width:3}
-.orb-top-metal{fill:url(#orb-metal-top);filter:url(#orb-soft-glow)}
-.orb-left-fin{fill:url(#orb-metal-fin);filter:url(#orb-soft-glow)}
-.orb-face{fill:url(#orb-face);stroke:url(#orb-seam);stroke-width:1.5}
-.orb-surface-sweep{fill:url(#orb-metal-fin);opacity:.46;filter:url(#orb-soft-glow);animation:orb-surface-glint 4.5s ease-in-out infinite alternate}
-.orb-spectral{fill:none;stroke:url(#orb-spectrum);stroke-width:8;stroke-linecap:round;filter:url(#orb-light-glow);animation:orb-spectral-glow 3s ease-in-out infinite alternate}
-.orb-spectral-core{fill:none;stroke:#e9faff;stroke-width:1.6;stroke-linecap:round;opacity:.82}
-.orb-gold-reflection{fill:none;stroke:url(#orb-warmth);stroke-width:11;stroke-linecap:round;filter:url(#orb-soft-glow);opacity:.7}
-.orb-gold-line{fill:none;stroke:url(#orb-warmth);stroke-width:2.5;stroke-linecap:round;opacity:.75}
-.orb-front-ribbon{fill:none;stroke:url(#orb-metal-bottom);stroke-width:18;stroke-linecap:round;filter:url(#orb-soft-glow);opacity:.64}
-.orb-front-ribbon-core{fill:none;stroke:url(#orb-rim);stroke-width:2.6;stroke-linecap:round;opacity:.92}
-.orb-edge-light{fill:none;stroke:url(#orb-rim);stroke-width:4;stroke-linecap:round;filter:url(#orb-light-glow);opacity:.92}
-.orb-bottom-metal{fill:url(#orb-metal-bottom);filter:url(#orb-soft-glow)}
-.orb-bottom-line{fill:none;stroke:url(#orb-rim);stroke-width:3;stroke-linecap:round;opacity:.9}
-.orb-glint{fill:none;stroke:#f8fbff;stroke-width:1.5;stroke-linecap:round;opacity:.8}
+.liquid-scene{position:relative;left:-1%;display:grid;place-items:center;width:100%;height:100%;isolation:isolate;transform:translate3d(var(--hero-pointer-x,0px),var(--hero-pointer-y,0px),0);transition:transform .3s ease-out;will-change:transform;perspective:1000px}
+.liquid-ribbon-art{position:absolute;inset:-11% -19%;display:block;width:138%;height:122%;overflow:visible;transform-origin:50% 50%;animation:ribbon-drift 18s ease-in-out infinite}
+.glass-ribbon-back{fill:none;stroke:rgba(45,76,121,.4);stroke-width:158;stroke-linecap:round;stroke-linejoin:round;filter:blur(18px)}
+.glass-ribbon-shadow{fill:none;stroke:#030509;stroke-width:138;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 28px 28px rgba(0,0,0,.72))}
+.glass-ribbon-body{fill:none;stroke:url(#hero-chrome);stroke-width:116;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.glass-ribbon-depth{fill:none;stroke:url(#hero-depth);stroke-width:82;stroke-linecap:round;stroke-linejoin:round;opacity:.76}
+.glass-ribbon-prism{fill:none;stroke:url(#hero-prism);stroke-width:25;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:150 720;stroke-dashoffset:0;opacity:.8;mix-blend-mode:screen;animation:ribbon-light-travel 14s linear infinite}
+.glass-ribbon-edge{fill:none;stroke:rgba(245,249,255,.64);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:92 740;stroke-dashoffset:0;opacity:.76;animation:ribbon-light-travel 10s linear infinite}
+.glass-ribbon-glint{fill:none;stroke:rgba(255,255,255,.82);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:42 690;stroke-dashoffset:0;opacity:.72;animation:ribbon-light-travel 8s linear infinite reverse}
+.liquid-scene::before{position:absolute;z-index:0;inset:12% 4%;content:"";background:radial-gradient(ellipse,rgba(84,127,183,.13),rgba(52,78,112,.055) 38%,transparent 72%);filter:blur(38px);animation:liquid-glow 9s ease-in-out infinite alternate}
+.glass-ribbon-back{filter:blur(15px)}
+.glass-ribbon-shadow{filter:drop-shadow(0 28px 28px rgba(0,0,0,.72))}
 .hero-footer{position:absolute;z-index:5;right:0;bottom:22px;left:0;display:flex;align-items:center;justify-content:space-between}
 .hero-pager{display:flex;align-items:center;gap:16px;color:#e3e7ef;font-size:13px;font-weight:600}
 .hero-pager-rule{width:108px;height:1px;background:linear-gradient(90deg,#c8d1e0,rgba(141,157,184,.35))}
@@ -141,9 +133,9 @@ section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:28px}
 label{font-weight:600;display:grid;gap:6px}
 input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
-@media (max-width:980px){.wrap>header,.hero{width:calc(100vw - 64px);margin-left:calc(50% - 50vw + 32px)}.primary-nav{gap:20px}.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}.hero h1{font-size:clamp(2.8rem,4.9vw,3.7rem)}.hero-tagline{font-size:clamp(1.55rem,3.2vw,2.4rem)}.hero-scene{left:-2%}.hero-sphere{width:clamp(320px,31vw,370px)}}
-@media (max-width:860px){.hero{width:auto;min-height:0;grid-template-columns:1fr;gap:0;margin-left:0;padding:52px 0 34px}.hero-copy{max-width:100%}.hero h1{font-size:clamp(3.2rem,7vw,4.5rem)}.hero-visual{height:clamp(340px,56vw,460px);min-height:340px;margin-top:8px}.hero-scene{left:0}.hero-sphere{width:clamp(300px,46vw,390px)}.hero-footer{position:relative;right:auto;bottom:auto;left:auto;grid-column:1;gap:12px;margin-top:18px}}
-@media (max-width:760px){.wrap>header{width:auto;height:82px;margin-left:0}.primary-nav{display:none}.wrap>header .nav-right{gap:10px}.wrap>header .talk-link{min-height:36px;padding:7px 12px;font-size:12px}.wrap>header .menu-btn{display:flex;width:40px;height:40px}.hero{padding:42px 0 28px}.hero h1{font-size:clamp(2.35rem,10vw,3.8rem)}.hero-tagline{font-size:clamp(1.65rem,6.6vw,2.4rem)}.hero-description{max-width:54ch;margin-bottom:24px;font-size:15px}.hero .btns{gap:18px}.hero-visual{height:clamp(300px,75vw,430px);min-height:300px}.hero-sphere{width:clamp(235px,64vw,310px)}.hero-footer{gap:10px}.hero-pager{gap:6px}.hero-pager-rule{width:24px}.hero-pager a{width:28px;height:28px}.services,.steps,.policy-grid{grid-template-columns:1fr}}
+@media (max-width:980px){.wrap>header,.hero{width:calc(100vw - 64px);margin-left:calc(50% - 50vw + 32px)}.primary-nav{gap:20px}.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}.hero h1{font-size:clamp(2.8rem,4.9vw,3.7rem)}.hero-tagline{font-size:clamp(1.55rem,3.2vw,2.4rem)}}
+@media (max-width:860px){.hero{width:auto;min-height:0;grid-template-columns:1fr;gap:0;margin-left:0;padding:52px 0 34px}.hero-copy{max-width:100%}.hero h1{font-size:clamp(3.2rem,7vw,4.5rem)}.hero-visual{height:clamp(340px,56vw,460px);min-height:340px;margin-top:8px}.hero-footer{position:relative;right:auto;bottom:auto;left:auto;grid-column:1;gap:12px;margin-top:18px}}
+@media (max-width:760px){.wrap>header{width:auto;height:82px;margin-left:0}.primary-nav{display:none}.wrap>header .nav-right{gap:10px}.wrap>header .talk-link{min-height:36px;padding:7px 12px;font-size:12px}.wrap>header .menu-btn{display:flex;width:40px;height:40px}.hero{padding:42px 0 28px}.hero h1{font-size:clamp(2.35rem,10vw,3.8rem)}.hero-tagline{font-size:clamp(1.65rem,6.6vw,2.4rem)}.hero-description{max-width:54ch;margin-bottom:24px;font-size:15px}.hero .btns{gap:18px}.hero-visual{height:clamp(300px,75vw,430px);min-height:300px}.hero-footer{gap:10px}.hero-pager{gap:6px}.hero-pager-rule{width:24px}.hero-pager a{width:28px;height:28px}.services,.steps,.policy-grid{grid-template-columns:1fr}}
 @media (min-width:861px) and (max-width:980px){.hero h1 span{transform:scaleX(1.08)}.hero h1 .hero-title-muted{transform:scaleX(1.08)}}
 @media (max-width:760px){.hero h1 span,.hero h1 .hero-title-muted{transform:scaleX(1)}}
 [dir="rtl"] .wrap>header,[dir="rtl"] .hero{width:100%;margin-left:0;margin-right:0}
@@ -175,7 +167,7 @@ html.intro-pending,html.intro-pending body{background:#000000}
 html.intro-pending body{overflow:hidden}
 html.intro-pending .intro-overlay{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .85s cubic-bezier(.76,0,.24,1),visibility 0s}
 html.intro-pending .ticker-track{animation-play-state:paused}
-.intro-overlay:not(.is-started) .intro-frame,.intro-overlay:not(.is-started) .intro-title,.intro-overlay:not(.is-started) .intro-rule,.intro-overlay:not(.is-started) .intro-letter{animation-play-state:paused}
+.intro-overlay:not(.is-started) .intro-frame,.intro-overlay:not(.is-started) .intro-title,.intro-overlay:not(.is-started) .intro-rule,.intro-overlay:not(.is-started) .intro-letter,.intro-overlay:not(.is-started) .intro-ribbon-art{animation-play-state:paused}
 .intro-stage{position:relative;z-index:1;display:grid;place-items:center;width:100%;min-height:50vh}
 .intro-frame{position:absolute;inset:clamp(18px,4vw,54px);pointer-events:none;opacity:0;background:linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) left top/28px 1px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) left top/1px 28px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) right top/28px 1px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) right top/1px 28px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) left bottom/28px 1px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) left bottom/1px 28px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) right bottom/28px 1px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) right bottom/1px 28px no-repeat;animation:intro-frame-in .7s ease .2s forwards}
 .intro-lockup{display:grid;justify-items:center;gap:clamp(16px,3vh,28px);width:100%}
@@ -226,21 +218,189 @@ html.intro-pending .ticker-track{animation-play-state:paused}
 .motion-enabled.hero-revealed .hero-copy .hero-tagline{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .16s both}
 .motion-enabled.hero-revealed .hero-copy .hero-description{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .22s both}
 .motion-enabled.hero-revealed .hero-copy .btns{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .36s both}
-@keyframes orb-surface-glint{from{opacity:.34;transform:translate(-3px,1px)}to{opacity:.62;transform:translate(5px,-3px)}}
-@keyframes orb-spectral-glow{from{opacity:.72}to{opacity:1}}
 @keyframes hero-copy-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media (hover:hover){.btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(50,108,235,.16)}.drawer-nav a:hover{color:var(--sun);transform:translateX(4px)}.card:hover,.policy-card:hover,.work-card:hover{transform:translateY(-4px);border-color:rgba(91,128,255,.7);box-shadow:0 12px 30px rgba(0,0,0,.22),0 0 18px rgba(48,103,220,.08)}.work-card:hover img{transform:scale(1.025)}.motion-enabled .reveal-section.is-visible .card:hover,.motion-enabled .reveal-section.is-visible .policy-card:hover,.motion-enabled .reveal-section.is-visible .work-card:hover{transform:translateY(-4px)}}
-@media (prefers-reduced-motion:reduce){.orb-art,.orb-spectral,.orb-surface-sweep{animation:none}.hero-scene{transition:none}.drawer-nav a,.btn,.filter-btn,.menu-btn,.close-btn,.card,.policy-card,.work-card,.work-card img{transition:none}.btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover,.card:hover,.policy-card:hover,.work-card:hover,.drawer-nav a:hover,.work-card:hover img{transform:none}.motion-enabled .reveal-section,.motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.drawer-nav a,.btn,.filter-btn,.menu-btn,.close-btn,.card,.policy-card,.work-card,.work-card img{transition:none}.btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover,.card:hover,.policy-card:hover,.work-card:hover,.drawer-nav a:hover,.work-card:hover img{transform:none}.motion-enabled .reveal-section,.motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{opacity:1;transform:none;transition:none}}
 @media (prefers-reduced-motion:reduce){.motion-enabled .reveal-section.is-visible .card:hover,.motion-enabled .reveal-section.is-visible .policy-card:hover,.motion-enabled .reveal-section.is-visible .work-card:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.motion-enabled.hero-revealed .hero-copy h1,.motion-enabled.hero-revealed .hero-copy .hero-tagline,.motion-enabled.hero-revealed .hero-copy .hero-description,.motion-enabled.hero-revealed .hero-copy .btns{animation:none;opacity:1;transform:none}}
+/* Liquid-glass visual system */
+:root{--bg:#030405;--surface:rgba(255,255,255,.035);--ink:#f4f6fa;--muted:#a3a9b3;--teal:#ecf5ff;--sun:#78aefb;--line:rgba(211,224,242,.14);color-scheme:dark}
+html{background:#030405;overflow-x:clip}
+body{width:100%;min-width:0;overflow-x:clip;background:#030405;color:var(--ink);font-family:'Bricolage Grotesque',Cairo,system-ui,sans-serif}
+.wrap{max-width:1120px;padding-right:24px;padding-left:24px}
+.wrap>header{width:min(1280px,calc(100vw - 64px));height:92px;margin-left:calc((100% - min(1280px,calc(100vw - 64px)))/2)}
+.hero{width:min(1280px,calc(100vw - 64px));margin-left:calc((100% - min(1280px,calc(100vw - 64px)))/2)}
+.logo{letter-spacing:.015em}
+.primary-nav a{color:#bfc5cf;font-size:13px;letter-spacing:.035em}
+.primary-nav a::after{right:0;bottom:25px;left:0;height:1px;background:linear-gradient(90deg,transparent,#9ac6ff,transparent)}
+.wrap>header .nav-right{gap:14px}
+.wrap>header #langBtn{color:#dce4f1}
+.wrap>header .talk-link{border-color:rgba(176,207,248,.34);border-radius:999px;background:rgba(255,255,255,.035);backdrop-filter:blur(14px);box-shadow:inset 0 1px rgba(255,255,255,.08);transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.wrap>header .talk-link:hover{border-color:rgba(176,207,248,.7);background:rgba(145,184,235,.1)}
+.talk-dot{background:#99c5ff;box-shadow:0 0 10px rgba(121,175,245,.75)}
+.menu-btn,.close-btn{border-color:rgba(214,227,244,.17);background:rgba(255,255,255,.045);backdrop-filter:blur(12px)}
+.menu-btn span{background:#e8edf5}
+.drawer-bg{background:rgba(0,0,0,.68);backdrop-filter:blur(5px)}
+.drawer{border-color:rgba(214,227,244,.12);background:rgba(9,11,15,.96);box-shadow:-24px 0 65px rgba(0,0,0,.55);backdrop-filter:blur(24px)}
+.drawer-nav a{border-color:rgba(214,227,244,.1);font-size:1.04rem}
+.hero{min-height:clamp(600px,calc(100svh - 92px),790px);padding-top:56px;padding-bottom:86px;background:radial-gradient(ellipse at 74% 48%,rgba(95,124,165,.085),transparent 38%)}
+.hero-copy{max-width:570px}
+.hero-eyebrow{color:#b5c5d9;letter-spacing:.22em}
+.hero-eyebrow::after{background:linear-gradient(90deg,rgba(191,211,240,.42),transparent)}
+.hero h1{font-size:clamp(3.2rem,5.25vw,4.7rem);letter-spacing:-.02em;text-shadow:0 2px 32px rgba(255,255,255,.075)}
+.hero h1 span,.hero h1 .hero-title-muted{width:auto;max-width:100%;transform:none}
+.hero h1 .hero-title-muted{background:linear-gradient(180deg,#f0f2f5 0%,#a7adb7 50%,#626a76 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-tagline{font-size:clamp(1.7rem,3vw,2.55rem);letter-spacing:-.045em}
+.hero-tagline span{color:#91bdff}
+.hero-description{color:#a0a6b0}
+.hero .btn{border-color:rgba(178,208,248,.52);background:linear-gradient(145deg,rgba(237,245,255,.12),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.14),0 8px 26px rgba(0,0,0,.2);backdrop-filter:blur(14px)}
+.hero .btn:hover{border-color:#b9d8ff;background:linear-gradient(145deg,rgba(163,200,248,.2),rgba(255,255,255,.05));box-shadow:inset 0 1px rgba(255,255,255,.18),0 10px 34px rgba(38,91,157,.2)}
+.hero .btn--secondary{border:0;background:transparent;box-shadow:none}
+.hero .btn--secondary::before{border-color:rgba(208,222,247,.54);background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.015));box-shadow:inset 0 1px rgba(255,255,255,.14)}
+.hero .btn--secondary:hover{background:transparent;box-shadow:none}
+.hero-visual{height:min(72vh,590px);min-height:440px;overflow:visible}
+.liquid-scene{perspective:1000px}
+.hero-footer{bottom:22px}
+.hero-pager{color:#c6ceda}
+.hero-pager-rule{background:linear-gradient(90deg,rgba(224,233,246,.54),rgba(144,168,201,.12))}
+.hero-pager a{border-color:rgba(220,230,245,.35);background:rgba(255,255,255,.025);backdrop-filter:blur(8px)}
+.hero-pager a:hover{border-color:#9fc8ff;background:rgba(87,137,201,.14)}
+.ticker-wrap{width:100%;max-width:none;margin:0 0 10px;padding:11px 0;border-color:rgba(217,230,248,.15);background:linear-gradient(90deg,#090b10 0%,#181d25 22%,#26364d 50%,#171c24 78%,#090b10 100%);color:#eaf1fa;box-shadow:inset 0 1px rgba(255,255,255,.12),0 14px 44px rgba(0,0,0,.35)}
+.ticker-item{color:#e5eaf2;font-size:12px;letter-spacing:.17em}
+.ticker-dot{color:#9fc7ff}
+section{position:relative;isolation:isolate;padding:76px 0;border-top-color:rgba(214,226,242,.1)}
+section::after{position:absolute;z-index:-1;top:10%;right:0;width:min(38vw,460px);aspect-ratio:1;border-radius:50%;content:"";background:radial-gradient(ellipse,rgba(115,148,192,.12),rgba(70,102,148,.045) 42%,transparent 72%);filter:blur(42px);pointer-events:none;animation:section-refraction 17s ease-in-out infinite alternate}
+section:nth-of-type(even)::after{right:auto;left:0;background:radial-gradient(ellipse,rgba(78,119,189,.11),rgba(102,86,151,.035) 42%,transparent 72%);animation-delay:-6s}
+section::before{position:absolute;top:-1px;left:0;width:min(180px,30%);height:1px;content:"";background:linear-gradient(90deg,rgba(162,199,246,.55),transparent)}
+section h2{margin-bottom:24px;color:#f0f2f6;font-size:clamp(1.9rem,4vw,2.65rem);letter-spacing:-.025em}
+.card,.policy-card,.work-card{border-color:rgba(215,228,246,.13);border-radius:20px;background:linear-gradient(145deg,rgba(232,240,251,.075),rgba(255,255,255,.023) 44%,rgba(255,255,255,.012));box-shadow:inset 0 1px rgba(255,255,255,.08),0 18px 48px rgba(0,0,0,.16);backdrop-filter:blur(16px)}
+.card,.policy-card{padding:27px}
+.card p,.policy-card p,.work-info p{color:#aab0ba}
+.card h3,.policy-card h3,.work-info h3{color:#f1f3f7}
+.offer-panel{position:relative;overflow:hidden;border:1px solid rgba(189,215,248,.2);border-radius:18px;background:linear-gradient(115deg,rgba(132,170,221,.19),rgba(245,248,255,.055) 43%,rgba(66,99,145,.13));box-shadow:inset 0 1px rgba(255,255,255,.13),0 18px 40px rgba(0,0,0,.22);backdrop-filter:blur(16px)}
+.offer-panel::after{position:absolute;top:-85%;right:8%;width:36%;height:250%;content:"";background:linear-gradient(90deg,transparent,rgba(255,255,255,.055),transparent);transform:rotate(28deg);pointer-events:none}
+.offer-panel strong{color:#f5f7fb}
+.filter-btn{border-color:rgba(215,228,246,.17);background:rgba(255,255,255,.035);color:#cdd4df;backdrop-filter:blur(10px)}
+.filter-btn.active{border-color:rgba(209,228,255,.72);background:linear-gradient(135deg,#dce8f8,#a9bedb);color:#11151b}
+.work-card{overflow:hidden}
+.work-card img{border-bottom-color:rgba(215,228,246,.11)}
+.work-tag,.policy-badge{color:#9fc7ff}
+.work-link{color:#d9e8fc}
+.steps li{border-color:#8eb9f2}
+.steps li::before{color:#a7cbfb}
+input,select,textarea{border-color:rgba(215,228,246,.16);border-radius:13px;background:rgba(255,255,255,.045);color:#f2f5fa;box-shadow:inset 0 1px rgba(255,255,255,.04)}
+input::placeholder,textarea::placeholder{color:#818995}
+label{color:#d6dbe4}
+.contact .btn{justify-self:start}
+button:disabled{cursor:wait;opacity:.6}
+.wa,.ig{border:1px solid rgba(190,213,244,.24);background:linear-gradient(140deg,rgba(164,195,235,.17),rgba(255,255,255,.035));color:#edf3fc}
+footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
+/* A quiet glass refraction carries through the intro and all page sections. */
+.intro-overlay{background:#000}
+.intro-overlay::before{position:absolute;inset:0;content:"";background:radial-gradient(ellipse at 50% 48%,rgba(104,138,183,.12),transparent 42%);pointer-events:none}
+.intro-frame{display:none}
+.intro-stage{z-index:2;min-height:48vh}
+.intro-lockup{gap:clamp(18px,3vh,30px)}
+.intro-kicker{color:rgba(214,226,244,.65);font-size:10px;letter-spacing:.26em}
+.intro-title{position:relative;z-index:2;gap:.22em;color:#edf1f7;font-size:clamp(4rem,13.4vw,12rem);letter-spacing:-.075em;text-shadow:0 10px 44px rgba(162,193,234,.16);animation:intro-title-arrive .95s cubic-bezier(.16,1,.3,1) .12s both}
+.intro-word:first-child{font-size:.72em}
+.intro-letter{color:#eef2f8;text-shadow:0 4px 24px rgba(177,203,237,.18);animation:intro-letter-in .8s cubic-bezier(.16,1,.3,1) forwards}
+.intro-letter::before,.intro-letter::after{display:none}
+.intro-rule{width:min(300px,44vw);background:linear-gradient(90deg,transparent,rgba(218,231,249,.7) 30%,#93bdf2 52%,rgba(218,231,249,.56) 72%,transparent);box-shadow:0 0 24px rgba(94,147,212,.23)}
+.intro-overlay.is-started .intro-stage{animation:none}
+.intro-overlay.is-settled .intro-title{animation:none;text-shadow:0 10px 44px rgba(162,193,234,.16)}
+.intro-overlay.is-settled .intro-letter{color:#edf1f7}
+.skip-intro{border-color:rgba(217,231,250,.25);background:rgba(255,255,255,.055);box-shadow:inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(18px);letter-spacing:.13em}
+.skip-intro::after{color:#b5d5ff}
+.skip-intro:hover{border-color:rgba(209,229,255,.65);background:rgba(169,201,245,.12);box-shadow:0 0 28px rgba(113,157,213,.17)}
+.intro-liquid{position:absolute;top:50%;left:50%;z-index:1;width:min(72vw,900px);height:min(68vh,720px);pointer-events:none;transform:translate(-50%,-50%)}
+.intro-ribbon-art{position:absolute;inset:-8% -18%;width:136%;height:116%;overflow:visible;opacity:.76;animation:ribbon-drift 17s ease-in-out infinite}
+@keyframes intro-title-arrive{from{opacity:0;filter:blur(10px);transform:translateY(17px) scale(.98)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+@keyframes liquid-glow{from{opacity:.55;scale:.9}to{opacity:1;scale:1.08}}
+@keyframes ribbon-drift{0%,100%{transform:translate3d(0,2px,0) rotate(-.6deg) scale(1)}50%{transform:translate3d(-4px,-8px,0) rotate(.65deg) scale(1.015)}}
+@keyframes ribbon-light-travel{to{stroke-dashoffset:-870}}
+@keyframes section-refraction{from{transform:translate3d(0,-12px,0) scale(.92);opacity:.58}to{transform:translate3d(10px,18px,0) scale(1.06);opacity:1}}
+@media (max-width:980px){.hero{min-height:clamp(570px,calc(100svh - 92px),720px)}.hero h1{font-size:clamp(2.8rem,5vw,3.8rem)}.liquid-ribbon-art{inset:-9% -17%;width:134%;height:118%}}
+@media (max-width:860px){.hero{min-height:0;padding:48px 0 34px}.hero-visual{height:clamp(350px,60vw,490px);min-height:350px}.liquid-scene{left:0}.liquid-ribbon-art{inset:-13% -13%;width:126%;height:126%}.hero-footer{margin-top:20px}}
+@media (max-width:760px){.wrap{padding-right:20px;padding-left:20px}.wrap>header{width:auto;height:78px;margin-left:0}.hero{padding:38px 0 28px}.wrap>header .talk-link{min-height:36px;padding:7px 12px}.hero h1{font-size:clamp(2.45rem,10vw,3.65rem)}.hero-tagline{font-size:clamp(1.55rem,6.4vw,2.2rem)}.hero .btns{gap:14px}.hero .btn{padding:10px 17px;font-size:13px}.hero .btn--secondary{padding:7px 0}.hero-visual{height:clamp(300px,88vw,430px);min-height:300px;margin-top:8px}.liquid-ribbon-art{inset:-14% -24%;width:148%;height:126%}.glass-ribbon-shadow{stroke-width:132}.glass-ribbon-body{stroke-width:111}.glass-ribbon-depth{stroke-width:77}.glass-ribbon-prism{stroke-width:23}.ticker-item{font-size:11px;gap:18px;padding-right:18px}section{padding:58px 0}.card,.policy-card{padding:23px}.intro-title{font-size:clamp(4.4rem,20vw,7.2rem)}.intro-word:first-child{font-size:.56em}.intro-liquid{width:min(94vw,520px);height:min(42vh,340px)}.intro-stage{min-height:42vh}}
+@media (max-width:380px){.wrap{padding-right:16px;padding-left:16px}.wrap>header .nav-right{gap:7px}.wrap>header .talk-link{padding-right:9px;padding-left:9px;font-size:11px}.hero .btns{gap:10px}.hero .btn{padding-right:13px;padding-left:13px}.hero .btn--secondary{padding:7px 0}.hero h1{font-size:clamp(2.2rem,10vw,2.6rem)}}
+[dir="rtl"] .hero h1 span,[dir="rtl"] .hero h1 .hero-title-muted{transform:none}
+[dir="rtl"] .hero .btn--secondary .play-icon{right:17px;left:auto}
+[dir="rtl"] .hero-copy{direction:rtl}
+[dir="rtl"] .hero-eyebrow::after{background:linear-gradient(270deg,rgba(191,211,240,.42),transparent)}
+[dir="rtl"] .offer-panel{direction:rtl}
+[dir="rtl"] .liquid-scene{direction:ltr}
+@media (min-width:861px){
+  .hero{overflow:visible}
+  .hero-visual{position:absolute;top:50%;right:calc((100vw - 100%)/-2);left:calc((100vw - 100%)/-2);width:auto;height:min(72vh,590px);min-height:0;transform:translateY(-50%);overflow:hidden}
+  .liquid-scene{left:0;width:100%;height:100%}
+  .liquid-ribbon-art{inset:0;width:100%;height:100%}
+}
+@media (max-width:860px){
+  .hero{overflow:visible}
+  .hero-copy{max-width:100%;min-width:0}
+  .hero-visual{position:relative;top:auto;right:auto;left:auto;width:100vw;margin-left:calc(50% - 50vw);transform:none;overflow:hidden}
+  [dir="rtl"] .hero{grid-template-columns:minmax(0,1fr)}
+  [dir="rtl"] .hero-visual{justify-self:center;margin-left:0}
+  .liquid-scene{left:0;width:100%;height:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .intro-overlay,.skip-intro{transition:none}
+  .intro-frame,.intro-title,.intro-rule,.intro-stage,.intro-letter,.intro-letter::before,.intro-letter::after,.intro-ribbon-art,.liquid-ribbon-art,.glass-ribbon-prism,.glass-ribbon-edge,.glass-ribbon-glint,.liquid-scene::before,section::after,.ticker-track{animation:none!important}
+  .liquid-scene{transition:none}
+  .drawer-nav a,.btn,.filter-btn,.menu-btn,.close-btn,.card,.policy-card,.work-card,.work-card img{transition:none}
+  .btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover,.card:hover,.policy-card:hover,.work-card:hover,.drawer-nav a:hover,.work-card:hover img{transform:none}
+  .motion-enabled .reveal-section,.motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
 <div class="intro-overlay" id="cinematicIntro" role="region" aria-label="The Vision introduction">
   <div class="intro-frame" aria-hidden="true"></div>
+  <div class="intro-liquid" aria-hidden="true">
+    <svg class="intro-ribbon-art" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <linearGradient id="intro-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#050609"/><stop offset="16%" stop-color="#aeb9c9"/>
+          <stop offset="20%" stop-color="#171c24"/><stop offset="32%" stop-color="#f0f3f8"/>
+          <stop offset="36%" stop-color="#303946"/><stop offset="48%" stop-color="#07090d"/>
+          <stop offset="62%" stop-color="#d5dde8"/><stop offset="66%" stop-color="#262e39"/>
+          <stop offset="82%" stop-color="#07090d"/><stop offset="93%" stop-color="#9aa9bd"/>
+          <stop offset="100%" stop-color="#050609"/>
+        </linearGradient>
+        <linearGradient id="intro-depth" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#07090d"/><stop offset="26%" stop-color="#738096"/>
+          <stop offset="38%" stop-color="#111720"/><stop offset="54%" stop-color="#d6e0ed"/>
+          <stop offset="60%" stop-color="#10151c"/><stop offset="100%" stop-color="#040507"/>
+        </linearGradient>
+        <linearGradient id="intro-prism" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#527eff" stop-opacity=".08"/>
+          <stop offset="24%" stop-color="#42baff" stop-opacity=".58"/>
+          <stop offset="37%" stop-color="#7ce7f1" stop-opacity=".9"/>
+          <stop offset="50%" stop-color="#f4e7ff" stop-opacity=".54"/>
+          <stop offset="62%" stop-color="#9e70ec" stop-opacity=".8"/>
+          <stop offset="76%" stop-color="#347df2" stop-opacity=".72"/>
+          <stop offset="100%" stop-color="#527eff" stop-opacity=".06"/>
+        </linearGradient>
+      </defs>
+      <path class="glass-ribbon-back" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-shadow" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-body" style="stroke:url(#intro-chrome)" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-depth" style="stroke:url(#intro-depth)" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-prism" style="stroke:url(#intro-prism)" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-edge" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-glint" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-shadow" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
+      <path class="glass-ribbon-body" style="stroke:url(#intro-chrome)" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
+      <path class="glass-ribbon-depth" style="stroke:url(#intro-depth)" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
+      <path class="glass-ribbon-prism" style="stroke:url(#intro-prism)" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
+      <path class="glass-ribbon-edge" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
+    </svg>
+  </div>
   <div class="intro-stage">
     <div class="intro-lockup">
-      <p class="intro-kicker" aria-hidden="true">Creative studio / Cairo, Egypt</p>
+      <p class="intro-kicker" aria-hidden="true">THE VISION STUDIOS / Cairo, Egypt</p>
       <div class="intro-title" aria-hidden="true">
         <span class="intro-word"><span class="intro-letter" data-char="T">T</span><span class="intro-letter" data-char="H">H</span><span class="intro-letter" data-char="E">E</span></span>
         <span class="intro-word"><span class="intro-letter" data-char="V">V</span><span class="intro-letter" data-char="I">I</span><span class="intro-letter" data-char="S">S</span><span class="intro-letter" data-char="I">I</span><span class="intro-letter" data-char="O">O</span><span class="intro-letter" data-char="N">N</span></span>
@@ -302,101 +462,45 @@ html.intro-pending .ticker-track{animation-play-state:paused}
   </div>
 </div>
 <div class="hero-visual" aria-hidden="true">
-  <div class="hero-scene">
-    <div class="hero-sphere">
-      <svg class="orb-art" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
-        <defs>
-          <radialGradient id="orb-base" cx="30%" cy="24%" r="82%">
-            <stop offset="0" stop-color="#343943"/>
-            <stop offset=".24" stop-color="#151922"/>
-            <stop offset=".57" stop-color="#05070b"/>
-            <stop offset=".84" stop-color="#010204"/>
-            <stop offset="1" stop-color="#000"/>
-          </radialGradient>
-          <radialGradient id="orb-face" cx="31%" cy="22%" r="88%">
-            <stop offset="0" stop-color="#202936"/>
-            <stop offset=".22" stop-color="#0b1018"/>
-            <stop offset=".46" stop-color="#030509"/>
-            <stop offset=".78" stop-color="#000"/>
-            <stop offset="1" stop-color="#070b12"/>
-          </radialGradient>
-          <linearGradient id="orb-rim" x1="13%" y1="8%" x2="87%" y2="94%">
-            <stop offset="0" stop-color="#eaf4ff"/>
-            <stop offset=".2" stop-color="#566780"/>
-            <stop offset=".45" stop-color="#091529"/>
-            <stop offset=".72" stop-color="#eef6ff"/>
-            <stop offset=".84" stop-color="#568bd5"/>
-            <stop offset="1" stop-color="#dce8f8"/>
-          </linearGradient>
-          <linearGradient id="orb-metal-top" x1="23%" y1="0%" x2="78%" y2="100%">
-            <stop offset="0" stop-color="#f8fbff"/>
-            <stop offset=".15" stop-color="#d4dce6"/>
-            <stop offset=".3" stop-color="#596473"/>
-            <stop offset=".47" stop-color="#101722"/>
-            <stop offset=".67" stop-color="#bbc8d8"/>
-            <stop offset=".84" stop-color="#f5f8fc"/>
-            <stop offset="1" stop-color="#222b38"/>
-          </linearGradient>
-          <linearGradient id="orb-metal-fin" x1="20%" y1="10%" x2="95%" y2="90%">
-            <stop offset="0" stop-color="#f5f8fd"/>
-            <stop offset=".18" stop-color="#c5ceda"/>
-            <stop offset=".42" stop-color="#45505f"/>
-            <stop offset=".72" stop-color="#111720"/>
-            <stop offset="1" stop-color="#dce6f2"/>
-          </linearGradient>
-          <linearGradient id="orb-metal-bottom" x1="10%" y1="15%" x2="90%" y2="90%">
-            <stop offset="0" stop-color="#222b39"/>
-            <stop offset=".25" stop-color="#a8b2c0"/>
-            <stop offset=".43" stop-color="#f7faff"/>
-            <stop offset=".55" stop-color="#384455"/>
-            <stop offset=".75" stop-color="#aab8ca"/>
-            <stop offset="1" stop-color="#111824"/>
-          </linearGradient>
-          <linearGradient id="orb-spectrum" x1="8%" y1="15%" x2="90%" y2="70%">
-            <stop offset="0" stop-color="#55dfff"/>
-            <stop offset=".34" stop-color="#168dff"/>
-            <stop offset=".64" stop-color="#a04dff"/>
-            <stop offset=".82" stop-color="#20cfff"/>
-            <stop offset="1" stop-color="#9beeff"/>
-          </linearGradient>
-          <linearGradient id="orb-warmth" x1="8%" y1="8%" x2="92%" y2="92%">
-            <stop offset="0" stop-color="#183c78" stop-opacity=".1"/>
-            <stop offset=".34" stop-color="#f4b65f" stop-opacity=".86"/>
-            <stop offset=".53" stop-color="#719dcc" stop-opacity=".9"/>
-            <stop offset=".78" stop-color="#168eff" stop-opacity=".75"/>
-            <stop offset="1" stop-color="#17284b" stop-opacity=".1"/>
-          </linearGradient>
-          <filter id="orb-soft-glow" x="-35%" y="-35%" width="170%" height="170%">
-            <feGaussianBlur stdDeviation="3.2"/>
-          </filter>
-          <filter id="orb-light-glow" x="-45%" y="-45%" width="190%" height="190%">
-            <feGaussianBlur stdDeviation="5.5"/>
-          </filter>
-          <clipPath id="orb-clip"><circle cx="250" cy="250" r="181"/></clipPath>
-        </defs>
-        <circle class="orb-shell" cx="250" cy="250" r="183"/>
-        <g clip-path="url(#orb-clip)">
-          <path class="orb-bottom-metal" d="M78 273 C107 322 145 355 195 376 C263 405 336 390 392 343 C374 381 337 407 296 419 C237 435 170 412 128 375 C99 349 81 313 78 273Z"/>
-          <path class="orb-top-metal" d="M106 181 C132 119 188 72 249 61 C302 52 349 73 403 99 C379 116 354 114 330 103 C282 82 239 87 198 118 C168 141 146 174 124 191 C114 190 107 187 106 181Z"/>
-          <path class="orb-face" d="M174 146 C211 111 262 96 309 104 C358 112 394 144 414 188 C435 233 426 287 400 326 C371 369 322 393 270 390 C218 387 170 361 143 320 C117 280 115 236 132 197 C142 176 157 159 174 146Z"/>
-          <path class="orb-top-metal" d="M137 177 C158 111 212 64 270 59 C319 55 360 78 407 102 C388 124 364 123 341 111 C302 91 271 82 239 91 C201 101 177 133 153 174 C148 181 142 184 137 177Z"/>
-          <path class="orb-bottom-metal" d="M78 273 C107 322 145 355 195 376 C263 405 336 390 392 343 C374 381 337 407 296 419 C237 435 170 412 128 375 C99 349 81 313 78 273Z"/>
-          <path class="orb-surface-sweep" d="M125 259 C161 213 207 184 257 175 C308 165 354 181 386 215 C356 195 326 187 292 190 C244 194 201 219 169 257 C142 289 126 329 127 363 C109 332 108 292 125 259Z"/>
-          <path class="orb-spectral" d="M176 118 C218 82 266 71 313 85 C334 91 352 102 376 103 C354 115 335 105 312 97 C270 82 231 94 194 129"/>
-          <path class="orb-spectral-core" d="M176 118 C218 82 266 71 313 85 C334 91 352 102 376 103 C354 115 335 105 312 97 C270 82 231 94 194 129"/>
-          <path class="orb-gold-reflection" d="M113 195 C150 173 182 181 214 202 C250 226 283 254 323 273 C348 284 371 287 392 276"/>
-          <path class="orb-gold-line" d="M113 195 C150 173 182 181 214 202 C250 226 283 254 323 273 C348 284 371 287 392 276"/>
-          <path class="orb-front-ribbon" d="M328 112 C375 116 409 151 422 199 C438 253 420 309 386 348 C359 379 324 391 284 391"/>
-          <path class="orb-front-ribbon-core" d="M328 112 C375 116 409 151 422 199 C438 253 420 309 386 348 C359 379 324 391 284 391"/>
-          <path class="orb-edge-light" d="M335 108 C382 110 414 145 428 189 C441 232 433 282 412 319 C388 357 352 380 309 387"/>
-          <path class="orb-bottom-line" d="M89 286 C115 342 168 379 230 394 C293 410 359 387 401 337"/>
-          <path class="orb-glint" d="M124 221 C137 173 159 133 189 104"/>
-          <path class="orb-left-fin" d="M73 252 C77 190 112 124 163 82 C177 70 191 69 190 80 C187 96 162 118 143 148 C121 182 110 216 99 244 C92 261 78 273 71 266 C69 262 70 257 73 252Z"/>
-        </g>
-        <circle cx="250" cy="250" r="182" fill="none" stroke="url(#orb-rim)" stroke-width="2.2" opacity=".8"/>
-      </svg>
-      <canvas class="orb-render" aria-hidden="true"></canvas>
-    </div>
+  <div class="liquid-scene">
+    <svg class="liquid-ribbon-art" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <linearGradient id="hero-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#050609"/><stop offset="16%" stop-color="#aeb9c9"/>
+          <stop offset="20%" stop-color="#171c24"/><stop offset="32%" stop-color="#f0f3f8"/>
+          <stop offset="36%" stop-color="#303946"/><stop offset="48%" stop-color="#07090d"/>
+          <stop offset="62%" stop-color="#d5dde8"/><stop offset="66%" stop-color="#262e39"/>
+          <stop offset="82%" stop-color="#07090d"/><stop offset="93%" stop-color="#9aa9bd"/>
+          <stop offset="100%" stop-color="#050609"/>
+        </linearGradient>
+        <linearGradient id="hero-depth" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#07090d"/><stop offset="26%" stop-color="#738096"/>
+          <stop offset="38%" stop-color="#111720"/><stop offset="54%" stop-color="#d6e0ed"/>
+          <stop offset="60%" stop-color="#10151c"/><stop offset="100%" stop-color="#040507"/>
+        </linearGradient>
+        <linearGradient id="hero-prism" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#527eff" stop-opacity=".08"/>
+          <stop offset="24%" stop-color="#42baff" stop-opacity=".58"/>
+          <stop offset="37%" stop-color="#7ce7f1" stop-opacity=".9"/>
+          <stop offset="50%" stop-color="#f4e7ff" stop-opacity=".54"/>
+          <stop offset="62%" stop-color="#9e70ec" stop-opacity=".8"/>
+          <stop offset="76%" stop-color="#347df2" stop-opacity=".72"/>
+          <stop offset="100%" stop-color="#527eff" stop-opacity=".06"/>
+        </linearGradient>
+      </defs>
+      <path class="glass-ribbon-back" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-shadow" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-body" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-depth" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-prism" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-edge" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-glint" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
+      <path class="glass-ribbon-shadow" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
+      <path class="glass-ribbon-body" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
+      <path class="glass-ribbon-depth" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
+      <path class="glass-ribbon-prism" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
+      <path class="glass-ribbon-edge" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
+    </svg>
   </div>
 </div>
 <div class="hero-footer">
@@ -451,9 +555,9 @@ html.intro-pending .ticker-track{animation-play-state:paused}
 </script>
 <div class="wrap">
 <section id="packages">
-  <div style="background:var(--sun);color:#fff;padding:14px 20px;border-radius:16px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+  <div class="offer-panel" style="color:#fff;padding:14px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <div>
-      <strong style="font-size:1.1rem;display:block">🎁 LAUNCH OFFER: First 5 Clients Get 100% FREE Work!</strong>
+      <strong style="font-size:1.1rem;display:block">LAUNCH OFFER: First 5 Clients Get 100% FREE Work!</strong>
       <span style="font-size:14px;opacity:.95">Be among our first 5 brands — get your logo or short AI video completely free in exchange for a review.</span>
     </div>
     <a class="btn" style="background:#000;color:#fff;padding:9px 18px;font-size:14px" href="#order">Claim Free Spot</a>
@@ -652,46 +756,9 @@ html.intro-pending .ticker-track{animation-play-state:paused}
   var heroTitle = document.getElementById("hero-title");
   var finished = false;
   var removeTimer;
-  var scrambleFrame = 0;
-  var letters = Array.prototype.slice.call(intro.querySelectorAll(".intro-letter"));
-  var finalChars = letters.map(function(letter){ return letter.getAttribute("data-char"); });
   site.setAttribute("aria-hidden", "true");
   site.inert = true;
   intro.classList.add("is-started");
-
-  function scrambleLetters(now, startTime, lastUpdate){
-    var elapsed = now - startTime;
-    if(elapsed - lastUpdate >= 60){
-      letters.forEach(function(letter, index){
-        if(elapsed < 520 + index * 125){
-          var char = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789<>/[]";
-          char = char.charAt(Math.floor(Math.random() * char.length));
-          letter.textContent = char;
-          letter.setAttribute("data-char", char);
-        } else {
-          letter.textContent = finalChars[index];
-          letter.setAttribute("data-char", finalChars[index]);
-        }
-      });
-      intro.style.setProperty("--signal-x", (Math.random() * 18 - 9).toFixed(1) + "px");
-      intro.style.setProperty("--title-signal", (Math.random() * 14 - 7).toFixed(1) + "px");
-      lastUpdate = elapsed;
-    }
-
-    if(elapsed < 1780){
-      scrambleFrame = window.requestAnimationFrame(function(nextTime){ scrambleLetters(nextTime, startTime, lastUpdate); });
-    } else {
-      letters.forEach(function(letter, index){
-        letter.textContent = finalChars[index];
-        letter.setAttribute("data-char", finalChars[index]);
-      });
-      intro.style.setProperty("--signal-x", "0px");
-      intro.style.setProperty("--title-signal", "0px");
-      intro.classList.add("is-settled");
-    }
-  }
-
-  scrambleFrame = window.requestAnimationFrame(function(startTime){ scrambleLetters(startTime, startTime, -60); });
 
   function removeIntro(){
     window.clearTimeout(removeTimer);
@@ -704,7 +771,6 @@ html.intro-pending .ticker-track{animation-play-state:paused}
   function finishIntro(){
     if(finished) return;
     finished = true;
-    window.cancelAnimationFrame(scrambleFrame);
     intro.addEventListener("transitionend", function(event){
       if(event.target === intro && event.propertyName === "opacity") removeIntro();
     });
@@ -799,7 +865,7 @@ var arMap = {
   "I design the look of your brand and build the pages and videos that show it off. Made in Egypt, delivered in 3–5 days, and fixed until you’re happy.": "بصمملك هوية براندك وببنيلك الموقع والفيديوهات الإعلانية اللي تبيّنه بأقوى شكل. شغل مصري، تسليم في 3–5 أيام، وتعديلات لحد ما تكون راضي 100%.",
   "See my works": "شوف أعمالي",
   "Our policy": "سياسة العمل",
-  "🎁 LAUNCH OFFER: First 5 Clients Get 100% FREE Work!": "🎁 عرض الافتتاح: أول 5 عملاء يحصلون على شغل مجاني 100%!",
+  "LAUNCH OFFER: First 5 Clients Get 100% FREE Work!": "عرض الافتتاح: أول 5 عملاء يحصلون على شغل مجاني 100%!",
   "Be among our first 5 brands — get your logo or short AI video completely free in exchange for a review.": "كن من أول 5 علامات تجارية معنا — واحصل على شعار أو فيديو AI إعلاني قصير مجاناً بالكامل مقابل تقييمك لشغلنا.",
   "Claim Free Spot": "احجز مكانك المجاني",
   "Packages & Launch Bundle": "الباقات وباقة الانطلاقة",
@@ -917,7 +983,7 @@ document.getElementById("langBtn").onclick = function(){
      !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   var visual = document.querySelector(".hero-visual");
-  var scene = document.querySelector(".hero-scene");
+  var scene = document.querySelector(".liquid-scene");
   if(!visual || !scene) return;
 
   var frame = 0;
@@ -929,8 +995,8 @@ document.getElementById("langBtn").onclick = function(){
   }
   visual.addEventListener("pointermove", function(event){
     var bounds = visual.getBoundingClientRect();
-    pointer.x = ((event.clientX - bounds.left) / bounds.width - .5) * 13;
-    pointer.y = ((event.clientY - bounds.top) / bounds.height - .5) * 11;
+    pointer.x = ((event.clientX - bounds.left) / bounds.width - .5) * 9;
+    pointer.y = ((event.clientY - bounds.top) / bounds.height - .5) * 8;
     if(!frame) frame = requestAnimationFrame(applyPointer);
   });
   visual.addEventListener("pointerleave", function(){
@@ -940,207 +1006,6 @@ document.getElementById("langBtn").onclick = function(){
   });
 })();
 </script>
-<script>
-(function(){
-  var sphere = document.querySelector(".hero-sphere");
-  var svg = sphere && sphere.querySelector(".orb-art");
-  var canvas = sphere && sphere.querySelector(".orb-render");
-  if(!sphere || !svg || !canvas) return;
 
-  var gl = canvas.getContext("webgl", {
-    alpha: true,
-    antialias: true,
-    premultipliedAlpha: false,
-    powerPreference: "low-power"
-  });
-  if(!gl){
-    console.warn("WebGL is unavailable; the orb's static SVG fallback is shown.");
-    return;
-  }
-
-  var vertexSource = [
-    "attribute vec2 aPosition;",
-    "void main(){ gl_Position = vec4(aPosition, 0.0, 1.0); }"
-  ].join("\n");
-  var fragmentSource = [
-    "precision mediump float;",
-    "uniform vec2 uResolution;",
-    "uniform float uAngle;",
-    "vec3 rotateAxis(vec3 v, vec3 axis, float angle){",
-    "  return v * cos(angle) + cross(axis, v) * sin(angle) + axis * dot(axis, v) * (1.0 - cos(angle));",
-    "}",
-    "void main(){",
-    "  vec2 p = (gl_FragCoord.xy / uResolution) * 2.0 - 1.0;",
-    "  float radius = length(p);",
-    "  float aa = 1.5 / min(uResolution.x, uResolution.y);",
-    "  float edgeAlpha = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, radius);",
-    "  if(edgeAlpha <= 0.0) discard;",
-    "  vec3 worldNormal = normalize(vec3(p, sqrt(max(0.0, 1.0 - dot(p, p)))));",
-    "  vec3 axis = normalize(vec3(0.085, 1.0, 0.04));",
-    "  vec3 surfaceNormal = rotateAxis(worldNormal, axis, -uAngle);",
-    "  float longitude = atan(surfaceNormal.x, surfaceNormal.z);",
-    "  float latitude = asin(clamp(surfaceNormal.y, -1.0, 1.0));",
-    "  vec3 reflection = reflect(vec3(0.0, 0.0, -1.0), worldNormal);",
-    "  float faceLight = pow(max(worldNormal.z, 0.0), 0.75);",
-    "  float centerBox = 1.0 - smoothstep(0.035, 0.28, abs(reflection.y - (0.03 + 0.10 * reflection.x)));",
-    "  float sideBox = 1.0 - smoothstep(0.045, 0.20, abs(reflection.x + 0.36 + 0.12 * reflection.y));",
-    "  float topBox = 1.0 - smoothstep(0.045, 0.18, abs(reflection.y - 0.58 + 0.10 * reflection.x));",
-    "  vec3 color = vec3(0.012, 0.014, 0.02) + vec3(0.035, 0.042, 0.056) * faceLight;",
-    "  color += vec3(0.24, 0.27, 0.32) * centerBox + vec3(0.38, 0.42, 0.50) * sideBox * 0.34 + vec3(0.22, 0.25, 0.32) * topBox * 0.28;",
-    "  float pathA = 0.55 * sin(2.0 * longitude) + 0.20 * sin(4.0 * longitude);",
-    "  float distA = abs(latitude - pathA);",
-    "  float bandA = 1.0 - smoothstep(0.055, 0.12, distA);",
-    "  float bodyA = exp(-pow(distA / 0.075, 2.0));",
-    "  float ridgeA = exp(-pow(distA / 0.018, 2.0));",
-    "  float lipA = exp(-pow((distA - 0.055) / 0.01, 2.0));",
-    "  float grooveA = exp(-pow((distA - 0.128) / 0.014, 2.0));",
-    "  vec3 ribbonA = vec3(0.085, 0.10, 0.13) + vec3(0.16, 0.18, 0.22) * bodyA + vec3(0.32, 0.35, 0.40) * ridgeA + vec3(0.11, 0.13, 0.16) * centerBox + vec3(0.04, 0.05, 0.07) * topBox;",
-    "  color = mix(color, ribbonA, bandA * 0.92);",
-    "  color += vec3(0.24, 0.28, 0.35) * lipA * 0.42;",
-    "  color *= 1.0 - grooveA * 0.52;",
-    "  float pathB = 0.48 * sin(2.0 * longitude + 1.15) - 0.18 * sin(4.0 * longitude - 0.5);",
-    "  float distB = abs(latitude - pathB);",
-    "  float bandB = 1.0 - smoothstep(0.04, 0.092, distB);",
-    "  float bodyB = exp(-pow(distB / 0.06, 2.0));",
-    "  float ridgeB = exp(-pow(distB / 0.014, 2.0));",
-    "  float lipB = exp(-pow((distB - 0.042) / 0.008, 2.0));",
-    "  float grooveB = exp(-pow((distB - 0.098) / 0.012, 2.0));",
-    "  vec3 ribbonB = vec3(0.045, 0.058, 0.09) + vec3(0.14, 0.16, 0.21) * bodyB + vec3(0.28, 0.31, 0.38) * ridgeB + vec3(0.06, 0.09, 0.16) * centerBox + vec3(0.05, 0.07, 0.15) * topBox;",
-    "  color = mix(color, ribbonB, bandB * 0.9);",
-    "  color += mix(vec3(0.12, 0.25, 0.58), vec3(0.30, 0.13, 0.52), smoothstep(-0.2, 0.9, surfaceNormal.y)) * lipB * 0.62;",
-    "  color *= 1.0 - grooveB * 0.48;",
-    "  float pathC = 0.50 * sin(2.0 * longitude - 1.7) + 0.20 * sin(4.0 * longitude + 0.8);",
-    "  float distC = abs(latitude - pathC);",
-    "  float bandC = 1.0 - smoothstep(0.045, 0.10, distC);",
-    "  float bodyC = exp(-pow(distC / 0.065, 2.0));",
-    "  float ridgeC = exp(-pow(distC / 0.016, 2.0));",
-    "  float lipC = exp(-pow((distC - 0.047) / 0.009, 2.0));",
-    "  float grooveC = exp(-pow((distC - 0.108) / 0.013, 2.0));",
-    "  vec3 ribbonC = vec3(0.06, 0.07, 0.095) + vec3(0.14, 0.16, 0.20) * bodyC + vec3(0.29, 0.32, 0.38) * ridgeC + vec3(0.10, 0.12, 0.15) * centerBox + vec3(0.035, 0.045, 0.07) * topBox;",
-    "  color = mix(color, ribbonC, bandC * 0.88);",
-    "  color += mix(vec3(0.12, 0.24, 0.56), vec3(0.30, 0.14, 0.52), smoothstep(-0.2, 0.9, surfaceNormal.x)) * lipC * 0.54;",
-    "  color *= 1.0 - grooveC * 0.46;",
-    "  float rim = 1.0 - smoothstep(0.015, 0.055, worldNormal.z);",
-    "  vec3 rimColor = mix(vec3(0.48, 0.55, 0.68), vec3(0.10, 0.35, 0.85), smoothstep(-0.2, 0.9, worldNormal.x) * 0.55);",
-    "  rimColor = mix(rimColor, vec3(0.42, 0.20, 0.64), smoothstep(0.3, 0.95, worldNormal.y) * 0.55);",
-    "  color += vec3(0.2, 0.3, 0.48) * sideBox * 0.08 + rimColor * rim * 0.3;",
-    "  gl_FragColor = vec4(clamp(color, 0.0, 0.84), edgeAlpha);",
-    "}"
-  ].join("\n");
-
-  function compileShader(type, source, label){
-    var shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if(!gl.getShaderParameter(shader, gl.COMPILE_STATUS)){
-      console.error("Could not compile the 3D orb " + label + " shader.", gl.getShaderInfoLog(shader));
-      gl.deleteShader(shader);
-      return null;
-    }
-    return shader;
-  }
-
-  var vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource, "vertex");
-  var fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource, "fragment");
-  if(!vertexShader || !fragmentShader) return;
-
-  var program = gl.createProgram();
-  gl.attachShader(program, vertexShader);
-  gl.attachShader(program, fragmentShader);
-  gl.linkProgram(program);
-  gl.deleteShader(vertexShader);
-  gl.deleteShader(fragmentShader);
-  if(!gl.getProgramParameter(program, gl.LINK_STATUS)){
-    console.error("Could not link the 3D orb shader program.", gl.getProgramInfoLog(program));
-    gl.deleteProgram(program);
-    return;
-  }
-
-  gl.useProgram(program);
-  var positionLocation = gl.getAttribLocation(program, "aPosition");
-  var resolutionLocation = gl.getUniformLocation(program, "uResolution");
-  var angleLocation = gl.getUniformLocation(program, "uAngle");
-  var buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-    -1, -1, 1, -1, -1, 1, 1, 1
-  ]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(positionLocation);
-  gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-  gl.clearColor(0, 0, 0, 0);
-
-  sphere.classList.add("orb-3d-ready");
-  var width = 0;
-  var height = 0;
-  var angle = 0;
-  var frame = 0;
-  var startTime = performance.now();
-  var inView = true;
-  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  function resize(){
-    var bounds = sphere.getBoundingClientRect();
-    var ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    var nextWidth = Math.max(1, Math.round(bounds.width * ratio));
-    var nextHeight = Math.max(1, Math.round(bounds.height * ratio));
-    if(nextWidth === width && nextHeight === height) return;
-    width = canvas.width = nextWidth;
-    height = canvas.height = nextHeight;
-    gl.viewport(0, 0, width, height);
-    draw();
-  }
-
-  function draw(){
-    gl.viewport(0, 0, width, height);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(resolutionLocation, width, height);
-    gl.uniform1f(angleLocation, angle);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  }
-
-  function pause(){
-    if(frame){
-      window.cancelAnimationFrame(frame);
-      frame = 0;
-    }
-  }
-
-  function animate(now){
-    frame = 0;
-    if(!inView || document.hidden || motionQuery.matches) return;
-    angle = (now - startTime) * 0.00024 % (2.0 * Math.PI);
-    draw();
-    frame = window.requestAnimationFrame(animate);
-  }
-
-  function updateMotion(){
-    if(motionQuery.matches){
-      pause();
-      angle = 0;
-      draw();
-    } else if(inView && !document.hidden && !frame){
-      startTime = performance.now() - angle / 0.00024;
-      frame = window.requestAnimationFrame(animate);
-    }
-  }
-
-  resize();
-  window.addEventListener("resize", resize);
-  document.addEventListener("visibilitychange", updateMotion);
-  if(motionQuery.addEventListener) motionQuery.addEventListener("change", updateMotion);
-  else if(motionQuery.addListener) motionQuery.addListener(updateMotion);
-  if("IntersectionObserver" in window){
-    var orbObserver = new IntersectionObserver(function(entries){
-      inView = entries[0].isIntersecting;
-      if(inView) updateMotion();
-      else pause();
-    });
-    orbObserver.observe(sphere);
-  }
-  updateMotion();
-})();
-</script>
 </body>
 </html>
