@@ -79,11 +79,12 @@ header{display:flex;justify-content:space-between;align-items:center;padding:20p
 .hero .btn--secondary::after{display:none}
 .hero .btn--secondary .play-icon{position:absolute;top:50%;left:17px;color:#f5f8ff;font-size:12px;line-height:1;transform:translateY(-50%)}
 .hero .btn:hover{border-color:#60c5ff;background:rgba(0,34,76,.56);box-shadow:0 0 26px rgba(0,126,255,.22)}
-.hero-visual{position:relative;z-index:2;display:grid;place-items:center;isolation:isolate;width:100%;height:min(68vh,530px);min-height:440px;perspective:1100px}
-.hero-visual::before{content:"";position:absolute;z-index:-1;width:110%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse 48% 42% at 50% 50%,rgba(176,185,197,.28),rgba(91,103,123,.16) 58%,transparent 100%),radial-gradient(circle,rgba(20,69,156,.34),rgba(8,31,76,.22) 42%,transparent 73%);filter:blur(38px);opacity:.9;animation:hero-halo-pulse 7s ease-in-out infinite}
+.hero-visual{position:relative;z-index:2;display:grid;place-items:center;isolation:isolate;width:100%;height:min(68vh,530px);min-height:440px}
 .hero-scene{position:relative;left:-1%;display:grid;place-items:center;width:100%;height:100%;transform:translate3d(var(--hero-pointer-x,0px),var(--hero-pointer-y,0px),0);transition:transform .22s ease-out;will-change:transform}
-.hero-sphere{position:relative;z-index:2;width:clamp(370px,30.5vw,430px);aspect-ratio:1;overflow:visible;filter:drop-shadow(0 0 9px rgba(31,104,213,.58)) drop-shadow(0 15px 34px rgba(0,0,0,.75));animation:hero-sphere-float 3.5s ease-in-out infinite}
-.orb-art{position:absolute;inset:-18.3%;display:block;width:136.6%;height:136.6%;overflow:visible;transform-origin:50% 50%;transform-box:fill-box;animation:orb-art-turn 11s ease-in-out infinite alternate}
+.hero-sphere{position:relative;z-index:2;width:clamp(370px,30.5vw,430px);aspect-ratio:1;overflow:visible}
+.orb-art{position:absolute;inset:-18.3%;display:block;width:136.6%;height:136.6%;overflow:visible;transform-origin:50% 50%;transform-box:fill-box}
+.orb-render{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;pointer-events:none}
+.hero-sphere.orb-3d-ready .orb-art{display:none}
 .orb-shell{fill:url(#orb-base);stroke:url(#orb-rim);stroke-width:3}
 .orb-top-metal{fill:url(#orb-metal-top);filter:url(#orb-soft-glow)}
 .orb-left-fin{fill:url(#orb-metal-fin);filter:url(#orb-soft-glow)}
@@ -225,14 +226,11 @@ html.intro-pending .ticker-track{animation-play-state:paused}
 .motion-enabled.hero-revealed .hero-copy .hero-tagline{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .16s both}
 .motion-enabled.hero-revealed .hero-copy .hero-description{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .22s both}
 .motion-enabled.hero-revealed .hero-copy .btns{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .36s both}
-@keyframes hero-sphere-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
-@keyframes orb-art-turn{from{transform:perspective(1000px) rotateY(-1deg) rotateX(.6deg)}to{transform:perspective(1000px) rotateY(1.4deg) rotateX(-.6deg)}}
 @keyframes orb-surface-glint{from{opacity:.34;transform:translate(-3px,1px)}to{opacity:.62;transform:translate(5px,-3px)}}
-@keyframes hero-halo-pulse{0%,100%{opacity:.72;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
 @keyframes orb-spectral-glow{from{opacity:.72}to{opacity:1}}
 @keyframes hero-copy-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media (hover:hover){.btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(50,108,235,.16)}.drawer-nav a:hover{color:var(--sun);transform:translateX(4px)}.card:hover,.policy-card:hover,.work-card:hover{transform:translateY(-4px);border-color:rgba(91,128,255,.7);box-shadow:0 12px 30px rgba(0,0,0,.22),0 0 18px rgba(48,103,220,.08)}.work-card:hover img{transform:scale(1.025)}.motion-enabled .reveal-section.is-visible .card:hover,.motion-enabled .reveal-section.is-visible .policy-card:hover,.motion-enabled .reveal-section.is-visible .work-card:hover{transform:translateY(-4px)}}
-@media (prefers-reduced-motion:reduce){.hero-sphere,.orb-art,.orb-spectral,.orb-surface-sweep,.hero-visual::before{animation:none}.hero-scene{transition:none}.drawer-nav a,.btn,.filter-btn,.menu-btn,.close-btn,.card,.policy-card,.work-card,.work-card img{transition:none}.btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover,.card:hover,.policy-card:hover,.work-card:hover,.drawer-nav a:hover,.work-card:hover img{transform:none}.motion-enabled .reveal-section,.motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.orb-art,.orb-spectral,.orb-surface-sweep{animation:none}.hero-scene{transition:none}.drawer-nav a,.btn,.filter-btn,.menu-btn,.close-btn,.card,.policy-card,.work-card,.work-card img{transition:none}.btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover,.card:hover,.policy-card:hover,.work-card:hover,.drawer-nav a:hover,.work-card:hover img{transform:none}.motion-enabled .reveal-section,.motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{opacity:1;transform:none;transition:none}}
 @media (prefers-reduced-motion:reduce){.motion-enabled .reveal-section.is-visible .card:hover,.motion-enabled .reveal-section.is-visible .policy-card:hover,.motion-enabled .reveal-section.is-visible .work-card:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.motion-enabled.hero-revealed .hero-copy h1,.motion-enabled.hero-revealed .hero-copy .hero-tagline,.motion-enabled.hero-revealed .hero-copy .hero-description,.motion-enabled.hero-revealed .hero-copy .btns{animation:none;opacity:1;transform:none}}
 </style>
@@ -397,6 +395,7 @@ html.intro-pending .ticker-track{animation-play-state:paused}
         </g>
         <circle cx="250" cy="250" r="182" fill="none" stroke="url(#orb-rim)" stroke-width="2.2" opacity=".8"/>
       </svg>
+      <canvas class="orb-render" aria-hidden="true"></canvas>
     </div>
   </div>
 </div>
@@ -454,14 +453,14 @@ html.intro-pending .ticker-track{animation-play-state:paused}
 <section id="packages">
   <div style="background:var(--sun);color:#fff;padding:14px 20px;border-radius:16px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <div>
-      <strong style="font-size:1.1rem;display:block">🎁 LAUNCH OFFER: First 15 Clients Get 100% FREE Work!</strong>
-      <span style="font-size:14px;opacity:.95">Be among our first 15 brands — get your logo or short AI video completely free in exchange for a review.</span>
+      <strong style="font-size:1.1rem;display:block">🎁 LAUNCH OFFER: First 5 Clients Get 100% FREE Work!</strong>
+      <span style="font-size:14px;opacity:.95">Be among our first 5 brands — get your logo or short AI video completely free in exchange for a review.</span>
     </div>
     <a class="btn" style="background:#000;color:#fff;padding:9px 18px;font-size:14px" href="#order">Claim Free Spot</a>
   </div>
 
   <h2 style="margin-bottom:10px">Packages &amp; Launch Bundle</h2>
-  <p style="color:var(--muted);margin:0 0 28px;max-width:580px">After the first 15 free spots, start with a single service or save 25% with our full bundle. Only 20% deposit to start.</p>
+  <p style="color:var(--muted);margin:0 0 28px;max-width:580px">After the first 5 free spots, start with a single service or save 25% with our full bundle. Only 20% deposit to start.</p>
 
   <div class="services">
     <div class="card">
@@ -512,11 +511,12 @@ html.intro-pending .ticker-track{animation-play-state:paused}
 
   <div class="work-grid">
     <article class="work-card" data-category="website">
+  <img src="eleven-preview.png" alt="ELEVEN Egypt website preview">
   <div class="work-info">
     <span class="work-tag">Website</span>
     <h3>ELEVEN</h3>
     <p>E-commerce store for wallets and card holders.</p>
-    <a href="https://eleven-eg.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    <a class="work-link" href="https://eleven-eg.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
 </article>
     <!-- Logo 1 (شغلك الحالي) -->
@@ -625,7 +625,7 @@ html.intro-pending .ticker-track{animation-play-state:paused}
     </select>
   </label>
   <label>Tell me about your project<textarea id="m" rows="4" required placeholder="Brand name, style, or deadline..."></textarea></label>
-  <button class="btn" id="subBtn" type="submit">Submit Request</button>
+  <button class="btn" id="subBtn" type="submit">Submit Your Request Now</button>
   <p id="statusMsg" style="font-weight:600;margin:4px 0 0"></p>
 </form>
 </section>
@@ -739,12 +739,23 @@ fBtns.forEach(function(btn){
   };
 });
 
+var isAr = false;
+var submitButtonMode = "idle";
+function setSubmitButtonMode(mode){
+  submitButtonMode = mode;
+  var labels = {
+    idle: { en: "Submit Your Request Now", ar: "ابعت طلبك الآن" },
+    sending: { en: "Sending...", ar: "جارٍ الإرسال..." }
+  };
+  document.getElementById("subBtn").textContent = labels[mode][isAr ? "ar" : "en"];
+}
+
 document.getElementById("reqForm").addEventListener("submit", function(e){
   e.preventDefault();
   var btn = document.getElementById("subBtn");
   var msg = document.getElementById("statusMsg");
   btn.disabled = true;
-  btn.textContent = "Sending...";
+  setSubmitButtonMode("sending");
   fetch(SCRIPT_URL, {
     method: "POST",
     mode: "no-cors",
@@ -759,15 +770,14 @@ document.getElementById("reqForm").addEventListener("submit", function(e){
     msg.textContent = "✓ Request sent! We received your details and will contact you soon.";
     document.getElementById("reqForm").reset();
     btn.disabled = false;
-    btn.textContent = "Submit Request";
+    setSubmitButtonMode("idle");
   }).catch(function(){
     msg.style.color = "#EE2A7B";
     msg.textContent = "Something went wrong. Please try again.";
     btn.disabled = false;
-    btn.textContent = "Submit Request";
+    setSubmitButtonMode("idle");
   });
 });
-  var isAr = false;
 var arMap = {
   "Skip intro": "تخطي المقدمة",
   "Start a project": "ابدأ مشروعك",
@@ -789,11 +799,11 @@ var arMap = {
   "I design the look of your brand and build the pages and videos that show it off. Made in Egypt, delivered in 3–5 days, and fixed until you’re happy.": "بصمملك هوية براندك وببنيلك الموقع والفيديوهات الإعلانية اللي تبيّنه بأقوى شكل. شغل مصري، تسليم في 3–5 أيام، وتعديلات لحد ما تكون راضي 100%.",
   "See my works": "شوف أعمالي",
   "Our policy": "سياسة العمل",
-  "🎁 LAUNCH OFFER: First 15 Clients Get 100% FREE Work!": "🎁 عرض الافتتاح: أول 15 عميل شغلهم مجاني 100%!",
-  "Be among our first 15 brands — get your logo or short AI video completely free in exchange for a review.": "خليك من أول 15 براند معانا — احصل على لوجو أو فيديو AI إعلاني مجاناً بالكامل مقابل تقييمك لشغلنا.",
+  "🎁 LAUNCH OFFER: First 5 Clients Get 100% FREE Work!": "🎁 عرض الافتتاح: أول 5 عملاء يحصلون على شغل مجاني 100%!",
+  "Be among our first 5 brands — get your logo or short AI video completely free in exchange for a review.": "كن من أول 5 علامات تجارية معنا — واحصل على شعار أو فيديو AI إعلاني قصير مجاناً بالكامل مقابل تقييمك لشغلنا.",
   "Claim Free Spot": "احجز مكانك المجاني",
   "Packages & Launch Bundle": "الباقات وباقة الانطلاقة",
-  "After the first 15 free spots, start with a single service or save 25% with our full bundle. Only 20% deposit to start.": "بعد اكتمال أول 15 عميل مجاني، اختار خدمة واحدة أو وفر 25% مع باقة الانطلاقة الكاملة. عربون 20% فقط للبدء.",
+  "After the first 5 free spots, start with a single service or save 25% with our full bundle. Only 20% deposit to start.": "بعد اكتمال أول 5 أماكن مجانية، اختر خدمة واحدة أو وفّر 25% مع باقة الانطلاقة الكاملة. عربون 20% فقط للبدء.",
   "Logo & Identity": "لوجو وهوية بصرية",
   "450 EGP": "450 جنيه",
   "Brand Launch Bundle": "باقة انطلاقة البراند",
@@ -803,17 +813,38 @@ var arMap = {
   "Choose package": "اختار الباقة",
   "Order Launch Bundle": "اطلب باقة الانطلاقة",
   "What I make": "خدماتنا",
+  "Short AI videos": "فيديوهات AI قصيرة",
   "My works": "أعمالي السابقة",
   "All Works": "كل الأعمال",
   "Logos": "لوجوهات",
-  "Short AI Videos": "فيديوهات AI",
+  "Short AI Videos": "فيديوهات AI قصيرة",
+  "Short AI Video": "فيديو AI قصير",
   "Websites": "مواقع",
+  "Simple, low-risk terms designed to protect your investment and guarantee fast delivery.": "شروط واضحة ومنخفضة المخاطر لحماية استثمارك وضمان سرعة التسليم.",
+  "Low Risk Start": "بداية منخفضة المخاطر",
+  "Fast Turnaround": "تسليم سريع",
+  "100% Satisfaction": "رضاك مضمون 100%",
+  "Full Ownership": "ملكية كاملة",
   "20% Deposit Only": "عربون 20% فقط للبدء",
   "3 to 5 Days Maximum": "تسليم من 3 إلى 5 أيام كحد أقصى",
   "Fixed Until You're Happy": "تعديلات لحد ما تكون راضي",
   "Ready-to-Use Source Files": "استلام كافة الملفات الأصلية",
-  "Send your request": "ابعت طلبك الآن",
-  "Submit Request": "إرسال الطلب",
+  "Start your project with just a 20% deposit. You only pay the remaining 80% once you review and approve the final design.": "ابدأ مشروعك بعربون 20% فقط. تدفع الـ80% المتبقية بعد مراجعة التصميم النهائي والموافقة عليه.",
+  "Every logo, short AI video, or website is delivered within 3 to 5 days maximum from project confirmation.": "يتم تسليم كل شعار أو فيديو AI قصير أو موقع خلال مدة أقصاها 3 إلى 5 أيام من تأكيد المشروع.",
+  "We adjust colors, fonts, edits, or layout based on your feedback until you are completely satisfied with the result.": "نعدّل الألوان والخطوط والمونتاج أو التخطيط بناءً على ملاحظاتك حتى تصل إلى نتيجة ترضيك تماماً.",
+  "Upon completion, you receive full commercial rights along with high-resolution files ready for print, social media, and web.": "بعد اكتمال المشروع، تحصل على كامل الحقوق التجارية والملفات عالية الدقة الجاهزة للطباعة ووسائل التواصل والويب.",
+  "How an order works": "كيف تسير خطوات الطلب",
+  "You message me": "تراسلني",
+  "Tell me about your brand and what you need.": "أخبرني عن علامتك التجارية وما تحتاج إليه.",
+  "I send a plan": "أرسل لك خطة",
+  "Price, timing and what you will get.": "أوضح لك السعر والمدة وما ستحصل عليه.",
+  "I make a first version": "أجهز النسخة الأولى",
+  "You review it and ask for changes.": "تراجعها وتطلب أي تعديلات.",
+  "You get the final files": "تستلم الملفات النهائية",
+  "Ready to use right away.": "جاهزة للاستخدام فوراً.",
+  "How an Order Works": "كيف تسير خطوات الطلب",
+  "Send your request": "أرسل طلبك",
+  "Submit Your Request Now": "ابعت طلبك الآن",
   "Contact us": "تواصل معنا مباشرة"
 };
 var origTexts = [];
@@ -833,6 +864,7 @@ document.getElementById("langBtn").onclick = function(){
     }
     idx++;
   }
+  setSubmitButtonMode(submitButtonMode);
   this.textContent = isAr ? "EN" : "عربي";
 };
 
@@ -906,6 +938,241 @@ document.getElementById("langBtn").onclick = function(){
     pointer.y = 0;
     if(!frame) frame = requestAnimationFrame(applyPointer);
   });
+})();
+</script>
+<script>
+(function(){
+  var sphere = document.querySelector(".hero-sphere");
+  var svg = sphere && sphere.querySelector(".orb-art");
+  var canvas = sphere && sphere.querySelector(".orb-render");
+  if(!sphere || !svg || !canvas) return;
+
+  var gl = canvas.getContext("webgl", {
+    alpha: true,
+    antialias: true,
+    premultipliedAlpha: false,
+    powerPreference: "low-power"
+  });
+  if(!gl) return;
+
+  var vertexSource = [
+    "attribute vec2 aPosition;",
+    "void main(){ gl_Position = vec4(aPosition, 0.0, 1.0); }"
+  ].join("\n");
+  var fragmentSource = [
+    "precision mediump float;",
+    "uniform vec2 uResolution;",
+    "uniform float uAngle;",
+    "uniform sampler2D uTexture;",
+    "vec3 rotateAxis(vec3 v, vec3 axis, float angle){",
+    "  return v * cos(angle) + cross(axis, v) * sin(angle) + axis * dot(axis, v) * (1.0 - cos(angle));",
+    "}",
+    "void main(){",
+    "  vec2 p = (gl_FragCoord.xy / uResolution) * 2.0 - 1.0;",
+    "  float radius = length(p);",
+    "  float aa = 1.5 / min(uResolution.x, uResolution.y);",
+    "  float edgeAlpha = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, radius);",
+    "  if(edgeAlpha <= 0.0) discard;",
+    "  vec3 worldNormal = normalize(vec3(p, sqrt(max(0.0, 1.0 - dot(p, p)))));",
+    "  vec3 axis = normalize(vec3(0.085, 1.0, 0.04));",
+    "  vec3 surfaceNormal = rotateAxis(worldNormal, axis, -uAngle);",
+    "  vec2 textureUv = vec2(0.5 + surfaceNormal.x * 0.366, 0.5 + surfaceNormal.y * 0.366);",
+    "  vec4 surface = texture2D(uTexture, textureUv);",
+    "  vec3 localView = rotateAxis(vec3(0.0, 0.0, 1.0), axis, -uAngle);",
+    "  vec3 reflection = reflect(-localView, surfaceNormal);",
+    "  float softbox = 1.0 - smoothstep(0.08, 0.24, abs(reflection.x + 0.38 + 0.12 * reflection.y));",
+    "  float glint = pow(max(dot(reflection, normalize(vec3(-0.4, 0.56, 0.72))), 0.0), 72.0);",
+    "  float longitude = atan(surfaceNormal.x, surfaceNormal.z) / 3.14159265;",
+    "  float latitude = asin(clamp(surfaceNormal.y, -1.0, 1.0)) / 1.5707963;",
+    "  float backWeight = 1.0 - smoothstep(-0.35, 0.0, surfaceNormal.z);",
+    "  float backBox = 1.0 - smoothstep(0.15, 0.55, abs(longitude - 0.48 * sin(latitude * 2.0)));",
+    "  float backArc = 1.0 - smoothstep(0.07, 0.20, abs(latitude - (0.44 - 0.12 * cos(longitude * 3.14159265))));",
+    "  float lowerArc = 1.0 - smoothstep(0.06, 0.18, abs(latitude - (-0.62 + 0.10 * cos(longitude * 2.0))));",
+    "  float backSoftbox = 1.0 - smoothstep(0.10, 0.36, abs(reflection.x - 0.28 + 0.15 * reflection.y));",
+    "  vec3 backColor = vec3(0.02, 0.025, 0.04) + vec3(0.26, 0.32, 0.43) * backSoftbox * 0.55 + vec3(0.22, 0.27, 0.36) * backBox * 0.7 + vec3(0.34, 0.40, 0.52) * backArc * 0.65 + vec3(0.25, 0.30, 0.38) * lowerArc * 0.45;",
+    "  vec3 color = mix(surface.rgb, backColor, backWeight);",
+    "  float coreRadius = length(surfaceNormal.xy);",
+    "  float coreFill = 1.0 - smoothstep(0.22, 0.58, coreRadius);",
+    "  vec3 coreColor = vec3(0.155, 0.17, 0.195) + vec3(0.04, 0.05, 0.07) * max(surfaceNormal.y, 0.0);",
+    "  color = mix(color, coreColor, coreFill * 0.88);",
+    "  float coreCurve = surfaceNormal.y - (0.02 - 0.18 * surfaceNormal.x + 0.04 * sin(surfaceNormal.x * 3.0));",
+    "  float coreReflection = 1.0 - smoothstep(0.045, 0.15, abs(coreCurve));",
+    "  float coreSwirl = 1.0 - smoothstep(0.012, 0.045, abs(coreCurve));",
+    "  coreSwirl *= 1.0 - smoothstep(0.28, 0.52, abs(surfaceNormal.x));",
+    "  vec3 swirlColor = mix(vec3(0.32, 0.36, 0.43), vec3(0.12, 0.29, 0.55), smoothstep(0.0, 0.42, surfaceNormal.x));",
+    "  color += vec3(0.24, 0.28, 0.34) * coreReflection * coreFill * 0.42 + swirlColor * coreSwirl * coreFill * 0.32;",
+    "  float rim = 1.0 - smoothstep(0.015, 0.055, worldNormal.z);",
+    "  vec3 rimColor = mix(vec3(0.48, 0.55, 0.68), vec3(0.10, 0.35, 0.85), smoothstep(-0.2, 0.9, worldNormal.x) * 0.55);",
+    "  rimColor = mix(rimColor, vec3(0.42, 0.20, 0.64), smoothstep(0.3, 0.95, worldNormal.y) * 0.55);",
+    "  color += vec3(0.2, 0.3, 0.48) * softbox * 0.07 + vec3(0.65, 0.78, 1.0) * glint * 0.09 + rimColor * rim * 0.3;",
+    "  float surfaceAlpha = mix(surface.a, 1.0, backWeight);",
+    "  gl_FragColor = vec4(color, max(max(surfaceAlpha, rim), coreFill) * edgeAlpha);",
+    "}"
+  ].join("\n");
+
+  function compileShader(type, source, label){
+    var shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if(!gl.getShaderParameter(shader, gl.COMPILE_STATUS)){
+      console.error("Could not compile the 3D orb " + label + " shader.", gl.getShaderInfoLog(shader));
+      gl.deleteShader(shader);
+      return null;
+    }
+    return shader;
+  }
+
+  var vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource, "vertex");
+  var fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource, "fragment");
+  if(!vertexShader || !fragmentShader) return;
+
+  var program = gl.createProgram();
+  gl.attachShader(program, vertexShader);
+  gl.attachShader(program, fragmentShader);
+  gl.linkProgram(program);
+  gl.deleteShader(vertexShader);
+  gl.deleteShader(fragmentShader);
+  if(!gl.getProgramParameter(program, gl.LINK_STATUS)){
+    console.error("Could not link the 3D orb shader program.", gl.getProgramInfoLog(program));
+    gl.deleteProgram(program);
+    return;
+  }
+
+  gl.useProgram(program);
+  var positionLocation = gl.getAttribLocation(program, "aPosition");
+  var resolutionLocation = gl.getUniformLocation(program, "uResolution");
+  var angleLocation = gl.getUniformLocation(program, "uAngle");
+  var textureLocation = gl.getUniformLocation(program, "uTexture");
+  var buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+    -1, -1, 1, -1, -1, 1, 1, 1
+  ]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(positionLocation);
+  gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.clearColor(0, 0, 0, 0);
+
+  var texture = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(textureLocation, 0);
+
+  var svgTexture = svg.cloneNode(true);
+  svgTexture.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  svgTexture.setAttribute("width", "1024");
+  svgTexture.setAttribute("height", "1024");
+  svgTexture.removeAttribute("class");
+  var svgStyle = document.createElementNS("http://www.w3.org/2000/svg", "style");
+  svgStyle.textContent = [
+    ".orb-shell{fill:url(#orb-base);stroke:none}",
+    ".orb-top-metal{fill:url(#orb-metal-top);filter:url(#orb-soft-glow)}",
+    ".orb-left-fin{fill:url(#orb-metal-fin);filter:url(#orb-soft-glow)}",
+    ".orb-face{fill:url(#orb-face);stroke:url(#orb-seam);stroke-width:1.5}",
+    ".orb-surface-sweep{fill:url(#orb-metal-fin);opacity:.46;filter:url(#orb-soft-glow)}",
+    ".orb-spectral{fill:none;stroke:url(#orb-spectrum);stroke-width:8;stroke-linecap:round;filter:url(#orb-light-glow)}",
+    ".orb-spectral-core{fill:none;stroke:#e9faff;stroke-width:1.6;stroke-linecap:round;opacity:.82}",
+    ".orb-gold-reflection{fill:none;stroke:url(#orb-warmth);stroke-width:11;stroke-linecap:round;filter:url(#orb-soft-glow);opacity:.7}",
+    ".orb-gold-line{fill:none;stroke:url(#orb-warmth);stroke-width:2.5;stroke-linecap:round;opacity:.75}",
+    ".orb-front-ribbon{fill:none;stroke:url(#orb-metal-bottom);stroke-width:18;stroke-linecap:round;filter:url(#orb-soft-glow);opacity:.64}",
+    ".orb-front-ribbon-core{fill:none;stroke:url(#orb-rim);stroke-width:2.6;stroke-linecap:round;opacity:.92}",
+    ".orb-edge-light{fill:none;stroke:url(#orb-rim);stroke-width:4;stroke-linecap:round;filter:url(#orb-light-glow);opacity:.92}",
+    ".orb-bottom-metal{fill:url(#orb-metal-bottom);filter:url(#orb-soft-glow)}",
+    ".orb-bottom-line{fill:none;stroke:url(#orb-rim);stroke-width:3;stroke-linecap:round;opacity:.9}",
+    ".orb-glint{fill:none;stroke:#f8fbff;stroke-width:1.5;stroke-linecap:round;opacity:.8}"
+  ].join("\n");
+  svgTexture.insertBefore(svgStyle, svgTexture.firstChild);
+  var outerRim = svgTexture.querySelector('circle[stroke="url(#orb-rim)"]');
+  if(outerRim) outerRim.parentNode.removeChild(outerRim);
+  var svgBlob = new Blob([new XMLSerializer().serializeToString(svgTexture)], {type:"image/svg+xml"});
+  var svgUrl = URL.createObjectURL(svgBlob);
+  var image = new Image();
+  image.onload = function(){
+    URL.revokeObjectURL(svgUrl);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    sphere.classList.add("orb-3d-ready");
+
+    var width = 0;
+    var height = 0;
+    var angle = 0;
+    var frame = 0;
+    var startTime = performance.now();
+    var inView = true;
+    var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function resize(){
+      var bounds = sphere.getBoundingClientRect();
+      var ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      var nextWidth = Math.max(1, Math.round(bounds.width * ratio));
+      var nextHeight = Math.max(1, Math.round(bounds.height * ratio));
+      if(nextWidth === width && nextHeight === height) return;
+      width = canvas.width = nextWidth;
+      height = canvas.height = nextHeight;
+      gl.viewport(0, 0, width, height);
+      draw();
+    }
+
+    function draw(){
+      gl.viewport(0, 0, width, height);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(resolutionLocation, width, height);
+      gl.uniform1f(angleLocation, angle);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    function pause(){
+      if(frame){
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }
+
+    function animate(now){
+      frame = 0;
+      if(!inView || document.hidden || motionQuery.matches) return;
+      angle = (now - startTime) * 0.00024;
+      draw();
+      frame = window.requestAnimationFrame(animate);
+    }
+
+    function updateMotion(){
+      if(motionQuery.matches){
+        pause();
+        angle = 0;
+        draw();
+      } else if(inView && !document.hidden && !frame){
+        startTime = performance.now() - angle / 0.00024;
+        frame = window.requestAnimationFrame(animate);
+      }
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", updateMotion);
+    if(motionQuery.addEventListener) motionQuery.addEventListener("change", updateMotion);
+    else if(motionQuery.addListener) motionQuery.addListener(updateMotion);
+    if("IntersectionObserver" in window){
+      var orbObserver = new IntersectionObserver(function(entries){
+        inView = entries[0].isIntersecting;
+        if(inView) updateMotion();
+        else pause();
+      });
+      orbObserver.observe(sphere);
+    }
+    updateMotion();
+  };
+  image.onerror = function(){
+    URL.revokeObjectURL(svgUrl);
+    console.error("Could not load the chrome orb texture; the static SVG fallback remains visible.");
+  };
+  image.src = svgUrl;
 })();
 </script>
 </body>
