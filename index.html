@@ -336,10 +336,15 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
 [dir="rtl"] .liquid-scene{direction:ltr}
 @media (min-width:861px){
   .hero{overflow:visible}
-  .hero-visual{position:absolute;top:50%;right:calc((100vw - 100%)/-2);left:calc((100vw - 100%)/-2);width:auto;height:min(72vh,590px);min-height:0;transform:translateY(-50%);overflow:hidden}
+  .hero-visual{position:fixed;inset:0;width:100vw;height:100svh;min-height:0;transform:none;overflow:visible}
   .liquid-scene{left:0;width:100%;height:100%}
   .liquid-ribbon-art{inset:0;width:100%;height:100%}
 }
+@media (min-width:861px){
+  .liquid-ribbon-art,.intro-ribbon-art{animation-name:desktop-ribbon-drift;animation-duration:12s}
+  section::after{animation-duration:12s}
+}
+@keyframes desktop-ribbon-drift{0%,100%{transform:translate3d(0,3px,0) rotate(-.8deg) scale(1)}50%{transform:translate3d(-9px,-12px,0) rotate(.85deg) scale(1.02)}}
 @media (max-width:860px){
   .hero{overflow:visible}
   .hero-copy{max-width:100%;min-width:0}
