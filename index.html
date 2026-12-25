@@ -953,7 +953,10 @@ document.getElementById("langBtn").onclick = function(){
     premultipliedAlpha: false,
     powerPreference: "low-power"
   });
-  if(!gl) return;
+  if(!gl){
+    console.warn("WebGL is unavailable; the orb's static SVG fallback is shown.");
+    return;
+  }
 
   var vertexSource = [
     "attribute vec2 aPosition;",
@@ -963,7 +966,6 @@ document.getElementById("langBtn").onclick = function(){
     "precision mediump float;",
     "uniform vec2 uResolution;",
     "uniform float uAngle;",
-    "uniform sampler2D uTexture;",
     "vec3 rotateAxis(vec3 v, vec3 axis, float angle){",
     "  return v * cos(angle) + cross(axis, v) * sin(angle) + axis * dot(axis, v) * (1.0 - cos(angle));",
     "}",
@@ -976,37 +978,53 @@ document.getElementById("langBtn").onclick = function(){
     "  vec3 worldNormal = normalize(vec3(p, sqrt(max(0.0, 1.0 - dot(p, p)))));",
     "  vec3 axis = normalize(vec3(0.085, 1.0, 0.04));",
     "  vec3 surfaceNormal = rotateAxis(worldNormal, axis, -uAngle);",
-    "  vec2 textureUv = vec2(0.5 + surfaceNormal.x * 0.366, 0.5 + surfaceNormal.y * 0.366);",
-    "  vec4 surface = texture2D(uTexture, textureUv);",
-    "  vec3 localView = rotateAxis(vec3(0.0, 0.0, 1.0), axis, -uAngle);",
-    "  vec3 reflection = reflect(-localView, surfaceNormal);",
-    "  float softbox = 1.0 - smoothstep(0.08, 0.24, abs(reflection.x + 0.38 + 0.12 * reflection.y));",
-    "  float glint = pow(max(dot(reflection, normalize(vec3(-0.4, 0.56, 0.72))), 0.0), 72.0);",
-    "  float longitude = atan(surfaceNormal.x, surfaceNormal.z) / 3.14159265;",
-    "  float latitude = asin(clamp(surfaceNormal.y, -1.0, 1.0)) / 1.5707963;",
-    "  float backWeight = 1.0 - smoothstep(-0.35, 0.0, surfaceNormal.z);",
-    "  float backBox = 1.0 - smoothstep(0.15, 0.55, abs(longitude - 0.48 * sin(latitude * 2.0)));",
-    "  float backArc = 1.0 - smoothstep(0.07, 0.20, abs(latitude - (0.44 - 0.12 * cos(longitude * 3.14159265))));",
-    "  float lowerArc = 1.0 - smoothstep(0.06, 0.18, abs(latitude - (-0.62 + 0.10 * cos(longitude * 2.0))));",
-    "  float backSoftbox = 1.0 - smoothstep(0.10, 0.36, abs(reflection.x - 0.28 + 0.15 * reflection.y));",
-    "  vec3 backColor = vec3(0.02, 0.025, 0.04) + vec3(0.26, 0.32, 0.43) * backSoftbox * 0.55 + vec3(0.22, 0.27, 0.36) * backBox * 0.7 + vec3(0.34, 0.40, 0.52) * backArc * 0.65 + vec3(0.25, 0.30, 0.38) * lowerArc * 0.45;",
-    "  vec3 color = mix(surface.rgb, backColor, backWeight);",
-    "  float coreRadius = length(surfaceNormal.xy);",
-    "  float coreFill = 1.0 - smoothstep(0.22, 0.58, coreRadius);",
-    "  vec3 coreColor = vec3(0.155, 0.17, 0.195) + vec3(0.04, 0.05, 0.07) * max(surfaceNormal.y, 0.0);",
-    "  color = mix(color, coreColor, coreFill * 0.88);",
-    "  float coreCurve = surfaceNormal.y - (0.02 - 0.18 * surfaceNormal.x + 0.04 * sin(surfaceNormal.x * 3.0));",
-    "  float coreReflection = 1.0 - smoothstep(0.045, 0.15, abs(coreCurve));",
-    "  float coreSwirl = 1.0 - smoothstep(0.012, 0.045, abs(coreCurve));",
-    "  coreSwirl *= 1.0 - smoothstep(0.28, 0.52, abs(surfaceNormal.x));",
-    "  vec3 swirlColor = mix(vec3(0.32, 0.36, 0.43), vec3(0.12, 0.29, 0.55), smoothstep(0.0, 0.42, surfaceNormal.x));",
-    "  color += vec3(0.24, 0.28, 0.34) * coreReflection * coreFill * 0.42 + swirlColor * coreSwirl * coreFill * 0.32;",
+    "  float longitude = atan(surfaceNormal.x, surfaceNormal.z);",
+    "  float latitude = asin(clamp(surfaceNormal.y, -1.0, 1.0));",
+    "  vec3 reflection = reflect(vec3(0.0, 0.0, -1.0), worldNormal);",
+    "  float faceLight = pow(max(worldNormal.z, 0.0), 0.75);",
+    "  float centerBox = 1.0 - smoothstep(0.035, 0.28, abs(reflection.y - (0.03 + 0.10 * reflection.x)));",
+    "  float sideBox = 1.0 - smoothstep(0.045, 0.20, abs(reflection.x + 0.36 + 0.12 * reflection.y));",
+    "  float topBox = 1.0 - smoothstep(0.045, 0.18, abs(reflection.y - 0.58 + 0.10 * reflection.x));",
+    "  vec3 color = vec3(0.012, 0.014, 0.02) + vec3(0.035, 0.042, 0.056) * faceLight;",
+    "  color += vec3(0.24, 0.27, 0.32) * centerBox + vec3(0.38, 0.42, 0.50) * sideBox * 0.34 + vec3(0.22, 0.25, 0.32) * topBox * 0.28;",
+    "  float pathA = 0.55 * sin(2.0 * longitude) + 0.20 * sin(4.0 * longitude);",
+    "  float distA = abs(latitude - pathA);",
+    "  float bandA = 1.0 - smoothstep(0.055, 0.12, distA);",
+    "  float bodyA = exp(-pow(distA / 0.075, 2.0));",
+    "  float ridgeA = exp(-pow(distA / 0.018, 2.0));",
+    "  float lipA = exp(-pow((distA - 0.055) / 0.01, 2.0));",
+    "  float grooveA = exp(-pow((distA - 0.128) / 0.014, 2.0));",
+    "  vec3 ribbonA = vec3(0.085, 0.10, 0.13) + vec3(0.16, 0.18, 0.22) * bodyA + vec3(0.32, 0.35, 0.40) * ridgeA + vec3(0.11, 0.13, 0.16) * centerBox + vec3(0.04, 0.05, 0.07) * topBox;",
+    "  color = mix(color, ribbonA, bandA * 0.92);",
+    "  color += vec3(0.24, 0.28, 0.35) * lipA * 0.42;",
+    "  color *= 1.0 - grooveA * 0.52;",
+    "  float pathB = 0.48 * sin(2.0 * longitude + 1.15) - 0.18 * sin(4.0 * longitude - 0.5);",
+    "  float distB = abs(latitude - pathB);",
+    "  float bandB = 1.0 - smoothstep(0.04, 0.092, distB);",
+    "  float bodyB = exp(-pow(distB / 0.06, 2.0));",
+    "  float ridgeB = exp(-pow(distB / 0.014, 2.0));",
+    "  float lipB = exp(-pow((distB - 0.042) / 0.008, 2.0));",
+    "  float grooveB = exp(-pow((distB - 0.098) / 0.012, 2.0));",
+    "  vec3 ribbonB = vec3(0.045, 0.058, 0.09) + vec3(0.14, 0.16, 0.21) * bodyB + vec3(0.28, 0.31, 0.38) * ridgeB + vec3(0.06, 0.09, 0.16) * centerBox + vec3(0.05, 0.07, 0.15) * topBox;",
+    "  color = mix(color, ribbonB, bandB * 0.9);",
+    "  color += mix(vec3(0.12, 0.25, 0.58), vec3(0.30, 0.13, 0.52), smoothstep(-0.2, 0.9, surfaceNormal.y)) * lipB * 0.62;",
+    "  color *= 1.0 - grooveB * 0.48;",
+    "  float pathC = 0.50 * sin(2.0 * longitude - 1.7) + 0.20 * sin(4.0 * longitude + 0.8);",
+    "  float distC = abs(latitude - pathC);",
+    "  float bandC = 1.0 - smoothstep(0.045, 0.10, distC);",
+    "  float bodyC = exp(-pow(distC / 0.065, 2.0));",
+    "  float ridgeC = exp(-pow(distC / 0.016, 2.0));",
+    "  float lipC = exp(-pow((distC - 0.047) / 0.009, 2.0));",
+    "  float grooveC = exp(-pow((distC - 0.108) / 0.013, 2.0));",
+    "  vec3 ribbonC = vec3(0.06, 0.07, 0.095) + vec3(0.14, 0.16, 0.20) * bodyC + vec3(0.29, 0.32, 0.38) * ridgeC + vec3(0.10, 0.12, 0.15) * centerBox + vec3(0.035, 0.045, 0.07) * topBox;",
+    "  color = mix(color, ribbonC, bandC * 0.88);",
+    "  color += mix(vec3(0.12, 0.24, 0.56), vec3(0.30, 0.14, 0.52), smoothstep(-0.2, 0.9, surfaceNormal.x)) * lipC * 0.54;",
+    "  color *= 1.0 - grooveC * 0.46;",
     "  float rim = 1.0 - smoothstep(0.015, 0.055, worldNormal.z);",
     "  vec3 rimColor = mix(vec3(0.48, 0.55, 0.68), vec3(0.10, 0.35, 0.85), smoothstep(-0.2, 0.9, worldNormal.x) * 0.55);",
     "  rimColor = mix(rimColor, vec3(0.42, 0.20, 0.64), smoothstep(0.3, 0.95, worldNormal.y) * 0.55);",
-    "  color += vec3(0.2, 0.3, 0.48) * softbox * 0.07 + vec3(0.65, 0.78, 1.0) * glint * 0.09 + rimColor * rim * 0.3;",
-    "  float surfaceAlpha = mix(surface.a, 1.0, backWeight);",
-    "  gl_FragColor = vec4(color, max(max(surfaceAlpha, rim), coreFill) * edgeAlpha);",
+    "  color += vec3(0.2, 0.3, 0.48) * sideBox * 0.08 + rimColor * rim * 0.3;",
+    "  gl_FragColor = vec4(clamp(color, 0.0, 0.84), edgeAlpha);",
     "}"
   ].join("\n");
 
@@ -1042,7 +1060,6 @@ document.getElementById("langBtn").onclick = function(){
   var positionLocation = gl.getAttribLocation(program, "aPosition");
   var resolutionLocation = gl.getUniformLocation(program, "uResolution");
   var angleLocation = gl.getUniformLocation(program, "uAngle");
-  var textureLocation = gl.getUniformLocation(program, "uTexture");
   var buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
@@ -1054,125 +1071,75 @@ document.getElementById("langBtn").onclick = function(){
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   gl.clearColor(0, 0, 0, 0);
 
-  var texture = gl.createTexture();
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.uniform1i(textureLocation, 0);
+  sphere.classList.add("orb-3d-ready");
+  var width = 0;
+  var height = 0;
+  var angle = 0;
+  var frame = 0;
+  var startTime = performance.now();
+  var inView = true;
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  var svgTexture = svg.cloneNode(true);
-  svgTexture.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-  svgTexture.setAttribute("width", "1024");
-  svgTexture.setAttribute("height", "1024");
-  svgTexture.removeAttribute("class");
-  var svgStyle = document.createElementNS("http://www.w3.org/2000/svg", "style");
-  svgStyle.textContent = [
-    ".orb-shell{fill:url(#orb-base);stroke:none}",
-    ".orb-top-metal{fill:url(#orb-metal-top);filter:url(#orb-soft-glow)}",
-    ".orb-left-fin{fill:url(#orb-metal-fin);filter:url(#orb-soft-glow)}",
-    ".orb-face{fill:url(#orb-face);stroke:url(#orb-seam);stroke-width:1.5}",
-    ".orb-surface-sweep{fill:url(#orb-metal-fin);opacity:.46;filter:url(#orb-soft-glow)}",
-    ".orb-spectral{fill:none;stroke:url(#orb-spectrum);stroke-width:8;stroke-linecap:round;filter:url(#orb-light-glow)}",
-    ".orb-spectral-core{fill:none;stroke:#e9faff;stroke-width:1.6;stroke-linecap:round;opacity:.82}",
-    ".orb-gold-reflection{fill:none;stroke:url(#orb-warmth);stroke-width:11;stroke-linecap:round;filter:url(#orb-soft-glow);opacity:.7}",
-    ".orb-gold-line{fill:none;stroke:url(#orb-warmth);stroke-width:2.5;stroke-linecap:round;opacity:.75}",
-    ".orb-front-ribbon{fill:none;stroke:url(#orb-metal-bottom);stroke-width:18;stroke-linecap:round;filter:url(#orb-soft-glow);opacity:.64}",
-    ".orb-front-ribbon-core{fill:none;stroke:url(#orb-rim);stroke-width:2.6;stroke-linecap:round;opacity:.92}",
-    ".orb-edge-light{fill:none;stroke:url(#orb-rim);stroke-width:4;stroke-linecap:round;filter:url(#orb-light-glow);opacity:.92}",
-    ".orb-bottom-metal{fill:url(#orb-metal-bottom);filter:url(#orb-soft-glow)}",
-    ".orb-bottom-line{fill:none;stroke:url(#orb-rim);stroke-width:3;stroke-linecap:round;opacity:.9}",
-    ".orb-glint{fill:none;stroke:#f8fbff;stroke-width:1.5;stroke-linecap:round;opacity:.8}"
-  ].join("\n");
-  svgTexture.insertBefore(svgStyle, svgTexture.firstChild);
-  var outerRim = svgTexture.querySelector('circle[stroke="url(#orb-rim)"]');
-  if(outerRim) outerRim.parentNode.removeChild(outerRim);
-  var svgBlob = new Blob([new XMLSerializer().serializeToString(svgTexture)], {type:"image/svg+xml"});
-  var svgUrl = URL.createObjectURL(svgBlob);
-  var image = new Image();
-  image.onload = function(){
-    URL.revokeObjectURL(svgUrl);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-    sphere.classList.add("orb-3d-ready");
+  function resize(){
+    var bounds = sphere.getBoundingClientRect();
+    var ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    var nextWidth = Math.max(1, Math.round(bounds.width * ratio));
+    var nextHeight = Math.max(1, Math.round(bounds.height * ratio));
+    if(nextWidth === width && nextHeight === height) return;
+    width = canvas.width = nextWidth;
+    height = canvas.height = nextHeight;
+    gl.viewport(0, 0, width, height);
+    draw();
+  }
 
-    var width = 0;
-    var height = 0;
-    var angle = 0;
-    var frame = 0;
-    var startTime = performance.now();
-    var inView = true;
-    var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function draw(){
+    gl.viewport(0, 0, width, height);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(resolutionLocation, width, height);
+    gl.uniform1f(angleLocation, angle);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
 
-    function resize(){
-      var bounds = sphere.getBoundingClientRect();
-      var ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-      var nextWidth = Math.max(1, Math.round(bounds.width * ratio));
-      var nextHeight = Math.max(1, Math.round(bounds.height * ratio));
-      if(nextWidth === width && nextHeight === height) return;
-      width = canvas.width = nextWidth;
-      height = canvas.height = nextHeight;
-      gl.viewport(0, 0, width, height);
-      draw();
-    }
-
-    function draw(){
-      gl.viewport(0, 0, width, height);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(resolutionLocation, width, height);
-      gl.uniform1f(angleLocation, angle);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
-
-    function pause(){
-      if(frame){
-        window.cancelAnimationFrame(frame);
-        frame = 0;
-      }
-    }
-
-    function animate(now){
+  function pause(){
+    if(frame){
+      window.cancelAnimationFrame(frame);
       frame = 0;
-      if(!inView || document.hidden || motionQuery.matches) return;
-      angle = (now - startTime) * 0.00024;
+    }
+  }
+
+  function animate(now){
+    frame = 0;
+    if(!inView || document.hidden || motionQuery.matches) return;
+    angle = (now - startTime) * 0.00024 % (2.0 * Math.PI);
+    draw();
+    frame = window.requestAnimationFrame(animate);
+  }
+
+  function updateMotion(){
+    if(motionQuery.matches){
+      pause();
+      angle = 0;
       draw();
+    } else if(inView && !document.hidden && !frame){
+      startTime = performance.now() - angle / 0.00024;
       frame = window.requestAnimationFrame(animate);
     }
+  }
 
-    function updateMotion(){
-      if(motionQuery.matches){
-        pause();
-        angle = 0;
-        draw();
-      } else if(inView && !document.hidden && !frame){
-        startTime = performance.now() - angle / 0.00024;
-        frame = window.requestAnimationFrame(animate);
-      }
-    }
-
-    resize();
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", updateMotion);
-    if(motionQuery.addEventListener) motionQuery.addEventListener("change", updateMotion);
-    else if(motionQuery.addListener) motionQuery.addListener(updateMotion);
-    if("IntersectionObserver" in window){
-      var orbObserver = new IntersectionObserver(function(entries){
-        inView = entries[0].isIntersecting;
-        if(inView) updateMotion();
-        else pause();
-      });
-      orbObserver.observe(sphere);
-    }
-    updateMotion();
-  };
-  image.onerror = function(){
-    URL.revokeObjectURL(svgUrl);
-    console.error("Could not load the chrome orb texture; the static SVG fallback remains visible.");
-  };
-  image.src = svgUrl;
+  resize();
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", updateMotion);
+  if(motionQuery.addEventListener) motionQuery.addEventListener("change", updateMotion);
+  else if(motionQuery.addListener) motionQuery.addListener(updateMotion);
+  if("IntersectionObserver" in window){
+    var orbObserver = new IntersectionObserver(function(entries){
+      inView = entries[0].isIntersecting;
+      if(inView) updateMotion();
+      else pause();
+    });
+    orbObserver.observe(sphere);
+  }
+  updateMotion();
 })();
 </script>
 </body>
