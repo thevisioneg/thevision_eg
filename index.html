@@ -362,6 +362,19 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
   .btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover,.card:hover,.policy-card:hover,.work-card:hover,.drawer-nav a:hover,.work-card:hover img{transform:none}
   .motion-enabled .reveal-section,.motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{opacity:1;transform:none;transition:none}
 }
+@media (max-width:860px){
+  .wrap>header .talk-link,.menu-btn,.close-btn,.hero .btn,.hero-pager a,.filter-btn{backdrop-filter:blur(6px)}
+  .card,.policy-card,.work-card,.offer-panel{backdrop-filter:blur(8px)}
+  .work-card picture{display:block}
+  .drawer{backdrop-filter:blur(12px)}
+  .liquid-scene::before{filter:blur(18px)}
+  section::after{filter:blur(20px)}
+  .glass-ribbon-back{filter:blur(8px)}
+  .glass-ribbon-shadow{filter:drop-shadow(0 14px 14px rgba(0,0,0,.68))}
+  .motion-paused::after{animation-play-state:paused}
+  .hero.motion-paused .liquid-ribbon-art,.hero.motion-paused .glass-ribbon-prism,.hero.motion-paused .glass-ribbon-edge,.hero.motion-paused .glass-ribbon-glint,.hero.motion-paused .liquid-scene::before,.ticker-wrap.motion-paused .ticker-track{animation-play-state:paused}
+  html.intro-pending .hero .liquid-ribbon-art,html.intro-pending .hero .glass-ribbon-prism,html.intro-pending .hero .glass-ribbon-edge,html.intro-pending .hero .glass-ribbon-glint,html.intro-pending .hero .liquid-scene::before{animation-play-state:paused}
+}
 </style>
 </head>
 <body>
@@ -624,7 +637,10 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
 
   <div class="work-grid">
     <article class="work-card" data-category="website">
-  <img src="eleven-preview.png" alt="ELEVEN Egypt website preview">
+  <picture>
+    <source media="(max-width: 860px)" srcset="eleven-preview-mobile.jpg" type="image/jpeg">
+    <img src="eleven-preview.png" alt="ELEVEN Egypt website preview" loading="lazy" decoding="async">
+  </picture>
   <div class="work-info">
     <span class="work-tag">Website</span>
     <h3>ELEVEN</h3>
@@ -634,7 +650,7 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
 </article>
     <!-- Logo 1 (شغلك الحالي) -->
     <article class="work-card" data-category="logo">
-      <img src="for coffe shop.png" alt="Coffee Shop Logo">
+      <img src="for coffe shop.png" alt="Coffee Shop Logo" loading="lazy" decoding="async">
       <div class="work-info">
         <span class="work-tag">Logo Design</span>
         <h3>Coffee Shop Logo</h3>
@@ -642,7 +658,10 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
       </div>
     </article>
 <article class="work-card" data-category="website">
-  <img src="image_3a6ba15e (1).jpg" alt="The North Clothing Store">
+  <picture>
+    <source media="(max-width: 860px)" srcset="north-store-mobile.jpg" type="image/jpeg">
+    <img src="image_3a6ba15e (1).jpg" alt="The North Clothing Store" loading="lazy" decoding="async">
+  </picture>
   <div class="work-info">
     <span class="work-tag">Website</span>
     <h3>The North Store</h3>
@@ -950,6 +969,7 @@ document.getElementById("langBtn").onclick = function(){
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   root.classList.add("motion-enabled");
+  var mobileMotion = window.matchMedia("(max-width: 860px)").matches;
   var sections = Array.prototype.slice.call(document.querySelectorAll("section"));
   sections.forEach(function(section){
     section.classList.add("reveal-section");
@@ -961,13 +981,19 @@ document.getElementById("langBtn").onclick = function(){
   if("IntersectionObserver" in window){
     var sectionObserver = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
-        if(entry.isIntersecting){
+        if(mobileMotion) entry.target.classList.toggle("motion-paused", !entry.isIntersecting);
+        if(entry.target.tagName === "SECTION" && entry.isIntersecting){
           entry.target.classList.add("is-visible");
-          sectionObserver.unobserve(entry.target);
+          if(!mobileMotion) sectionObserver.unobserve(entry.target);
         }
       });
     }, {threshold:0.12,rootMargin:"0px 0px -24px 0px"});
     sections.forEach(function(section){ sectionObserver.observe(section); });
+    if(mobileMotion){
+      [document.querySelector(".hero"),document.querySelector(".ticker-wrap")].forEach(function(element){
+        if(element) sectionObserver.observe(element);
+      });
+    }
   } else {
     sections.forEach(function(section){ section.classList.add("is-visible"); });
   }
@@ -989,7 +1015,7 @@ document.getElementById("langBtn").onclick = function(){
 <script>
 (function(){
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-     !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+     !window.matchMedia("(min-width: 861px) and (hover: hover) and (pointer: fine)").matches) return;
 
   var visual = document.querySelector(".hero-visual");
   var scene = document.querySelector(".liquid-scene");
