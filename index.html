@@ -6,19 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script>
-(function(){
-  try {
-    if (!sessionStorage.getItem("thevision-intro-played") &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      sessionStorage.setItem("thevision-intro-played", "true");
-      document.documentElement.classList.add("intro-pending");
-    }
-  } catch (error) {
-    console.warn("The Vision intro could not access session storage.", error);
-  }
-})();
-</script>
 <style>
 :root{--bg:#000000;--surface:#111111;--ink:#FFFFFF;--muted:#AAAAAA;--teal:#FFFFFF;--sun:#5B80FF;--line:#333333;color-scheme:dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -66,6 +53,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:20p
 .hero-eyebrow{display:flex;align-items:center;gap:16px;margin:0 0 14px;color:#dfe9f8;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
 .hero-eyebrow::after{content:"";width:min(150px,24vw);height:1px;background:linear-gradient(90deg,rgba(185,202,227,.55),transparent)}
 .hero h1{font-size:clamp(3.35rem,5.1vw,4.5rem);font-weight:800;letter-spacing:.015em;line-height:.94;text-shadow:0 2px 22px rgba(255,255,255,.08)}
+.hero h1{animation:studio-glitch-reveal 1.1s steps(6,end) both}
 .hero h1 span{display:block;width:max-content;max-width:100%;transform:scaleX(1.32);transform-origin:left center}
 .hero h1 .hero-title-muted{background:linear-gradient(180deg,#c7c9ce 0%,#92959d 46%,#5f626a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;transform:scaleX(1.25)}
 .hero-tagline{margin:5px 0 16px;font-family:'Bricolage Grotesque',Cairo,sans-serif;font-size:clamp(1.7rem,3.25vw,2.8rem);font-weight:600;letter-spacing:-.04em;line-height:1.12;white-space:nowrap}
@@ -105,12 +93,14 @@ section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:28px}
 
 /* Portfolio & Filter Tabs */
 .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-.filter-btn{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:8px 18px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+.filter-btn{min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:8px 18px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
 .filter-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .work-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .work-card.hidden{display:none}
 .work-card img{width:100%;height:210px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.video-preview{display:block;width:100%;aspect-ratio:9/16;max-height:560px;object-fit:cover;background:#10141b;border:0;border-bottom:1px solid var(--line)}
+.video-placeholder .work-info{flex:1}
 .work-info{padding:20px}
 .work-tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--sun)}
 .work-info h3{font-size:1.25rem;margin:6px 0 8px}
@@ -134,7 +124,7 @@ input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line
 footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
 @media (max-width:980px){.wrap>header,.hero{width:calc(100vw - 64px);margin-left:calc(50% - 50vw + 32px)}.primary-nav{gap:20px}.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}.hero h1{font-size:clamp(2.8rem,4.9vw,3.7rem)}.hero-tagline{font-size:clamp(1.55rem,3.2vw,2.4rem)}}
 @media (max-width:860px){.hero{width:auto;min-height:0;grid-template-columns:1fr;gap:0;margin-left:0;padding:52px 0 34px}.hero-copy{max-width:100%}.hero h1{font-size:clamp(3.2rem,7vw,4.5rem)}.hero-visual{height:clamp(340px,56vw,460px);min-height:340px;margin-top:8px}.hero-footer{position:relative;right:auto;bottom:auto;left:auto;grid-column:1;gap:12px;margin-top:18px}}
-@media (max-width:760px){.wrap>header{width:auto;height:82px;margin-left:0}.primary-nav{display:none}.wrap>header .nav-right{gap:10px}.wrap>header .talk-link{min-height:36px;padding:7px 12px;font-size:12px}.wrap>header .menu-btn{display:flex;width:40px;height:40px}.hero{padding:42px 0 28px}.hero h1{font-size:clamp(2.35rem,10vw,3.8rem)}.hero-tagline{font-size:clamp(1.65rem,6.6vw,2.4rem)}.hero-description{max-width:54ch;margin-bottom:24px;font-size:15px}.hero .btns{gap:18px}.hero-visual{height:clamp(300px,75vw,430px);min-height:300px}.hero-footer{gap:10px}.hero-pager{gap:6px}.hero-pager-rule{width:24px}.hero-pager a{width:28px;height:28px}.services,.steps,.policy-grid{grid-template-columns:1fr}}
+@media (max-width:760px){.wrap>header{width:auto;height:82px;margin-left:0}.primary-nav{display:none}.wrap>header .nav-right{gap:10px}.wrap>header .talk-link{min-height:44px;padding:7px 12px;font-size:12px}.wrap>header .menu-btn{display:flex;width:40px;height:40px}.hero{padding:42px 0 28px}.hero h1{font-size:clamp(2.35rem,10vw,3.8rem)}.hero-tagline{font-size:clamp(1.65rem,6.6vw,2.4rem)}.hero-description{max-width:54ch;margin-bottom:24px;font-size:15px}.hero .btns{gap:18px}.hero-visual{height:clamp(300px,75vw,430px);min-height:300px}.hero-footer{gap:10px}.hero-pager{gap:6px}.hero-pager-rule{width:24px}.hero-pager a{width:28px;height:28px}.services,.steps,.policy-grid{grid-template-columns:1fr}}
 @media (min-width:861px) and (max-width:980px){.hero h1 span{transform:scaleX(1.08)}.hero h1 .hero-title-muted{transform:scaleX(1.08)}}
 @media (max-width:760px){.hero h1 span,.hero h1 .hero-title-muted{transform:scaleX(1)}}
 [dir="rtl"] .wrap>header,[dir="rtl"] .hero{width:100%;margin-left:0;margin-right:0}
@@ -160,61 +150,14 @@ footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
 .ticker-dot{color:#000;font-size:15px}
 @keyframes scroll-fast{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
-/* Cinematic first-visit intro */
-.intro-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;padding:24px;background:#000000;color:#f6f7fb;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s cubic-bezier(.76,0,.24,1),visibility 0s linear .6s}
-html.intro-pending,html.intro-pending body{background:#000000}
-html.intro-pending body{overflow:hidden}
-html.intro-pending body>:not(.intro-overlay){visibility:hidden}
-html.intro-pending .intro-overlay{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .6s cubic-bezier(.76,0,.24,1),visibility 0s}
-html.intro-pending .ticker-track{animation-play-state:paused}
-.intro-overlay:not(.is-started) .intro-frame,.intro-overlay:not(.is-started) .intro-title,.intro-overlay:not(.is-started) .intro-rule,.intro-overlay:not(.is-started) .intro-letter,.intro-overlay:not(.is-started) .intro-ribbon-art{animation-play-state:paused}
-.intro-stage{position:relative;z-index:1;display:grid;place-items:center;width:100%;min-height:50vh}
-.intro-frame{position:absolute;inset:clamp(18px,4vw,54px);pointer-events:none;opacity:0;background:linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) left top/28px 1px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) left top/1px 28px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) right top/28px 1px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) right top/1px 28px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) left bottom/28px 1px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) left bottom/1px 28px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) right bottom/28px 1px no-repeat,linear-gradient(rgba(85,154,255,.35),rgba(85,154,255,.35)) right bottom/1px 28px no-repeat;animation:intro-frame-in .7s ease .2s forwards}
-.intro-lockup{display:grid;justify-items:center;gap:clamp(16px,3vh,28px);width:100%}
-.intro-kicker{margin:0;color:rgba(188,216,255,.66);font:600 10px/1.2 'Bricolage Grotesque',Cairo,system-ui,sans-serif;letter-spacing:.24em;text-align:center;text-transform:uppercase}
-.intro-title{display:flex;align-items:baseline;justify-content:center;gap:.22em;margin:0;font-family:'Bricolage Grotesque',Cairo,system-ui,sans-serif;font-size:clamp(4rem,14vw,13rem);font-weight:800;line-height:.95;letter-spacing:-.075em;white-space:nowrap;translate:var(--title-signal,0px) 0;text-shadow:0 0 50px rgba(29,117,255,.12);animation:intro-title-shear 1.2s steps(1,end) .35s 2}
-.intro-word{display:flex;overflow:hidden;padding:.08em .06em .12em}
-.intro-word:first-child{font-size:.72em;letter-spacing:-.07em}
-.intro-letter{position:relative;display:inline-block;opacity:0;transform:translate3d(0,110%,0) rotate(7deg);animation:intro-letter-in .85s cubic-bezier(.16,1,.3,1) forwards}
-.intro-letter::before,.intro-letter::after{content:attr(data-char);position:absolute;inset:0;opacity:0;pointer-events:none}
-.intro-letter::before{color:#38a4ff;text-shadow:0 0 18px rgba(37,148,255,.85);animation:intro-glitch-x 1.35s steps(1,end) .3s 2}
-.intro-letter::after{color:#50f2ff;text-shadow:0 0 16px rgba(45,235,255,.8);animation:intro-glitch-y 1.35s steps(1,end) .3s 2}
-.intro-word:first-child .intro-letter:nth-child(1){animation-delay:.22s}
-.intro-word:first-child .intro-letter:nth-child(2){animation-delay:.29s}
-.intro-word:first-child .intro-letter:nth-child(3){animation-delay:.36s}
-.intro-word:last-child .intro-letter:nth-child(1){animation-delay:.43s}
-.intro-word:last-child .intro-letter:nth-child(2){animation-delay:.50s}
-.intro-word:last-child .intro-letter:nth-child(3){animation-delay:.57s}
-.intro-word:last-child .intro-letter:nth-child(4){animation-delay:.64s}
-.intro-word:last-child .intro-letter:nth-child(5){animation-delay:.71s}
-.intro-word:last-child .intro-letter:nth-child(6){animation-delay:.78s}
-.intro-rule{width:min(360px,55vw);height:1px;background:linear-gradient(90deg,transparent,#2185ff 30%,#58f4ff 70%,transparent);box-shadow:0 0 20px rgba(0,157,255,.65);transform:scaleX(0);animation:intro-rule-in .9s cubic-bezier(.16,1,.3,1) .8s forwards}
-.intro-overlay.is-started .intro-stage{animation:intro-flicker 1s steps(1,end) .15s 1}
-.intro-overlay.is-settled .intro-title{animation:none;text-shadow:0 0 28px rgba(29,117,255,.16)}
-.intro-overlay.is-settled .intro-letter::before,.intro-overlay.is-settled .intro-letter::after{opacity:.035;animation:none}
-.skip-intro{position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:max(24px,env(safe-area-inset-bottom,0px));z-index:2;display:flex;align-items:center;gap:10px;padding:12px 17px;border:1px solid rgba(111,166,255,.42);border-radius:999px;background:rgba(3,10,25,.7);backdrop-filter:blur(12px);color:#eaf2ff;font:inherit;font-size:10px;font-weight:700;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
-.skip-intro::after{content:"↗";color:#55eaff;font-size:13px;letter-spacing:0}
-.skip-intro:hover{background:rgba(15,49,103,.72);border-color:#57dfff;box-shadow:0 0 26px rgba(21,143,255,.25)}
-.skip-intro:focus-visible{outline:2px solid #55eaff;outline-offset:4px}
-@keyframes intro-letter-in{to{opacity:1;transform:translate3d(0,0,0) rotate(0)}}
-@keyframes intro-frame-in{to{opacity:.7}}
-@keyframes intro-rule-in{to{transform:scaleX(1)}}
-@keyframes intro-flicker{0%,12%,14%,34%,36%,100%{opacity:1}13%,35%{opacity:.58}}
-@keyframes intro-title-shear{0%,15%,24%,48%,57%,100%{clip-path:inset(0);filter:none;transform:translateX(0)}16%{clip-path:inset(12% 0 69%);filter:drop-shadow(-8px 0 #258dff) drop-shadow(7px 0 #39e6f4);transform:translateX(-8px)}17%{clip-path:inset(51% 0 28%);transform:translateX(6px)}18%{clip-path:inset(0);filter:none;transform:translateX(0)}49%{clip-path:inset(63% 0 9%);filter:drop-shadow(9px 0 #258dff) drop-shadow(-6px 0 #39e6f4);transform:translateX(7px)}50%{clip-path:inset(0 0 0 0);transform:translateX(-4px)}51%{clip-path:inset(0);filter:none;transform:translateX(0)}}
-@keyframes intro-glitch-x{0%,20%,23%,56%,60%,100%{opacity:0;transform:translateX(0)}21%{opacity:.9;transform:translateX(-9px)}22%{opacity:.35;transform:translateX(4px)}57%{opacity:.72;transform:translateX(6px)}58%{opacity:.3;transform:translateX(-3px)}}
-@keyframes intro-glitch-y{0%,20%,23%,56%,60%,100%{opacity:0;transform:translateX(0)}21%{opacity:.68;transform:translateX(7px)}22%{opacity:.28;transform:translateX(-5px)}57%{opacity:.8;transform:translateX(-7px)}58%{opacity:.25;transform:translateX(3px)}}
-@media (max-width:600px){.intro-title{flex-direction:column;align-items:center;gap:.02em;font-size:clamp(4.5rem,22vw,8rem)}.intro-word:first-child{font-size:.52em}.intro-stage{min-height:42vh}.intro-kicker{font-size:9px;letter-spacing:.16em}.intro-frame{inset:16px}.intro-title{font-size:clamp(4.5rem,21vw,7.5rem)}.skip-intro{right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px))}}
-@media (prefers-reduced-motion:reduce){.intro-overlay,.skip-intro{transition:none}.intro-frame,.intro-title,.intro-rule,.intro-stage,.intro-letter,.intro-letter::before,.intro-letter::after{animation:none}.intro-letter{opacity:1;transform:none}.intro-rule{transform:scaleX(1)}}
-
 .drawer-nav a{transition:color .25s ease,transform .25s ease}
 .btn,.filter-btn,.menu-btn,.close-btn{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .card,.policy-card,.work-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
 .work-card img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
 .motion-enabled .reveal-section{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .motion-enabled .reveal-section.is-visible{opacity:1;transform:translateY(0)}
-.motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{opacity:0;transform:translateY(15px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease;transition-delay:calc(var(--reveal-order,0) * 75ms)}
+.motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{opacity:0;transform:translateY(15px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--reveal-order,0) * 75ms)}
 .motion-enabled .reveal-section.is-visible .card,.motion-enabled .reveal-section.is-visible .policy-card,.motion-enabled .reveal-section.is-visible .work-card,.motion-enabled .reveal-section.is-visible .steps li{opacity:1;transform:translateY(0)}
-.motion-enabled.hero-revealed .hero-copy h1{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .08s both}
 .motion-enabled.hero-revealed .hero-copy .hero-tagline{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .16s both}
 .motion-enabled.hero-revealed .hero-copy .hero-description{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .22s both}
 .motion-enabled.hero-revealed .hero-copy .btns{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .36s both}
@@ -255,6 +198,7 @@ body{width:100%;min-width:0;overflow-x:clip;background:#030405;color:var(--ink);
 .hero-tagline{font-size:clamp(1.7rem,3vw,2.55rem);letter-spacing:-.045em}
 .hero-tagline span{color:#91bdff}
 .hero-description{color:#a0a6b0}
+.hero-payment-note{max-width:48ch;margin:14px 0 0;color:#9298a5;font-size:13px;line-height:1.45}
 .hero .btn{border-color:rgba(178,208,248,.52);background:linear-gradient(145deg,rgba(237,245,255,.12),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.14),0 8px 26px rgba(0,0,0,.2);backdrop-filter:blur(11px)}
 .hero .btn:hover{border-color:#b9d8ff;background:linear-gradient(145deg,rgba(163,200,248,.2),rgba(255,255,255,.05));box-shadow:inset 0 1px rgba(255,255,255,.18),0 10px 34px rgba(38,91,157,.2)}
 .hero .btn--secondary{border:0;background:transparent;box-shadow:none}
@@ -318,37 +262,28 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
 .lower-content label{color:#343c47}
 .lower-content .wa,.lower-content .ig{border-color:#354b64;background:linear-gradient(140deg,#344d6a,#1e3045);color:#fff}
 .lower-content footer{border-color:#e0e5eb;color:#66717d}
-/* A quiet glass refraction carries through the intro and all page sections. */
-.intro-overlay{background:#000}
-.intro-overlay::before{position:absolute;inset:0;content:"";background:radial-gradient(ellipse at 50% 48%,rgba(104,138,183,.12),transparent 42%);pointer-events:none}
-.intro-frame{display:none}
-.intro-stage{z-index:2;min-height:48vh}
-.intro-lockup{gap:clamp(18px,3vh,30px)}
-.intro-kicker{color:rgba(214,226,244,.65);font-size:10px;letter-spacing:.26em}
-.intro-title{position:relative;z-index:2;gap:.22em;color:#edf1f7;font-size:clamp(4rem,13.4vw,12rem);letter-spacing:-.075em;text-shadow:0 2px 18px rgba(162,193,234,.14);animation:intro-title-arrive .8s cubic-bezier(.16,1,.3,1) .12s both}
-.intro-word:first-child{font-size:.72em}
-.intro-letter{color:#eef2f8;text-shadow:none;animation:intro-letter-in .7s cubic-bezier(.16,1,.3,1) forwards}
-.intro-letter::before,.intro-letter::after{display:none}
-.intro-rule{width:min(300px,44vw);background:linear-gradient(90deg,transparent,rgba(218,231,249,.7) 30%,#93bdf2 52%,rgba(218,231,249,.56) 72%,transparent);box-shadow:0 0 24px rgba(94,147,212,.23)}
-.intro-overlay.is-started .intro-stage{animation:none}
-.intro-overlay.is-settled .intro-title{animation:none;text-shadow:0 10px 44px rgba(162,193,234,.16)}
-.intro-overlay.is-settled .intro-letter{color:#edf1f7}
-.skip-intro{border-color:rgba(217,231,250,.25);background:rgba(255,255,255,.055);box-shadow:inset 0 1px rgba(255,255,255,.12);backdrop-filter:none;letter-spacing:.13em}
-.skip-intro::after{color:#b5d5ff}
-.skip-intro:hover{border-color:rgba(209,229,255,.65);background:rgba(169,201,245,.12);box-shadow:0 0 28px rgba(113,157,213,.17)}
-.intro-liquid{position:absolute;top:50%;left:50%;z-index:1;width:min(72vw,900px);height:min(68vh,720px);pointer-events:none;transform:translate(-50%,-50%)}
-.intro-ribbon-art{position:absolute;inset:-8% -18%;width:136%;height:116%;overflow:visible;opacity:.76;animation:ribbon-drift 20s ease-in-out infinite}
-.intro-ribbon-art .glass-ribbon-back{display:none}
-.intro-ribbon-art .glass-ribbon-shadow{filter:none}
-.intro-ribbon-art .glass-ribbon-prism,.intro-ribbon-art .glass-ribbon-edge,.intro-ribbon-art .glass-ribbon-glint{animation:none}
-@keyframes intro-title-arrive{from{opacity:0;transform:translate3d(0,8px,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes studio-glitch-reveal{
+  0%{opacity:0;clip-path:inset(0 0 100% 0);text-shadow:-5px 0 #258dff,5px 0 #39e6f4}
+  18%{opacity:1;clip-path:inset(34% 0 42% 0);text-shadow:4px 0 #258dff,-3px 0 #39e6f4}
+  28%{clip-path:inset(0 0 67% 0);text-shadow:-2px 0 #258dff,2px 0 #39e6f4}
+  40%,100%{opacity:1;clip-path:inset(0);text-shadow:0 2px 22px rgba(255,255,255,.08)}
+}
+@media (prefers-reduced-motion:reduce){.hero h1{animation:none;clip-path:none}}
+@media (max-width:768px){
+  html,body{overflow-x:clip}
+  .wrap>header .talk-link,.wrap>header .menu-btn,.wrap>header #langBtn{min-height:44px}
+  .drawer-nav a{min-height:48px}
+}
+@media (max-width:860px){
+  .motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{transition:opacity .35s ease,transform .35s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--reveal-order,0) * 45ms)}
+}
 @keyframes liquid-glow{from{opacity:.62;scale:.95}to{opacity:.92;scale:1.04}}
 @keyframes ribbon-drift{0%,100%{transform:translate3d(0,1px,0) rotate(-.45deg) scale(1)}50%{transform:translate3d(-3px,-6px,0) rotate(.45deg) scale(1.012)}}
 @keyframes ribbon-light-travel{to{stroke-dashoffset:-870}}
 @keyframes section-refraction{from{transform:translate3d(0,-7px,0) scale(.96);opacity:.65}to{transform:translate3d(7px,10px,0) scale(1.04);opacity:.9}}
 @media (max-width:980px){.hero{min-height:clamp(570px,calc(100svh - 92px),720px)}.hero h1{font-size:clamp(2.8rem,5vw,3.8rem)}.liquid-ribbon-art{inset:-9% -17%;width:134%;height:118%}}
 @media (max-width:860px){.hero{min-height:0;padding:48px 0 34px}.hero-visual{height:clamp(350px,60vw,490px);min-height:350px}.liquid-scene{left:0}.liquid-ribbon-art{inset:-13% -13%;width:126%;height:126%}.hero-footer{margin-top:20px}}
-@media (max-width:760px){.wrap{padding-right:20px;padding-left:20px}.wrap>header{width:auto;height:78px;margin-left:0}.hero{padding:38px 0 28px}.wrap>header .talk-link{min-height:36px;padding:7px 12px}.hero h1{font-size:clamp(2.45rem,10vw,3.65rem)}.hero-tagline{font-size:clamp(1.55rem,6.4vw,2.2rem)}.hero .btns{gap:14px}.hero .btn{padding:10px 17px;font-size:13px}.hero .btn--secondary{padding:7px 0}.hero-visual{height:clamp(300px,88vw,430px);min-height:300px;margin-top:8px}.liquid-ribbon-art{inset:-14% -24%;width:148%;height:126%}.glass-ribbon-shadow{stroke-width:132}.glass-ribbon-body{stroke-width:111}.glass-ribbon-depth{stroke-width:77}.glass-ribbon-prism{stroke-width:23}section{padding:58px 0}.card,.policy-card{padding:23px}.intro-title{font-size:clamp(4.4rem,20vw,7.2rem)}.intro-word:first-child{font-size:.56em}.intro-liquid{width:min(94vw,520px);height:min(42vh,340px)}.intro-stage{min-height:42vh}}
+@media (max-width:760px){.wrap{padding-right:20px;padding-left:20px}.wrap>header{width:auto;height:78px;margin-left:0}.hero{padding:38px 0 28px}.wrap>header .talk-link{min-height:44px;padding:7px 12px}.hero h1{font-size:clamp(2.45rem,10vw,3.65rem)}.hero-tagline{font-size:clamp(1.55rem,6.4vw,2.2rem)}.hero .btns{gap:14px}.hero .btn{padding:10px 17px;font-size:13px}.hero .btn--secondary{padding:7px 0}.hero-visual{height:clamp(300px,88vw,430px);min-height:300px;margin-top:8px}.liquid-ribbon-art{inset:-14% -24%;width:148%;height:126%}.glass-ribbon-shadow{stroke-width:132}.glass-ribbon-body{stroke-width:111}.glass-ribbon-depth{stroke-width:77}.glass-ribbon-prism{stroke-width:23}section{padding:58px 0}.card,.policy-card{padding:23px}}
 @media (max-width:760px){.chrome-top::after{bottom:-52px;height:52px}}
 @media (max-width:380px){.wrap{padding-right:16px;padding-left:16px}.wrap>header .nav-right{gap:7px}.wrap>header .talk-link{padding-right:9px;padding-left:9px;font-size:11px}.hero .btns{gap:10px}.hero .btn{padding-right:13px;padding-left:13px}.hero .btn--secondary{padding:7px 0}.hero h1{font-size:clamp(2.2rem,10vw,2.6rem)}}
 [dir="rtl"] .hero h1 span,[dir="rtl"] .hero h1 .hero-title-muted{transform:none}
@@ -364,7 +299,7 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
   .liquid-ribbon-art{inset:0;width:100%;height:100%}
 }
 @media (min-width:861px){
-  .liquid-ribbon-art,.intro-ribbon-art{animation-name:desktop-ribbon-drift;animation-duration:16s}
+  .liquid-ribbon-art{animation-name:desktop-ribbon-drift;animation-duration:16s}
   section::after{animation-duration:18s}
 }
 @keyframes desktop-ribbon-drift{0%,100%{transform:translate3d(0,2px,0) rotate(-.6deg) scale(1)}50%{transform:translate3d(-7px,-9px,0) rotate(.6deg) scale(1.015)}}
@@ -379,20 +314,14 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
   .liquid-scene{left:0;width:100%;height:100%}
   .work-card picture{display:block}
   .liquid-scene{transform:none;transition:none;will-change:auto;perspective:none}
-  .wrap>header .talk-link,.menu-btn,.close-btn,.hero .btn,.hero-pager a,.filter-btn,.card,.policy-card,.work-card,.offer-panel,.drawer,.drawer-bg,.skip-intro{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .wrap>header .talk-link,.menu-btn,.close-btn,.hero .btn,.hero-pager a,.filter-btn,.card,.policy-card,.work-card,.offer-panel,.drawer,.drawer-bg{backdrop-filter:none;-webkit-backdrop-filter:none}
   .liquid-scene::before{filter:none;animation:none;opacity:.78}
   section::after{filter:none;animation:none;opacity:.76;transform:none}
   .glass-ribbon-back,.glass-ribbon-shadow{filter:none}
-  .liquid-ribbon-art,.intro-ribbon-art,.glass-ribbon-prism{animation:none}
-  .intro-overlay{transition:opacity .32s ease,visibility 0s linear .32s}
-  html.intro-pending .intro-overlay{transition:opacity .32s ease,visibility 0s}
-  .intro-frame,.intro-title,.intro-rule,.intro-stage,.intro-letter,.intro-letter::before,.intro-letter::after{animation:none}
-  .intro-title{animation:mobile-intro-title-in .68s cubic-bezier(.22,1,.36,1) .08s both}
-  .intro-letter{opacity:1;transform:none}
-  .intro-rule{transform:scaleX(1)}
+  .liquid-ribbon-art,.glass-ribbon-prism{animation:none}
   .motion-enabled .reveal-section{transform:translateY(12px);transition-duration:.4s}
   .motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{transform:translateY(8px);transition-duration:.35s,.35s,.25s,.25s}
-  .motion-enabled.hero-revealed .hero-copy h1,.motion-enabled.hero-revealed .hero-copy .hero-tagline,.motion-enabled.hero-revealed .hero-copy .hero-description,.motion-enabled.hero-revealed .hero-copy .btns{animation:none;opacity:1;transform:none}
+  .motion-enabled.hero-revealed .hero-copy .hero-tagline,.motion-enabled.hero-revealed .hero-copy .hero-description,.motion-enabled.hero-revealed .hero-copy .btns{animation:none;opacity:1;transform:none}
   .work-card img{transition:none}
   .ticker-wrap.motion-paused .ticker-track{animation-play-state:paused}
   .motion-enabled .reveal-section:not(.is-visible),
@@ -401,16 +330,9 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
   .motion-enabled .reveal-section:not(.is-visible) .work-card,
   .motion-enabled .reveal-section:not(.is-visible) .steps li{transition:none}
 }
-@media (max-width:860px){
-  @keyframes mobile-intro-title-in{
-    from{opacity:0;transform:translate3d(0,-14px,0)}
-    to{opacity:1;transform:translate3d(0,0,0)}
-  }
-}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .intro-overlay,.skip-intro{transition:none}
-  .intro-frame,.intro-title,.intro-rule,.intro-stage,.intro-letter,.intro-letter::before,.intro-letter::after,.intro-ribbon-art,.liquid-ribbon-art,.glass-ribbon-prism,.glass-ribbon-edge,.glass-ribbon-glint,.liquid-scene::before,section::after,.ticker-track{animation:none!important}
+  .liquid-ribbon-art,.glass-ribbon-prism,.glass-ribbon-edge,.glass-ribbon-glint,.liquid-scene::before,section::after,.ticker-track{animation:none!important}
   .liquid-scene{transition:none}
   .drawer-nav a,.btn,.filter-btn,.menu-btn,.close-btn,.card,.policy-card,.work-card,.work-card img{transition:none}
   .btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover,.card:hover,.policy-card:hover,.work-card:hover,.drawer-nav a:hover,.work-card:hover img{transform:none}
@@ -419,73 +341,19 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
 </style>
 </head>
 <body>
-<div class="intro-overlay" id="cinematicIntro" role="region" aria-label="The Vision introduction">
-  <div class="intro-frame" aria-hidden="true"></div>
-  <div class="intro-liquid" aria-hidden="true">
-    <svg class="intro-ribbon-art" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" focusable="false">
-      <defs>
-        <linearGradient id="intro-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#050609"/><stop offset="16%" stop-color="#aeb9c9"/>
-          <stop offset="20%" stop-color="#171c24"/><stop offset="32%" stop-color="#f0f3f8"/>
-          <stop offset="36%" stop-color="#303946"/><stop offset="48%" stop-color="#07090d"/>
-          <stop offset="62%" stop-color="#d5dde8"/><stop offset="66%" stop-color="#262e39"/>
-          <stop offset="82%" stop-color="#07090d"/><stop offset="93%" stop-color="#9aa9bd"/>
-          <stop offset="100%" stop-color="#050609"/>
-        </linearGradient>
-        <linearGradient id="intro-depth" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#07090d"/><stop offset="26%" stop-color="#738096"/>
-          <stop offset="38%" stop-color="#111720"/><stop offset="54%" stop-color="#d6e0ed"/>
-          <stop offset="60%" stop-color="#10151c"/><stop offset="100%" stop-color="#040507"/>
-        </linearGradient>
-        <linearGradient id="intro-prism" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#527eff" stop-opacity=".08"/>
-          <stop offset="24%" stop-color="#42baff" stop-opacity=".58"/>
-          <stop offset="37%" stop-color="#7ce7f1" stop-opacity=".9"/>
-          <stop offset="50%" stop-color="#f4e7ff" stop-opacity=".54"/>
-          <stop offset="62%" stop-color="#9e70ec" stop-opacity=".8"/>
-          <stop offset="76%" stop-color="#347df2" stop-opacity=".72"/>
-          <stop offset="100%" stop-color="#527eff" stop-opacity=".06"/>
-        </linearGradient>
-      </defs>
-      <path class="glass-ribbon-back" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
-      <path class="glass-ribbon-shadow" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
-      <path class="glass-ribbon-body" style="stroke:url(#intro-chrome)" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
-      <path class="glass-ribbon-depth" style="stroke:url(#intro-depth)" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
-      <path class="glass-ribbon-prism" style="stroke:url(#intro-prism)" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
-      <path class="glass-ribbon-edge" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
-      <path class="glass-ribbon-glint" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
-      <path class="glass-ribbon-shadow" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
-      <path class="glass-ribbon-body" style="stroke:url(#intro-chrome)" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
-      <path class="glass-ribbon-depth" style="stroke:url(#intro-depth)" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
-      <path class="glass-ribbon-prism" style="stroke:url(#intro-prism)" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
-      <path class="glass-ribbon-edge" d="M-80 250 C95 360 195 388 302 318 C400 255 395 158 515 156 C638 154 650 295 775 315 C866 330 920 250 1060 208"/>
-    </svg>
-  </div>
-  <div class="intro-stage">
-    <div class="intro-lockup">
-      <p class="intro-kicker" aria-hidden="true">THE VISION STUDIOS / Cairo, Egypt</p>
-      <div class="intro-title" aria-hidden="true">
-        <span class="intro-word"><span class="intro-letter" data-char="T">T</span><span class="intro-letter" data-char="H">H</span><span class="intro-letter" data-char="E">E</span></span>
-        <span class="intro-word"><span class="intro-letter" data-char="V">V</span><span class="intro-letter" data-char="I">I</span><span class="intro-letter" data-char="S">S</span><span class="intro-letter" data-char="I">I</span><span class="intro-letter" data-char="O">O</span><span class="intro-letter" data-char="N">N</span></span>
-      </div>
-      <div class="intro-rule" aria-hidden="true"></div>
-    </div>
-  </div>
-  <button class="skip-intro" id="skipIntro" type="button">Skip intro</button>
-</div>
 <div class="chrome-top">
 <div class="wrap" id="home">
 <header>
   <nav class="primary-nav" aria-label="Primary navigation">
     <a href="#home" aria-current="page">Home</a>
     <a href="#work">Works</a>
-    <a href="#services">Services</a>
-    <a href="#policy">About</a>
+    <a href="#packages">Packages</a>
+    <a href="#policy">Policy</a>
     <a href="#contact-us">Contact</a>
   </nav>
   <div class="nav-right">
     <button id="langBtn" type="button">عربي</button>
-    <a class="btn talk-link" href="#order"><span class="talk-dot" aria-hidden="true"></span>Let's Talk<span aria-hidden="true">→</span></a>
+    <a class="btn talk-link" href="#contact-us"><span class="talk-dot" aria-hidden="true"></span>Let's Talk<span aria-hidden="true">→</span></a>
     <button class="menu-btn" id="openMenu" type="button" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -503,12 +371,11 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
       </div>
     </div>
     <nav class="drawer-nav">
-      <a href="#work" class="d-link">My Works</a>
-      <a href="#policy" class="d-link">Our Policy</a>
-      <a href="#services" class="d-link">What I Make</a>
-      <a href="#how" class="d-link">How an Order Works</a>
-      <a href="#order" class="d-link">Start a Project</a>
-      <a href="#contact-us" class="d-link">Contact Us</a>
+      <a href="#home" class="d-link">Home</a>
+      <a href="#work" class="d-link">Works</a>
+      <a href="#packages" class="d-link">Packages</a>
+      <a href="#policy" class="d-link">Policy</a>
+      <a href="#contact-us" class="d-link">Contact</a>
     </nav>
   </div>
   <span style="font-size:14px;color:var(--muted)">The Vision · Cairo, Egypt</span>
@@ -517,13 +384,14 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
 <div class="hero">
 <div class="hero-copy">
   <p class="hero-eyebrow">Digital Studio</p>
-  <h1 id="hero-title" tabindex="-1"><span>THE VISION</span><span class="hero-title-muted">STUDIOS</span></h1>
+  <h1 id="hero-title" aria-label="THE VISION STUDIOS" tabindex="-1"><span>THE VISION</span><span class="hero-title-muted">STUDIOS</span></h1>
   <p class="hero-tagline">Ideas. Design. <span>Impact.</span></p>
   <p class="hero-description">We turn ideas into powerful digital experiences that make an impact.</p>
   <div class="btns">
+    <a class="btn wa" href="https://wa.me/201501113511" target="_blank" rel="noopener noreferrer">Start Free 2-Day Trial</a>
     <a class="btn" href="#work">Explore Our Works</a>
-    <a class="btn btn--secondary" href="#work"><span class="play-icon" aria-hidden="true">▶</span>Watch Showreel</a>
   </div>
+  <p class="hero-payment-note">Free 2-day preview at 0 EGP upfront, or a 20% deposit for full production; remaining 80% after final approval.</p>
 </div>
 <div class="hero-visual" aria-hidden="true">
   <div class="liquid-scene">
@@ -623,10 +491,10 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
 <section id="packages">
   <div class="offer-panel" style="color:#fff;padding:14px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <div>
-      <strong style="font-size:1.1rem;display:block">Try Our Work Before You Commit — Free 2-Day Trial</strong>
-      <span style="font-size:14px;opacity:.95">No deposit or upfront payment. Try a private website preview link, preliminary logo concepts, or a short video-editing sample—free for exactly 2 days. Love the results? Pay to receive your full-resolution assets and complete final delivery.</span>
+      <strong style="font-size:1.1rem;display:block">Start with our Free 2-Day Trial</strong>
+      <span style="font-size:14px;opacity:.95">Option A: 0 EGP upfront. Test a preview link, preliminary logo concepts, or short video sample for 2 days. Only pay if you approve and want the full final files. Option B: Direct project order—20% deposit to lock full production and commercial delivery; the remaining 80% is due after final approval.</span>
     </div>
-    <a class="btn" style="background:#000;color:#fff;padding:9px 18px;font-size:14px" href="#order">Start Your Free Trial</a>
+    <a class="btn" style="background:#000;color:#fff;padding:9px 18px;font-size:14px;min-height:44px;display:inline-flex;align-items:center" href="https://wa.me/201501113511" target="_blank" rel="noopener noreferrer">Start Your Free Trial</a>
   </div>
 
   <h2 style="margin-bottom:10px">Packages &amp; Launch Bundle</h2>
@@ -644,7 +512,7 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
       <span style="font-size:12px;font-weight:700;color:var(--sun)">BEST VALUE · SAVE 25%</span>
       <h3 style="margin-top:6px">Brand Launch Bundle</h3>
       <div style="font-size:1.6rem;font-weight:800;margin:8px 0 12px">1,350 EGP</div>
-      <p>✓ Full Logo &amp; Visual Identity<br>✓ 15–30s Short AI Commercial Video<br>✓ Fast Mobile-Ready Website<br>✓ 20% deposit · 3–5 days delivery</p>
+      <p>✓ Full Logo &amp; Visual Identity<br>✓ 15–30s Short AI Commercial Video<br>✓ Fast Mobile-Ready Website<br>Choose the 0 EGP 2-day preview, or start full production with a 20% deposit; the remaining 80% is due after final approval.</p>
       <a class="btn" style="margin-top:16px" href="#order">Order Launch Bundle</a>
     </div>
     <div class="card">
@@ -659,7 +527,7 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
 
 
 <section id="services">
-<h2>What I make</h2>
+<h2>What We Make</h2>
 <div class="services">
 <div class="card"><h3>Logos</h3><p>A simple, memorable logo with colors and fonts, delivered in the files you need for social media, print and your website.</p></div>
 <div class="card"><h3>Short AI videos</h3><p>Ads, intros and product clips of 10 to 30 seconds, made with AI tools and edited to match your brand.</p></div>
@@ -667,9 +535,9 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
 </div>
 </section>
 
-<!-- My Works (Portfolio with Filter Tabs for 15 Logos, 10 AI Videos, 3 Websites) -->
+<!-- Our Works portfolio -->
 <section id="work">
-  <h2 style="margin-bottom:10px">My works</h2>
+  <h2 style="margin-bottom:10px">Our Works</h2>
   <p style="color:var(--muted);margin:0 0 24px;max-width:560px">Explore our logos, short AI videos, and websites. Filter by category below.</p>
 
   <div class="filter-bar">
@@ -692,13 +560,26 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
     <a class="work-link" href="https://eleven-eg.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
 </article>
-    <!-- Logo 1 (شغلك الحالي) -->
+    <!-- Replace [Brand Name] with the coffee client's brand name. -->
     <article class="work-card" data-category="logo">
-      <img src="for coffe shop.png" alt="Coffee Shop Logo" loading="lazy" decoding="async">
+      <img src="for coffe shop.png" alt="[Brand Name] Coffee Identity logo" loading="lazy" decoding="async">
       <div class="work-info">
         <span class="work-tag">Logo Design</span>
-        <h3>Coffee Shop Logo</h3>
-        <p>Clean, memorable logo concept designed for a modern coffee brand.</p>
+        <h3>[Brand Name] — Coffee Identity</h3>
+        <p>Logo identity concept for a modern coffee brand.</p>
+      </div>
+    </article>
+    <!-- Replace ADD_VIDEO_POSTER_IMAGE_URL_HERE, ADD_MP4_VIDEO_LINK_HERE, and ADD_INSTAGRAM_REEL_LINK_HERE with a video sample's URLs. -->
+    <article class="work-card video-placeholder" data-category="video">
+      <video class="video-preview" controls preload="none" playsinline
+        poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 640'%3E%3Crect width='360' height='640' fill='%2310141b'/%3E%3Ctext x='180' y='310' fill='%23aab0ba' font-family='sans-serif' font-size='18' text-anchor='middle'%3EAdd%20video%20poster%3C/text%3E%3C/svg%3E">
+        <source data-src="ADD_MP4_VIDEO_LINK_HERE" type="video/mp4">
+      </video>
+      <div class="work-info">
+        <span class="work-tag">Short AI Video</span>
+        <h3>Reels Video Sample</h3>
+        <p>Vertical 9:16 video preview. Replace the video and poster URLs to publish a sample.</p>
+        <a class="work-link" href="ADD_INSTAGRAM_REEL_LINK_HERE" target="_blank" rel="noopener noreferrer">Watch on Instagram →</a>
       </div>
     </article>
 <article class="work-card" data-category="website">
@@ -754,9 +635,14 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
   <p style="color:var(--muted);margin:0 0 28px;max-width:560px">Simple, low-risk terms designed to protect your investment and guarantee fast delivery.</p>
   <div class="policy-grid">
     <div class="policy-card">
-      <span class="policy-badge">Low Risk Start</span>
-      <h3>20% Deposit Only</h3>
-      <p>Start your project with just a 20% deposit. You only pay the remaining 80% once you review and approve the final design.</p>
+      <span class="policy-badge">Option A · Free Trial</span>
+      <h3>0 EGP Upfront · 2 Days</h3>
+      <p>Test a preview link, preliminary logo concepts, or short video sample for 2 days. Only pay if you approve and want the full final files.</p>
+    </div>
+    <div class="policy-card">
+      <span class="policy-badge">Option B · Direct Project Order</span>
+      <h3>20% Deposit for Full Production</h3>
+      <p>Pay a 20% deposit to lock full production and commercial delivery; the remaining 80% is due after final approval.</p>
     </div>
     <div class="policy-card">
       <span class="policy-badge">Fast Turnaround</span>
@@ -779,16 +665,16 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
 <section id="how">
 <h2>How an order works</h2>
 <ol class="steps">
-<li>You message me<br><span>Tell me about your brand and what you need.</span></li>
-<li>I send a plan<br><span>Price, timing and what you will get.</span></li>
-<li>I make a first version<br><span>You review it and ask for changes.</span></li>
-<li>You get the final files<br><span>Ready to use right away.</span></li>
+<li>You message us<br><span>Tell us what you need and choose the free 2-day trial or a direct project order.</span></li>
+<li>We send a plan<br><span>We confirm the price, timeline, and which start option you chose.</span></li>
+<li>We create the first version<br><span>For the trial, test a preview for 2 days at 0 EGP upfront. Direct orders begin with a 20% deposit.</span></li>
+<li>You approve and receive the final files<br><span>Pay only if you approve and want the trial's final files, or pay the remaining 80% after approval for a direct order.</span></li>
 </ol>
 </section>
 
 <section id="order">
 <h2>Send your request</h2>
-<p style="color:var(--muted);margin:-16px 0 24px">Leave your details below and I will message you back on WhatsApp within 24 hours.</p>
+<p style="color:var(--muted);margin:-16px 0 24px">Leave your details below and we will message you back on WhatsApp within 24 hours.</p>
 <form class="contact" id="reqForm">
   <label>Your name<input id="n" required placeholder="e.g. Ahmed"></label>
   <label>Your WhatsApp number<input id="p" required placeholder="e.g. 01012345678"></label>
@@ -800,7 +686,7 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
       <option>More than one</option>
     </select>
   </label>
-  <label>Tell me about your project<textarea id="m" rows="4" required placeholder="Brand name, style, or deadline..."></textarea></label>
+  <label>Project details<textarea id="m" rows="4" required placeholder="Brand name, style, or deadline..."></textarea></label>
   <button class="btn" id="subBtn" type="submit">Submit Your Request Now</button>
   <p id="statusMsg" style="font-weight:600;margin:4px 0 0"></p>
 </form>
@@ -817,44 +703,7 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
 
 <footer>The Vision · Cairo, Egypt</footer>
 </div>
-<script>
- (function(){
-  var root = document.documentElement;
-  var intro = document.getElementById("cinematicIntro");
-  if(!root.classList.contains("intro-pending") || !intro) return;
-
-  var site = document.querySelector(".wrap");
-  var skip = document.getElementById("skipIntro");
-  var heroTitle = document.getElementById("hero-title");
-  var mobileIntro = window.matchMedia("(max-width: 860px)").matches;
-  var finished = false;
-  var removeTimer;
-  site.setAttribute("aria-hidden", "true");
-  site.inert = true;
-  intro.classList.add("is-started");
-
-  function removeIntro(){
-    window.clearTimeout(removeTimer);
-    site.removeAttribute("aria-hidden");
-    site.inert = false;
-    if(document.activeElement === skip) heroTitle.focus({preventScroll:true});
-    intro.remove();
-  }
-
-  function finishIntro(){
-    if(finished) return;
-    finished = true;
-    intro.addEventListener("transitionend", function(event){
-      if(event.target === intro && event.propertyName === "opacity") removeIntro();
-    });
-    root.classList.remove("intro-pending");
-    removeTimer = window.setTimeout(removeIntro, 750);
-  }
-
-  skip.addEventListener("click", finishIntro);
-  window.setTimeout(finishIntro, mobileIntro ? 1450 : 2200);
-})();
-
+ <script>
 var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAwiWDoYPOZaFFRGRTA8_pAoMuo0n9ACCzJVc9034xjj8zD4Lt0ANP2dM7WsET-5il/exec";
 
 var drawer = document.getElementById("drawer");
@@ -877,6 +726,22 @@ fBtns.forEach(function(btn){
     });
   };
 });
+
+var videoObserver = "IntersectionObserver" in window ? new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(!entry.isIntersecting) return;
+    var video = entry.target;
+    var source = video.querySelector("source[data-src]");
+    if(source && source.dataset.src !== "ADD_MP4_VIDEO_LINK_HERE"){
+      source.src = source.dataset.src;
+      video.load();
+    }
+    videoObserver.unobserve(video);
+  });
+}, {rootMargin:"240px 0px"}) : null;
+if(videoObserver){
+  document.querySelectorAll(".video-preview").forEach(function(video){ videoObserver.observe(video); });
+}
 
 var isAr = false;
 var submitButtonMode = "idle";
@@ -918,31 +783,25 @@ document.getElementById("reqForm").addEventListener("submit", function(e){
   });
 });
 var arMap = {
-  "Skip intro": "تخطي المقدمة",
-  "Start a project": "ابدأ مشروعك",
   "Let's Talk": "لنتحدث",
   "Home": "الرئيسية",
   "Works": "الأعمال",
-  "Services": "الخدمات",
-  "About": "من نحن",
+  "Packages": "الباقات",
+  "Policy": "سياسة العمل",
   "Contact": "تواصل",
-  "Digital Agency": "وكالة رقمية",
   "Digital Studio": "استوديو رقمي",
   "Ideas. Design.": "أفكار. تصميم.",
   "Impact.": "أثر.",
   "We turn ideas into powerful digital experiences that make an impact.": "نحوّل الأفكار إلى تجارب رقمية مؤثرة تصنع فرقاً.",
+  "Start Free 2-Day Trial": "ابدأ تجربة مجانية لمدة يومين",
+  "Free 2-day preview at 0 EGP upfront, or a 20% deposit for full production; remaining 80% after final approval.": "معاينة مجانية لمدة يومين بدون مقدم (0 جنيه)، أو عربون 20% لبدء الإنتاج الكامل؛ ويدفع المتبقي 80% بعد الموافقة النهائية.",
   "Explore Our Works": "استكشف أعمالنا",
-  "Watch Showreel": "شاهد العرض",
-  "Scroll to explore": "مرر للاستكشاف",
-  "Logos, short videos and websites for new brands.": "لوجوهات، فيديوهات AI ومواقع إلكترونية للبراندات الجديدة.",
-  "I design the look of your brand and build the pages and videos that show it off. Made in Egypt, delivered in 3–5 days, and fixed until you’re happy.": "بصمملك هوية براندك وببنيلك الموقع والفيديوهات الإعلانية اللي تبيّنه بأقوى شكل. شغل مصري، تسليم في 3–5 أيام، وتعديلات لحد ما تكون راضي 100%.",
-  "See my works": "شوف أعمالي",
-  "Our policy": "سياسة العمل",
-  "Try Our Work Before You Commit — Free 2-Day Trial": "جرّب شغلنا قبل ما تلتزم — تجربة مجانية لمدة يومين",
-  "No deposit or upfront payment. Try a private website preview link, preliminary logo concepts, or a short video-editing sample—free for exactly 2 days. Love the results? Pay to receive your full-resolution assets and complete final delivery.": "بدون عربون أو دفع مسبق. جرّب رابط معاينة خاص للموقع، أو تصورات أولية للشعار، أو عينة قصيرة لمونتاج الفيديو — مجاناً لمدة يومين بالضبط. لو عجبك الشغل، ادفع لاستلام الملفات كاملة بجودتها الأصلية والتسليم النهائي.",
+  "Start with our Free 2-Day Trial": "ابدأ بتجربتنا المجانية لمدة يومين",
+  "Option A: 0 EGP upfront. Test a preview link, preliminary logo concepts, or short video sample for 2 days. Only pay if you approve and want the full final files. Option B: Direct project order—20% deposit to lock full production and commercial delivery; the remaining 80% is due after final approval.": "الخيار أ: بدون أي مقدم (0 جنيه). جرّب رابط معاينة أو تصورات أولية للشعار أو عينة فيديو قصيرة لمدة يومين. ادفع فقط إذا وافقت وأردت الملفات النهائية كاملة. الخيار ب: طلب مباشر — عربون 20% لبدء الإنتاج الكامل والتسليم التجاري، ويدفع المتبقي 80% بعد الموافقة النهائية.",
   "Start Your Free Trial": "ابدأ تجربتك المجانية",
   "Packages & Launch Bundle": "الباقات وباقة الانطلاقة",
   "Choose a single service or save 25% with our full bundle.": "اختار خدمة واحدة أو وفّر 25% مع باقة الانطلاقة الكاملة.",
+  "Choose the 0 EGP 2-day preview, or start full production with a 20% deposit; the remaining 80% is due after final approval.": "اختار معاينة اليومين بدون مقدم (0 جنيه)، أو ابدأ الإنتاج الكامل بعربون 20%، ويدفع المتبقي 80% بعد الموافقة النهائية.",
   "Logo & Identity": "لوجو وهوية بصرية",
   "450 EGP": "450 جنيه",
   "Brand Launch Bundle": "باقة انطلاقة البراند",
@@ -951,38 +810,49 @@ var arMap = {
   "From 550 EGP": "تبدأ من 550 جنيه",
   "Choose package": "اختار الباقة",
   "Order Launch Bundle": "اطلب باقة الانطلاقة",
-  "What I make": "خدماتنا",
+  "What We Make": "خدماتنا",
+  "Our Works": "أعمالنا",
+  "Our policy": "سياسة العمل",
+  "Explore our logos, short AI videos, and websites. Filter by category below.": "استكشف شعاراتنا وفيديوهات AI القصيرة ومواقعنا. اختر التصنيف بالأسفل.",
   "Short AI videos": "فيديوهات AI قصيرة",
-  "My works": "أعمالي السابقة",
   "All Works": "كل الأعمال",
   "Logos": "لوجوهات",
   "Short AI Videos": "فيديوهات AI قصيرة",
   "Short AI Video": "فيديو AI قصير",
   "Websites": "مواقع",
+  "Reels Video Sample": "عينة فيديو ريلز",
+  "Vertical 9:16 video preview. Replace the video and poster URLs to publish a sample.": "معاينة فيديو عمودية بنسبة 9:16. استبدل روابط الفيديو وصورة الغلاف لنشر عينة.",
+  "Watch on Instagram →": "شاهد على إنستجرام ←",
   "Simple, low-risk terms designed to protect your investment and guarantee fast delivery.": "شروط واضحة ومنخفضة المخاطر لحماية استثمارك وضمان سرعة التسليم.",
-  "Low Risk Start": "بداية منخفضة المخاطر",
+  "Option A · Free Trial": "الخيار أ · تجربة مجانية",
+  "0 EGP Upfront · 2 Days": "0 جنيه مقدمًا · يومان",
+  "Test a preview link, preliminary logo concepts, or short video sample for 2 days. Only pay if you approve and want the full final files.": "جرّب رابط معاينة أو تصورات أولية للشعار أو عينة فيديو قصيرة لمدة يومين. ادفع فقط إذا وافقت وأردت الملفات النهائية كاملة.",
+  "Option B · Direct Project Order": "الخيار ب · طلب مشروع مباشر",
+  "20% Deposit for Full Production": "عربون 20% للإنتاج الكامل",
+  "Pay a 20% deposit to lock full production and commercial delivery; the remaining 80% is due after final approval.": "ادفع عربون 20% لبدء الإنتاج الكامل والتسليم التجاري؛ ويدفع المتبقي 80% بعد الموافقة النهائية.",
   "Fast Turnaround": "تسليم سريع",
   "100% Satisfaction": "رضاك مضمون 100%",
   "Full Ownership": "ملكية كاملة",
-  "20% Deposit Only": "عربون 20% فقط للبدء",
   "3 to 5 Days Maximum": "تسليم من 3 إلى 5 أيام كحد أقصى",
   "Fixed Until You're Happy": "تعديلات لحد ما تكون راضي",
   "Ready-to-Use Source Files": "استلام كافة الملفات الأصلية",
-  "Start your project with just a 20% deposit. You only pay the remaining 80% once you review and approve the final design.": "ابدأ مشروعك بعربون 20% فقط. تدفع الـ80% المتبقية بعد مراجعة التصميم النهائي والموافقة عليه.",
   "Every logo, short AI video, or website is delivered within 3 to 5 days maximum from project confirmation.": "يتم تسليم كل شعار أو فيديو AI قصير أو موقع خلال مدة أقصاها 3 إلى 5 أيام من تأكيد المشروع.",
   "We adjust colors, fonts, edits, or layout based on your feedback until you are completely satisfied with the result.": "نعدّل الألوان والخطوط والمونتاج أو التخطيط بناءً على ملاحظاتك حتى تصل إلى نتيجة ترضيك تماماً.",
   "Upon completion, you receive full commercial rights along with high-resolution files ready for print, social media, and web.": "بعد اكتمال المشروع، تحصل على كامل الحقوق التجارية والملفات عالية الدقة الجاهزة للطباعة ووسائل التواصل والويب.",
   "How an order works": "كيف تسير خطوات الطلب",
-  "You message me": "تراسلني",
-  "Tell me about your brand and what you need.": "أخبرني عن علامتك التجارية وما تحتاج إليه.",
-  "I send a plan": "أرسل لك خطة",
-  "Price, timing and what you will get.": "أوضح لك السعر والمدة وما ستحصل عليه.",
-  "I make a first version": "أجهز النسخة الأولى",
+  "You message us": "تراسلنا",
+  "Tell us what you need and choose the free 2-day trial or a direct project order.": "أخبرنا بما تحتاج إليه واختر التجربة المجانية ليومين أو طلب مشروع مباشر.",
+  "We send a plan": "نرسل لك خطة",
+  "We confirm the price, timeline, and which start option you chose.": "نؤكد السعر والمدة وخيار البدء الذي اخترته.",
+  "We create the first version": "نجهز النسخة الأولى",
+  "For the trial, test a preview for 2 days at 0 EGP upfront. Direct orders begin with a 20% deposit.": "في التجربة، اختبر المعاينة لمدة يومين بدون مقدم (0 جنيه). يبدأ الطلب المباشر بعربون 20%.",
+  "You approve and receive the final files": "توافق وتستلم الملفات النهائية",
+  "Pay only if you approve and want the trial's final files, or pay the remaining 80% after approval for a direct order.": "ادفع فقط إذا وافقت وأردت الملفات النهائية للتجربة، أو ادفع المتبقي 80% بعد الموافقة في الطلب المباشر.",
   "You review it and ask for changes.": "تراجعها وتطلب أي تعديلات.",
-  "You get the final files": "تستلم الملفات النهائية",
   "Ready to use right away.": "جاهزة للاستخدام فوراً.",
-  "How an Order Works": "كيف تسير خطوات الطلب",
   "Send your request": "أرسل طلبك",
+  "Leave your details below and we will message you back on WhatsApp within 24 hours.": "اترك بياناتك بالأسفل وسنراسلك على واتساب خلال 24 ساعة.",
+  "Project details": "تفاصيل المشروع",
   "Submit Your Request Now": "ابعت طلبك الآن",
   "Contact us": "تواصل معنا مباشرة"
 };
@@ -1043,18 +913,7 @@ document.getElementById("langBtn").onclick = function(){
     sections.forEach(function(section){ section.classList.add("is-visible"); });
   }
 
-  function revealHero(){ root.classList.add("hero-revealed"); }
-  if(root.classList.contains("intro-pending") && document.getElementById("cinematicIntro")){
-    var introObserver = new MutationObserver(function(){
-      if(!document.getElementById("cinematicIntro")){
-        revealHero();
-        introObserver.disconnect();
-      }
-    });
-    introObserver.observe(document.body, {childList:true});
-  } else {
-    revealHero();
-  }
+  root.classList.add("hero-revealed");
 })();
 </script>
 
