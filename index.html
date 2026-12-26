@@ -347,7 +347,10 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
   section::after{filter:none;animation:none;opacity:.76;transform:none}
   .glass-ribbon-back,.glass-ribbon-shadow{filter:none}
   .liquid-ribbon-art,.intro-ribbon-art,.glass-ribbon-prism{animation:none}
+  .intro-overlay{transition:opacity .32s ease,visibility 0s linear .32s}
+  html.intro-pending .intro-overlay{transition:opacity .32s ease,visibility 0s}
   .intro-frame,.intro-title,.intro-rule,.intro-stage,.intro-letter,.intro-letter::before,.intro-letter::after{animation:none}
+  .intro-title{animation:mobile-intro-title-in .68s cubic-bezier(.22,1,.36,1) .08s both}
   .intro-letter{opacity:1;transform:none}
   .intro-rule{transform:scaleX(1)}
   .motion-enabled .reveal-section{transform:translateY(12px);transition-duration:.4s}
@@ -359,6 +362,12 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
   .motion-enabled .reveal-section:not(.is-visible) .policy-card,
   .motion-enabled .reveal-section:not(.is-visible) .work-card,
   .motion-enabled .reveal-section:not(.is-visible) .steps li{transition:none}
+}
+@media (max-width:860px){
+  @keyframes mobile-intro-title-in{
+    from{opacity:0;transform:translate3d(0,-14px,0)}
+    to{opacity:1;transform:translate3d(0,0,0)}
+  }
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -736,6 +745,7 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
   var site = document.querySelector(".wrap");
   var skip = document.getElementById("skipIntro");
   var heroTitle = document.getElementById("hero-title");
+  var mobileIntro = window.matchMedia("(max-width: 860px)").matches;
   var finished = false;
   var removeTimer;
   site.setAttribute("aria-hidden", "true");
@@ -761,7 +771,7 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
   }
 
   skip.addEventListener("click", finishIntro);
-  window.setTimeout(finishIntro, 2200);
+  window.setTimeout(finishIntro, mobileIntro ? 1450 : 2200);
 })();
 
 var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAwiWDoYPOZaFFRGRTA8_pAoMuo0n9ACCzJVc9034xjj8zD4Lt0ANP2dM7WsET-5il/exec";
