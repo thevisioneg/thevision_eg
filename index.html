@@ -341,26 +341,24 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
   [dir="rtl"] .hero-visual{justify-self:center;margin-left:0}
   .liquid-scene{left:0;width:100%;height:100%}
   .work-card picture{display:block}
-  .wrap>header .talk-link,.menu-btn,.close-btn,.hero .btn,.hero-pager a,.filter-btn{backdrop-filter:blur(4px)}
-  .card,.policy-card,.work-card,.offer-panel{backdrop-filter:blur(4px)}
-  .drawer{backdrop-filter:blur(8px)}
-  .liquid-scene::before{filter:blur(12px);animation:none;opacity:.78}
-  section::after{filter:blur(14px);animation:none;opacity:.76;transform:none}
-  .glass-ribbon-back{filter:blur(3px)}
-  .glass-ribbon-shadow{filter:drop-shadow(0 8px 8px rgba(0,0,0,.68))}
-  .liquid-ribbon-art{animation-duration:24s}
-  .intro-ribbon-art{animation:none}
-  .glass-ribbon-prism{animation-duration:20s}
+  .liquid-scene{transform:none;transition:none;will-change:auto;perspective:none}
+  .wrap>header .talk-link,.menu-btn,.close-btn,.hero .btn,.hero-pager a,.filter-btn,.card,.policy-card,.work-card,.offer-panel,.drawer,.drawer-bg,.skip-intro{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .liquid-scene::before{filter:none;animation:none;opacity:.78}
+  section::after{filter:none;animation:none;opacity:.76;transform:none}
+  .glass-ribbon-back,.glass-ribbon-shadow{filter:none}
+  .liquid-ribbon-art,.intro-ribbon-art,.glass-ribbon-prism{animation:none}
+  .intro-frame,.intro-title,.intro-rule,.intro-stage,.intro-letter,.intro-letter::before,.intro-letter::after{animation:none}
+  .intro-letter{opacity:1;transform:none}
+  .intro-rule{transform:scaleX(1)}
+  .motion-enabled .reveal-section{transform:translateY(12px);transition-duration:.4s}
+  .motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{transform:translateY(8px);transition-duration:.35s,.35s,.25s,.25s}
+  .motion-enabled.hero-revealed .hero-copy h1,.motion-enabled.hero-revealed .hero-copy .hero-tagline,.motion-enabled.hero-revealed .hero-copy .hero-description,.motion-enabled.hero-revealed .hero-copy .btns{animation:none;opacity:1;transform:none}
+  .work-card img{transition:none}
   .motion-enabled .reveal-section:not(.is-visible),
   .motion-enabled .reveal-section:not(.is-visible) .card,
   .motion-enabled .reveal-section:not(.is-visible) .policy-card,
   .motion-enabled .reveal-section:not(.is-visible) .work-card,
   .motion-enabled .reveal-section:not(.is-visible) .steps li{transition:none}
-  .low-power-motion .hero .glass-ribbon-prism{animation:none}
-  .low-power-motion .glass-ribbon-back,.low-power-motion .glass-ribbon-shadow{filter:none}
-  .motion-paused::after{animation-play-state:paused}
-  .hero.motion-paused .liquid-ribbon-art,.hero.motion-paused .glass-ribbon-prism,.hero.motion-paused .glass-ribbon-edge,.hero.motion-paused .glass-ribbon-glint,.hero.motion-paused .liquid-scene::before{animation-play-state:paused}
-  html.intro-pending .hero .liquid-ribbon-art,html.intro-pending .hero .glass-ribbon-prism,html.intro-pending .hero .glass-ribbon-edge,html.intro-pending .hero .glass-ribbon-glint,html.intro-pending .hero .liquid-scene::before{animation-play-state:paused}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -922,37 +920,10 @@ document.getElementById("langBtn").onclick = function(){
 <script>
 (function(){
   var root = document.documentElement;
-  var mobileQuery = window.matchMedia("(max-width: 860px)");
-  var nav = window.navigator;
-  var connection = nav.connection || nav.mozConnection || nav.webkitConnection;
-  var constrainedDevice =
-    (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 4) ||
-    (typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency <= 4) ||
-    !!(connection && connection.saveData);
-
-  function syncPerformanceMode(){
-    root.classList.toggle("low-power-motion", mobileQuery.matches && constrainedDevice);
-  }
-
-  syncPerformanceMode();
-  if(mobileQuery.addEventListener){
-    mobileQuery.addEventListener("change", syncPerformanceMode);
-  } else if(mobileQuery.addListener){
-    mobileQuery.addListener(syncPerformanceMode);
-  }
-})();
-</script>
-<script>
-(function(){
-  var root = document.documentElement;
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   root.classList.add("motion-enabled");
-  var mobileMotionQuery = window.matchMedia("(max-width: 860px)");
-  var mobileMotion = mobileMotionQuery.matches;
   var sections = Array.prototype.slice.call(document.querySelectorAll("section"));
-  var mobileMotionTargets = [document.querySelector(".hero")];
-  mobileMotionTargets = mobileMotionTargets.filter(Boolean);
   sections.forEach(function(section){
     section.classList.add("reveal-section");
     Array.prototype.forEach.call(section.querySelectorAll(".card,.policy-card,.work-card,.steps li"), function(item, index){
@@ -963,39 +934,13 @@ document.getElementById("langBtn").onclick = function(){
   if("IntersectionObserver" in window){
     var sectionObserver = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
-        if(mobileMotion) entry.target.classList.toggle("motion-paused", !entry.isIntersecting);
-        else entry.target.classList.remove("motion-paused");
-        if(entry.target.tagName === "SECTION" && entry.isIntersecting){
+        if(entry.isIntersecting){
           entry.target.classList.add("is-visible");
-          if(!mobileMotion) sectionObserver.unobserve(entry.target);
+          sectionObserver.unobserve(entry.target);
         }
       });
     }, {threshold:0.12,rootMargin:"0px 0px -24px 0px"});
-    function syncMotionObservers(){
-      mobileMotion = mobileMotionQuery.matches;
-      sections.forEach(function(section){
-        if(mobileMotion || !section.classList.contains("is-visible")){
-          sectionObserver.observe(section);
-        } else {
-          sectionObserver.unobserve(section);
-          section.classList.remove("motion-paused");
-        }
-      });
-      mobileMotionTargets.forEach(function(element){
-        if(mobileMotion){
-          sectionObserver.observe(element);
-        } else {
-          sectionObserver.unobserve(element);
-          element.classList.remove("motion-paused");
-        }
-      });
-    }
-    syncMotionObservers();
-    if(mobileMotionQuery.addEventListener){
-      mobileMotionQuery.addEventListener("change", syncMotionObservers);
-    } else if(mobileMotionQuery.addListener){
-      mobileMotionQuery.addListener(syncMotionObservers);
-    }
+    sections.forEach(function(section){ sectionObserver.observe(section); });
   } else {
     sections.forEach(function(section){ section.classList.add("is-visible"); });
   }
