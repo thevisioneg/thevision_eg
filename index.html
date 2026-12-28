@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000000;--surface:#111111;--ink:#FFFFFF;--muted:#AAAAAA;--teal:#FFFFFF;--sun:#5B80FF;--line:#333333;color-scheme:dark;
+:root{--bg:#1A0505;--surface:rgba(74,8,8,.72);--ink:#FEFEFE;--muted:rgba(254,254,254,.68);--teal:#FEFEFE;--sun:#C43B35;--line:rgba(196,59,53,.3);color-scheme:dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--surface:#111111;--ink:#FFFFFF;--muted:#AAAAAA;--teal:#FFFFFF;--sun:#5B80FF;--line:#333333;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#000000;--surface:#111111;--ink:#FFFFFF;--muted:#AAAAAA;--teal:#FFFFFF;--sun:#5B80FF;--line:#333333;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A0505;--surface:rgba(74,8,8,.72);--ink:#FEFEFE;--muted:rgba(254,254,254,.68);--teal:#FEFEFE;--sun:#C43B35;--line:rgba(196,59,53,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A0505;--surface:rgba(74,8,8,.72);--ink:#FEFEFE;--muted:rgba(254,254,254,.68);--teal:#FEFEFE;--sun:#C43B35;--line:rgba(196,59,53,.3);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.6;font-size:17px}
@@ -161,12 +161,12 @@ footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line)}
 .motion-enabled.hero-revealed .hero-copy .hero-description{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .22s both}
 .motion-enabled.hero-revealed .hero-copy .btns{animation:hero-copy-rise .75s cubic-bezier(.2,.7,.2,1) .36s both}
 @keyframes hero-copy-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@media (hover:hover){.btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(50,108,235,.16)}.drawer-nav a:hover{color:var(--sun);transform:translateX(4px)}.card:hover,.policy-card:hover,.work-card:hover{transform:translateY(-4px);border-color:rgba(91,128,255,.7);box-shadow:0 12px 30px rgba(0,0,0,.22),0 0 18px rgba(48,103,220,.08)}.work-card:hover img{transform:scale(1.025)}.motion-enabled .reveal-section.is-visible .card:hover,.motion-enabled .reveal-section.is-visible .policy-card:hover,.motion-enabled .reveal-section.is-visible .work-card:hover{transform:translateY(-4px)}}
+@media (hover:hover){.btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(196,59,53,.2)}.drawer-nav a:hover{color:var(--sun);transform:translateX(4px)}.card:hover,.policy-card:hover,.work-card:hover{transform:translateY(-4px);border-color:rgba(196,59,53,.7);box-shadow:0 12px 30px rgba(26,5,5,.3),0 0 18px rgba(196,59,53,.12)}.work-card:hover img{transform:scale(1.025)}.motion-enabled .reveal-section.is-visible .card:hover,.motion-enabled .reveal-section.is-visible .policy-card:hover,.motion-enabled .reveal-section.is-visible .work-card:hover{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.drawer-nav a,.btn,.filter-btn,.menu-btn,.close-btn,.card,.policy-card,.work-card,.work-card img{transition:none}.btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover,.card:hover,.policy-card:hover,.work-card:hover,.drawer-nav a:hover,.work-card:hover img{transform:none}.motion-enabled .reveal-section,.motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{opacity:1;transform:none;transition:none}}
 @media (prefers-reduced-motion:reduce){.motion-enabled .reveal-section.is-visible .card:hover,.motion-enabled .reveal-section.is-visible .policy-card:hover,.motion-enabled .reveal-section.is-visible .work-card:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.motion-enabled.hero-revealed .hero-copy h1,.motion-enabled.hero-revealed .hero-copy .hero-tagline,.motion-enabled.hero-revealed .hero-copy .hero-description,.motion-enabled.hero-revealed .hero-copy .btns{animation:none;opacity:1;transform:none}}
 /* Liquid-glass visual system */
-:root{--bg:#030405;--surface:rgba(255,255,255,.035);--ink:#f4f6fa;--muted:#a3a9b3;--teal:#ecf5ff;--sun:#78aefb;--line:rgba(211,224,242,.14);color-scheme:dark}
+:root{--bg:#1A0505;--surface:rgba(74,8,8,.72);--ink:#FEFEFE;--muted:rgba(254,254,254,.68);--teal:#FEFEFE;--sun:#C43B35;--line:rgba(196,59,53,.3);color-scheme:dark}
 html{background:#030405;overflow-x:clip}
 body{width:100%;min-width:0;overflow-x:clip;background:#030405;color:var(--ink);font-family:'Bricolage Grotesque',Cairo,system-ui,sans-serif}
 .chrome-top{position:relative;display:flow-root;background:#030405;color:#f4f6fa}
@@ -369,22 +369,70 @@ footer{border-color:rgba(214,226,242,.1);color:#8f97a3}
   .btn:hover,.filter-btn:hover,.menu-btn:hover,.close-btn:hover,.card:hover,.policy-card:hover,.work-card:hover,.drawer-nav a:hover,.work-card:hover img{transform:none}
   .motion-enabled .reveal-section,.motion-enabled .reveal-section .card,.motion-enabled .reveal-section .policy-card,.motion-enabled .reveal-section .work-card,.motion-enabled .reveal-section .steps li{opacity:1;transform:none;transition:none}
 }
-html{background:#050505}
-body{
-  background-color:#050505;
-  background-image:
-    linear-gradient(112deg,transparent 0%,rgba(255,255,255,.1) 18%,transparent 31%,rgba(255,255,255,.07) 54%,transparent 68%),
-    linear-gradient(180deg,#050505 0%,#242424 4%,#ededed 5%,#777 6%,#080808 8%,#bdbdbd 11%,#151515 14%,#030303 27%,#555 35%,#f3f3f3 36%,#191919 38%,#070707 51%,#303030 59%,#f5f5f5 60%,#686868 62%,#080808 64%,#161616 79%,#ddd 85%,#fff 86%,#252525 88%,#080808 100%);
-  background-attachment:fixed;
-  background-repeat:no-repeat;
-  background-size:100% 100%;
+/* Vermilion and velvet-glass brand finish */
+:root{--bg:#1A0505;--surface:rgba(74,8,8,.72);--ink:#FEFEFE;--muted:rgba(254,254,254,.7);--teal:#FEFEFE;--sun:#C43B35;--line:rgba(196,59,53,.3);color-scheme:dark}
+html,body{background-color:#1A0505}
+body{background-image:radial-gradient(ellipse at 76% 8%,rgba(126,16,13,.72),transparent 42%),radial-gradient(ellipse at 8% 46%,rgba(74,8,8,.78),transparent 48%),linear-gradient(180deg,#1A0505 0%,#4A0808 28%,#1A0505 64%,#4A0808 100%)}
+.chrome-top,.hero,.lower-content{background:transparent;color:var(--ink)}
+.chrome-top::after{display:block;background:linear-gradient(180deg,rgba(74,8,8,0),rgba(26,5,5,.92))}
+.lower-content{color:var(--ink);color-scheme:dark;--bg:#1A0505;--surface:rgba(74,8,8,.72);--ink:#FEFEFE;--muted:rgba(254,254,254,.7);--teal:#FEFEFE;--sun:#C43B35;--line:rgba(196,59,53,.3)}
+.lower-content::before{display:block;background:linear-gradient(155deg,rgba(74,8,8,.94),rgba(26,5,5,.97) 52%,rgba(74,8,8,.92))}
+.primary-nav a,.wrap>header #langBtn,.drawer-nav a,.hero-pager,.ticker-item,label{color:#FEFEFE}
+.primary-nav a::after{background:linear-gradient(90deg,transparent,#C43B35,transparent)}
+.wrap>header .talk-link,.menu-btn,.close-btn,.hero .btn,.hero-pager a{border-color:rgba(196,59,53,.56);background:linear-gradient(145deg,rgba(143,37,34,.34),rgba(26,5,5,.62));color:#FEFEFE}
+.wrap>header .talk-link:hover,.hero .btn:hover,.hero-pager a:hover{border-color:#C43B35;background:linear-gradient(145deg,rgba(196,59,53,.42),rgba(74,8,8,.72));box-shadow:0 0 26px rgba(196,59,53,.2)}
+.talk-dot{background:#C43B35;box-shadow:0 0 10px rgba(196,59,53,.75)}
+.menu-btn span{background:#FEFEFE}
+.drawer-bg{background:rgba(26,5,5,.72)}
+.drawer{border-color:rgba(196,59,53,.25);background:rgba(26,5,5,.96)}
+.hero{background:radial-gradient(ellipse at 74% 48%,rgba(126,16,13,.2),transparent 48%)}
+.hero-eyebrow,.hero-pager{color:rgba(254,254,254,.82)}
+.hero-eyebrow::after,.hero-pager-rule{background:linear-gradient(90deg,rgba(254,254,254,.54),transparent)}
+.hero h1 .hero-title-muted{background:linear-gradient(180deg,#FEFEFE 0%,#C43B35 56%,#8F2522 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-tagline span,.steps li::before{color:#C43B35}
+.work-tag,.policy-badge,.lower-content .work-tag,.lower-content .policy-badge{color:#FEFEFE}
+.hero-description,.hero-payment-note,.card p,.policy-card p,.work-info p,.hero-pager{color:rgba(254,254,254,.72)}
+.glass-ribbon-back{stroke:rgba(143,37,34,.62)}
+.glass-ribbon-shadow{stroke:#1A0505;filter:drop-shadow(0 24px 26px rgba(26,5,5,.78))}
+.glass-ribbon-body{stroke:url(#hero-chrome)}
+.glass-ribbon-depth{stroke:url(#hero-depth)}
+.glass-ribbon-prism{stroke:url(#hero-prism)}
+.ticker-wrap{border-color:rgba(254,254,254,.16);background:linear-gradient(90deg,#4A0808 0%,#7E100D 50%,#4A0808 100%);color:#FEFEFE}
+.ticker-item{color:#FEFEFE}
+.ticker-dot{color:#C43B35}
+section{border-top-color:rgba(196,59,53,.22)}
+section::before{background:linear-gradient(90deg,rgba(196,59,53,.65),transparent)}
+section h2,.lower-content section h2{color:#FEFEFE}
+section::after{display:block;background:radial-gradient(ellipse,rgba(126,16,13,.18),rgba(74,8,8,.08) 42%,transparent 72%);filter:none;animation:none}
+.lower-content section{border-top-color:rgba(196,59,53,.22)}
+.lower-content section::after{display:block;background:radial-gradient(ellipse,rgba(126,16,13,.18),rgba(74,8,8,.08) 42%,transparent 72%);filter:none;animation:none}
+.lower-content section:nth-of-type(even)::after{background:radial-gradient(ellipse,rgba(126,16,13,.16),rgba(74,8,8,.07) 42%,transparent 72%)}
+.card,.policy-card,.work-card,.lower-content .card,.lower-content .policy-card,.lower-content .work-card{color:#FEFEFE;border-color:rgba(196,59,53,.25);background:linear-gradient(145deg,rgba(143,37,34,.3),rgba(74,8,8,.68) 48%,rgba(26,5,5,.82));box-shadow:inset 0 1px rgba(254,254,254,.1),0 18px 48px rgba(26,5,5,.28);backdrop-filter:blur(12px)}
+.card h3,.policy-card h3,.work-info h3,.lower-content .card h3,.lower-content .policy-card h3,.lower-content .work-info h3{color:#FEFEFE}
+.card p,.policy-card p,.work-info p,.lower-content .card p,.lower-content .policy-card p,.lower-content .work-info p{color:rgba(254,254,254,.72)}
+.card:hover,.policy-card:hover,.work-card:hover{border-color:rgba(196,59,53,.72);box-shadow:0 12px 30px rgba(26,5,5,.36),0 0 22px rgba(196,59,53,.14)}
+.offer-panel,.lower-content .offer-panel{border-color:rgba(196,59,53,.42);background:linear-gradient(115deg,rgba(143,37,34,.78),rgba(74,8,8,.88) 48%,rgba(26,5,5,.94));box-shadow:inset 0 1px rgba(254,254,254,.14),0 18px 40px rgba(26,5,5,.32);backdrop-filter:blur(12px)}
+.offer-panel strong{color:#FEFEFE}
+.filter-btn,.lower-content .filter-btn{border-color:rgba(196,59,53,.32);background:rgba(74,8,8,.56);color:rgba(254,254,254,.86)}
+.filter-btn.active,.lower-content .filter-btn.active{border-color:#C43B35;background:linear-gradient(135deg,#C43B35,#7E100D);color:#FEFEFE}
+.work-card img{border-bottom-color:rgba(196,59,53,.2)}
+.lower-content .work-card img{border-bottom-color:rgba(196,59,53,.2)}
+.lower-content .steps li::before{color:#C43B35}
+.work-link,.lower-content .work-link{color:#FEFEFE}
+.steps li,.lower-content .steps li{border-color:#C43B35}
+input,select,textarea,.lower-content input,.lower-content select,.lower-content textarea{border-color:rgba(196,59,53,.34);background:rgba(26,5,5,.68);color:#FEFEFE;box-shadow:inset 0 1px rgba(254,254,254,.06)}
+input::placeholder,textarea::placeholder,.lower-content input::placeholder,.lower-content textarea::placeholder{color:rgba(254,254,254,.52)}
+select option{background:#1A0505;color:#FEFEFE}
+label,.lower-content label{color:rgba(254,254,254,.88)}
+.btn:not(.filter-btn){border-color:rgba(196,59,53,.5);background:linear-gradient(135deg,#C43B35,#7E100D);color:#FEFEFE}
+.wa,.ig,.lower-content .wa,.lower-content .ig{border-color:rgba(196,59,53,.46);background:linear-gradient(140deg,rgba(143,37,34,.88),rgba(74,8,8,.94));color:#FEFEFE}
+footer,.lower-content footer{border-color:rgba(196,59,53,.22);color:rgba(254,254,254,.64)}
+.cinematic-intro{background:#1A0505;color:#FEFEFE}
+.cinematic-intro__word::before{color:#C43B35;text-shadow:-2px 0 #C43B35}
+.cinematic-intro__word::after{color:#FEFEFE;text-shadow:2px 0 rgba(196,59,53,.8)}
+@media (max-width:860px){
+  .lower-content .card,.lower-content .policy-card,.lower-content .work-card{backdrop-filter:none;-webkit-backdrop-filter:none}
 }
-.chrome-top,.hero,.lower-content{background:transparent}
-.chrome-top::after,.lower-content::before{display:none}
-.liquid-scene::before{display:none}
-.glass-ribbon-back{stroke:rgba(155,155,155,.4)}
-section::after{display:none}
-section::before{background:linear-gradient(90deg,rgba(220,220,220,.45),transparent)}
 </style>
 </head>
 <body>
@@ -449,26 +497,26 @@ section::before{background:linear-gradient(90deg,rgba(220,220,220,.45),transpare
     <svg class="liquid-ribbon-art" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" focusable="false">
       <defs>
         <linearGradient id="hero-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#050505"/><stop offset="16%" stop-color="#b8b8b8"/>
-          <stop offset="20%" stop-color="#171717"/><stop offset="32%" stop-color="#f0f0f0"/>
-          <stop offset="36%" stop-color="#303030"/><stop offset="48%" stop-color="#070707"/>
-          <stop offset="62%" stop-color="#d5d5d5"/><stop offset="66%" stop-color="#262626"/>
-          <stop offset="82%" stop-color="#070707"/><stop offset="93%" stop-color="#9a9a9a"/>
-          <stop offset="100%" stop-color="#050505"/>
+          <stop offset="0%" stop-color="#1A0505"/><stop offset="16%" stop-color="#C43B35"/>
+          <stop offset="20%" stop-color="#4A0808"/><stop offset="32%" stop-color="#FEFEFE"/>
+          <stop offset="36%" stop-color="#8F2522"/><stop offset="48%" stop-color="#1A0505"/>
+          <stop offset="62%" stop-color="#C43B35"/><stop offset="66%" stop-color="#4A0808"/>
+          <stop offset="82%" stop-color="#1A0505"/><stop offset="93%" stop-color="#8F2522"/>
+          <stop offset="100%" stop-color="#1A0505"/>
         </linearGradient>
         <linearGradient id="hero-depth" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#070707"/><stop offset="26%" stop-color="#737373"/>
-          <stop offset="38%" stop-color="#111111"/><stop offset="54%" stop-color="#d6d6d6"/>
-          <stop offset="60%" stop-color="#101010"/><stop offset="100%" stop-color="#040404"/>
+          <stop offset="0%" stop-color="#1A0505"/><stop offset="26%" stop-color="#8F2522"/>
+          <stop offset="38%" stop-color="#4A0808"/><stop offset="54%" stop-color="#C43B35"/>
+          <stop offset="60%" stop-color="#4A0808"/><stop offset="100%" stop-color="#1A0505"/>
         </linearGradient>
         <linearGradient id="hero-prism" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#777777" stop-opacity=".08"/>
-          <stop offset="24%" stop-color="#c8c8c8" stop-opacity=".58"/>
-          <stop offset="37%" stop-color="#ffffff" stop-opacity=".9"/>
-          <stop offset="50%" stop-color="#eeeeee" stop-opacity=".54"/>
-          <stop offset="62%" stop-color="#999999" stop-opacity=".8"/>
-          <stop offset="76%" stop-color="#d8d8d8" stop-opacity=".72"/>
-          <stop offset="100%" stop-color="#777777" stop-opacity=".06"/>
+          <stop offset="0%" stop-color="#8F2522" stop-opacity=".08"/>
+          <stop offset="24%" stop-color="#C43B35" stop-opacity=".58"/>
+          <stop offset="37%" stop-color="#FEFEFE" stop-opacity=".9"/>
+          <stop offset="50%" stop-color="#FEFEFE" stop-opacity=".54"/>
+          <stop offset="62%" stop-color="#C43B35" stop-opacity=".8"/>
+          <stop offset="76%" stop-color="#FEFEFE" stop-opacity=".72"/>
+          <stop offset="100%" stop-color="#8F2522" stop-opacity=".06"/>
         </linearGradient>
       </defs>
       <path class="glass-ribbon-back" d="M-90 660 C88 555 159 540 286 468 C409 399 363 323 485 274 C593 230 681 290 754 247 C849 191 788 105 1090 42"/>
@@ -540,12 +588,12 @@ section::before{background:linear-gradient(90deg,rgba(220,220,220,.45),transpare
 </script>
 <div class="wrap lower-content">
 <section id="packages">
-  <div class="offer-panel" style="color:#fff;padding:14px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+  <div class="offer-panel" style="color:#FEFEFE;padding:14px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <div>
       <strong style="font-size:1.1rem;display:block">Start with our Free 2-Day Trial</strong>
       <span style="font-size:14px;opacity:.95">Option A: 0 EGP upfront. Test a preview link, preliminary logo concepts, or short video sample for 2 days. Only pay if you approve and want the full final files. Option B: Direct project order—20% deposit to lock full production and commercial delivery; the remaining 80% is due after final approval.</span>
     </div>
-    <a class="btn" style="background:#000;color:#fff;padding:9px 18px;font-size:14px;min-height:44px;display:inline-flex;align-items:center" href="https://wa.me/201501113511" target="_blank" rel="noopener noreferrer">Start Your Free Trial</a>
+    <a class="btn" style="background:#1A0505;color:#FEFEFE;padding:9px 18px;font-size:14px;min-height:44px;display:inline-flex;align-items:center" href="https://wa.me/201501113511" target="_blank" rel="noopener noreferrer">Start Your Free Trial</a>
   </div>
 
   <h2 style="margin-bottom:10px">Packages &amp; Launch Bundle</h2>
@@ -623,7 +671,7 @@ section::before{background:linear-gradient(90deg,rgba(220,220,220,.45),transpare
     <!-- Replace ADD_VIDEO_POSTER_IMAGE_URL_HERE, ADD_MP4_VIDEO_LINK_HERE, and ADD_INSTAGRAM_REEL_LINK_HERE with a video sample's URLs. -->
     <article class="work-card video-placeholder" data-category="video">
       <video class="video-preview" controls preload="none" playsinline
-        poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 640'%3E%3Crect width='360' height='640' fill='%2310141b'/%3E%3Ctext x='180' y='310' fill='%23aab0ba' font-family='sans-serif' font-size='18' text-anchor='middle'%3EAdd%20video%20poster%3C/text%3E%3C/svg%3E">
+        poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 640'%3E%3Crect width='360' height='640' fill='%231A0505'/%3E%3Ctext x='180' y='310' fill='%23FEFEFE' font-family='sans-serif' font-size='18' text-anchor='middle'%3EAdd%20video%20poster%3C/text%3E%3C/svg%3E">
         <source data-src="ADD_MP4_VIDEO_LINK_HERE" type="video/mp4">
       </video>
       <div class="work-info">
@@ -821,13 +869,13 @@ document.getElementById("reqForm").addEventListener("submit", function(e){
       details: document.getElementById("m").value
     })
   }).then(function(){
-    msg.style.color = "#25D366";
+    msg.style.color = "#FEFEFE";
     msg.textContent = "✓ Request sent! We received your details and will contact you soon.";
     document.getElementById("reqForm").reset();
     btn.disabled = false;
     setSubmitButtonMode("idle");
   }).catch(function(){
-    msg.style.color = "#EE2A7B";
+    msg.style.color = "#C43B35";
     msg.textContent = "Something went wrong. Please try again.";
     btn.disabled = false;
     setSubmitButtonMode("idle");
